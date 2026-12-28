@@ -12,12 +12,37 @@ on:
         required: true
         type: string
       theme:
-        description: "Theme key (rose-or, noir-dore, vert-or, bleu-argent, terre-or)"
+        description: "Theme key"
         required: false
         default: "rose-or"
         type: string
       phone:
-        description: "Phone number"
+        description: "Phone"
+        required: false
+        default: ""
+        type: string
+      whatsapp:
+        description: "WhatsApp"
+        required: false
+        default: ""
+        type: string
+      address:
+        description: "Address"
+        required: false
+        default: ""
+        type: string
+      maps_url:
+        description: "Google Maps URL"
+        required: false
+        default: ""
+        type: string
+      site_url:
+        description: "Site URL"
+        required: false
+        default: ""
+        type: string
+      logo_url:
+        description: "Logo URL"
         required: false
         default: ""
         type: string
@@ -40,6 +65,13 @@ jobs:
           SALON_NAME: ${{ inputs.salon_name }}
           SALON_THEME: ${{ inputs.theme }}
           SALON_PHONE: ${{ inputs.phone }}
+          SALON_WA: ${{ inputs.whatsapp }}
+          SALON_ADDRESS: ${{ inputs.address }}
+          SALON_MAPS: ${{ inputs.maps_url }}
+          SALON_SITE: ${{ inputs.site_url }}
+          SALON_LOGO: ${{ inputs.logo_url }}
+          SB_URL: ${{ secrets.SUPABASE_URL }}
+          SB_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
           rm -rf build_salon
           mkdir -p build_salon
@@ -47,10 +79,17 @@ jobs:
 
           cat <<EOF > build_salon/config.js
           window.SALON_CONFIG = {
-            code: "${SALON_CODE}",
+            salonCode: "${SALON_CODE}",
             name: "${SALON_NAME}",
             theme: "${SALON_THEME}",
-            phone: "${SALON_PHONE}"
+            phone: "${SALON_PHONE}",
+            whatsapp: "${SALON_WA}",
+            address: "${SALON_ADDRESS}",
+            mapsUrl: "${SALON_MAPS}",
+            siteUrl: "${SALON_SITE}",
+            logoUrl: "${SALON_LOGO}",
+            supabaseUrl: "${SB_URL}",
+            supabaseKey: "${SB_KEY}"
           };
           EOF
 
@@ -60,11 +99,10 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           SALON_CODE: ${{ inputs.salon_code }}
         run: |
-          echo "Checking if Pages project '$SALON_CODE' exists..."
+          echo "Checking project $SALON_CODE..."
           if npx --yes wrangler@latest pages project list | grep -qw "$SALON_CODE"; then
-            echo "Project $SALON_CODE already exists."
+            echo "Exists."
           else
-            echo "Creating Pages project $SALON_CODE..."
             npx --yes wrangler@latest pages project create "$SALON_CODE" --production-branch=main
           fi
 
