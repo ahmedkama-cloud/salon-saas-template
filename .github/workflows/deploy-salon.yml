@@ -21,64 +21,45 @@ on:
         required: false
         default: ""
         type: string
-      address:
-        description: "Address"
-        required: false
-        default: ""
-        type: string
-  repository_dispatch:
-    types: [create-salon]
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repo
+      - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: Prepare salon build folder
-        shell: bash
+        env:
+          SALON_CODE: ${{ inputs.salon_code }}
+          SALON_NAME: ${{ inputs.salon_name }}
+          SALON_THEME: ${{ inputs.theme }}
+          SALON_PHONE: ${{ inputs.phone }}
         run: |
-          CODE="${{ github.event.inputs.salon_code || github.event.client_payload.salon_code }}"
-          NAME="${{ github.event.inputs.salon_name || github.event.client_payload.salon_name }}"
-          THEME="${{ github.event.inputs.theme || github.event.client_payload.theme || 'rose-or' }}"
-          PHONE="${{ github.event.inputs.phone || github.event.client_payload.phone || '' }}"
-          ADDR="${{ github.event.inputs.address || github.event.client_payload.address || '' }}"
-
-          if [ -z "$CODE" ] || [ -z "$NAME" ]; then
-            echo "Missing salon_code or salon_name"
-            exit 1
-          fi
-
           rm -rf build_salon
           mkdir -p build_salon
-          cp -r template/* build_salon/
+          cp -r template/. build_salon/
 
-          cat <<EOF >> build_salon/config.js
-
-          window.SALON_CONFIG = Object.assign({}, window.SALON_CONFIG || {}, {
-            salonCode: "${CODE}",
-            name: "${NAME}",
-            theme: "${THEME}",
-            phone: "${PHONE}",
-            address: "${ADDR}",
-            siteUrl: "https://${CODE}.pages.dev"
-          });
+          cat <<EOF > build_salon/config.js
+          window.SALON_CONFIG = {
+            code: "${SALON_CODE}",
+            name: "${SALON_NAME}",
+            theme: "${SALON_THEME}",
+            phone: "${SALON_PHONE}"
+          };
           EOF
 
-          echo "SALON_CODE=$CODE" >> "$GITHUB_ENV"
-
-      - name: Setup Node.js
-     uses: actions/setup-node@v4
-     with:
-       node-version: "22"
-
-   - name: Deploy to Cloudflare Pages
-     env:
-       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-       SALON_CODE: ${{ inputs.salon_code }}
-     run: |
-       npx --yes wrangler@latest pages deploy build_salon \
-         --project-name="$SALON_CODE" \
-         --branch=main
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SALON_CODE: ${{ inputs.salon_code }}
+        run: |
+          npx --yes wrangler@latest pages deploy build_salon \
+            --project-name="$SALON_CODE" \
+            --branch=main
