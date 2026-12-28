@@ -1,0 +1,76 @@
+name: Deploy New Salon to Cloudflare Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      salon_code:
+        description: "Salon code (e.g. salon-03)"
+        required: true
+        type: string
+      salon_name:
+        description: "Salon display name"
+        required: true
+        type: string
+      theme:
+        description: "Theme key (rose-or, noir-dore, vert-or, bleu-argent, terre-or)"
+        required: false
+        default: "rose-or"
+        type: string
+      phone:
+        description: "Phone number"
+        required: false
+        default: ""
+        type: string
+      address:
+        description: "Address"
+        required: false
+        default: ""
+        type: string
+  repository_dispatch:
+    types: [create-salon]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Prepare salon build folder
+        shell: bash
+        run: |
+          CODE="${{ github.event.inputs.salon_code || github.event.client_payload.salon_code }}"
+          NAME="${{ github.event.inputs.salon_name || github.event.client_payload.salon_name }}"
+          THEME="${{ github.event.inputs.theme || github.event.client_payload.theme || 'rose-or' }}"
+          PHONE="${{ github.event.inputs.phone || github.event.client_payload.phone || '' }}"
+          ADDR="${{ github.event.inputs.address || github.event.client_payload.address || '' }}"
+
+          if [ -z "$CODE" ] || [ -z "$NAME" ]; then
+            echo "Missing salon_code or salon_name"
+            exit 1
+          fi
+
+          rm -rf build_salon
+          mkdir -p build_salon
+          cp -r template/* build_salon/
+
+          cat <<EOF >> build_salon/config.js
+
+          window.SALON_CONFIG = Object.assign({}, window.SALON_CONFIG || {}, {
+            salonCode: "${CODE}",
+            name: "${NAME}",
+            theme: "${THEME}",
+            phone: "${PHONE}",
+            address: "${ADDR}",
+            siteUrl: "https://${CODE}.pages.dev"
+          });
+          EOF
+
+          echo "SALON_CODE=$CODE" >> "$GITHUB_ENV"
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy build_salon --project-name=${{ env.SALON_CODE }} --branch=main
