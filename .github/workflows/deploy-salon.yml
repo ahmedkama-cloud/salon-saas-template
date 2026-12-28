@@ -68,9 +68,17 @@ jobs:
 
           echo "SALON_CODE=$CODE" >> "$GITHUB_ENV"
 
-      - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy build_salon --project-name=${{ env.SALON_CODE }} --branch=main
+      - name: Setup Node.js
+     uses: actions/setup-node@v4
+     with:
+       node-version: "22"
+
+   - name: Deploy to Cloudflare Pages
+     env:
+       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+       SALON_CODE: ${{ inputs.salon_code }}
+     run: |
+       npx --yes wrangler@latest pages deploy build_salon \
+         --project-name="$SALON_CODE" \
+         --branch=main
