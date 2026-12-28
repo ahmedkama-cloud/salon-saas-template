@@ -54,6 +54,20 @@ jobs:
           };
           EOF
 
+      - name: Ensure Pages project exists
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SALON_CODE: ${{ inputs.salon_code }}
+        run: |
+          echo "Checking if Pages project '$SALON_CODE' exists..."
+          if npx --yes wrangler@latest pages project list | grep -qw "$SALON_CODE"; then
+            echo "Project $SALON_CODE already exists."
+          else
+            echo "Creating Pages project $SALON_CODE..."
+            npx --yes wrangler@latest pages project create "$SALON_CODE" --production-branch=main
+          fi
+
       - name: Deploy to Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
