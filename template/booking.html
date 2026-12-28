@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تفاصيل الحجز | Salon Élégance</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script src="config.js"></script>
+  <script>
+    const THEMES = {
+      'rose-or': { cream: '#FDF7F5', blush: '#F5E6E1', roseGold: '#C9A96E', roseDark: '#A67C52', charcoal: '#1A1A1A', muted: '#6E6A66' },
+      'noir-dore': { cream: '#0F0F0F', blush: '#1A1A1A', roseGold: '#D4AF37', roseDark: '#B8941F', charcoal: '#FFFFFF', muted: '#A0A0A0' },
+      'vert-or': { cream: '#F5F9F6', blush: '#E8F0EA', roseGold: '#2D6A4F', roseDark: '#1B4332', charcoal: '#1A1A1A', muted: '#5A6A5F' },
+      'bleu-argent': { cream: '#F4F7FB', blush: '#E1E8F5', roseGold: '#2C5282', roseDark: '#1A365D', charcoal: '#1A1A1A', muted: '#5A6A7F' },
+      'terre-or': { cream: '#FAF6F0', blush: '#F0E6D8', roseGold: '#8B5A2B', roseDark: '#5D3A1A', charcoal: '#1A1A1A', muted: '#6E5F4F' }
+    };
+    const CFG = window.SALON_CONFIG || {};
+    const THEME = THEMES[CFG.theme || 'rose-or'] || THEMES['rose-or'];
+
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          cream: THEME.cream, blush: THEME.blush, roseGold: THEME.roseGold,
+          roseDark: THEME.roseDark, charcoal: THEME.charcoal, muted: THEME.muted
+        },
+        fontFamily: { ar: ['Cairo', 'sans-serif'], serif: ['Playfair Display', 'serif'] }
+      }}
+    };
+  </script>
+
+  <style>
+    body { font-family: 'Cairo', sans-serif; background: #FDF7F5; color: #1A1A1A; }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-cream to-blush">
+
+  <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-blush max-w-md w-full space-y-5">
+    <div class="text-center space-y-2">
+      <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl"><i class="fa-solid fa-check"></i></div>
+      <h1 class="text-xl font-extrabold text-charcoal">تفاصيل حجزك</h1>
+      <p class="text-xs text-muted" id="booking-brand">Salon Élégance</p>
+      <div id="booking-ref" class="inline-block px-5 py-1.5 rounded-full bg-blush text-roseDark font-extrabold tracking-wider text-lg">#ELG-0000</div>
+    </div>
+
+    <div id="booking-content" class="bg-cream rounded-2xl p-4 text-sm space-y-3 border border-blush">
+      <p class="text-center text-muted text-xs py-6">جاري تحميل الحجز...</p>
+    </div>
+
+    <div id="booking-actions" class="hidden space-y-2.5">
+      <button type="button" onclick="showReschedule()" class="w-full py-3 rounded-full bg-blush hover:bg-roseGold/20 text-roseDark font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+        <i class="fa-solid fa-calendar-day"></i>
+        <span>تأجيل الحجز</span>
+      </button>
+      <button type="button" onclick="cancelBooking()" class="w-full py-3 rounded-full bg-red-50 hover:bg-red-100 text-red-600 font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+        <span>إلغاء الحجز</span>
+      </button>
+    </div>
+
+    <div id="policy-lock-msg" class="hidden text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-center leading-relaxed">
+      لا يمكن تعديل أو إلغاء الحجز في أقل من 24 ساعة قبل الموعد. يرجى التواصل مع الصالون مباشرة.
+    </div>
+
+    <div id="reschedule-form" class="hidden bg-blush/50 rounded-2xl p-4 border border-roseGold/30 space-y-3">
+      <label class="block text-xs font-bold text-muted">اختاري اليوم الجديد</label>
+      <input type="date" id="new-date" class="w-full px-4 py-3 rounded-2xl bg-white border border-blush focus:border-roseGold outline-none text-sm font-bold" />
+      <div class="flex gap-2">
+        <button type="button" onclick="confirmReschedule()" class="flex-1 py-2.5 rounded-full bg-roseGold hover:bg-roseDark text-white font-bold text-xs">
+          <i class="fa-solid fa-check me-1"></i> تأكيد التأجيل
+        </button>
+        <button type="button" onclick="hideReschedule()" class="py-2.5 px-4 rounded-full bg-cream text-muted font-bold text-xs">
+          إلغاء
+        </button>
+      </div>
+    </div>
+
+    <div class="space-y-2.5">
+      <a id="maps-btn" href="#" target="_blank" class="w-full py-3 rounded-full bg-charcoal hover:bg-roseDark text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+        <i class="fa-solid fa-map-location-dot text-lg"></i>
+        <span>الموقع على الخريطة</span>
+      </a>
+      <a href="index.html" class="block text-center text-xs text-muted hover:text-roseDark pt-2">← رجوع للموقع</a>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-6 start-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-charcoal text-white text-xs font-bold shadow-xl"></div>
+
+  <script>
+    const supabaseClient = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey);
+
+    let currentRef = null;
+    let currentBooking = null;
+
+    function getBookingDateTime(booking) {
+      const time = booking.booking_time && booking.booking_time !== '00:00' ? booking.booking_time : '09:00';
+      return new Date(`${booking.booking_date}T${time}:00`);
+    }
+
+    function canModifyWithin24h(booking) {
+      const appt = getBookingDateTime(booking);
+      const diffHours = (appt.getTime() - Date.now()) / (1000 * 60 * 60);
+      return diffHours >= 24;
+    }
+
+    async function loadBooking() {
+      document.getElementById('booking-brand').textContent = CFG.name || 'Salon';
+      document.getElementById('maps-btn').href = CFG.mapsUrl || '#';
+
+      const params = new URLSearchParams(window.location.search);
+      const ref = params.get('ref');
+      currentRef = ref;
+
+      if (!ref) {
+        document.getElementById('booking-content').innerHTML = `<p class="text-center text-red-500 text-sm py-6">رقم الحجز غير موجود في الرابط.</p>`;
+        return;
+      }
+
+      document.getElementById('booking-ref').textContent = `#${ref}`;
+
+      const { data, error } = await supabaseClient.from('bookings').select('*').eq('ref', ref).single();
+
+      if (error || !data) {
+        document.getElementById('booking-content').innerHTML = `<p class="text-center text-red-500 text-sm py-6">لم يتم العثور على الحجز.</p>`;
+        return;
+      }
+
+      currentBooking = data;
+
+      const services = Array.isArray(data.services) ? data.services.join('، ') : (data.services || '');
+      const statusText = data.status === 'confirmed' ? 'مؤكد' : data.status === 'pending' ? 'قيد الانتظار' : 'ملغى';
+      const statusColor = data.status === 'confirmed' ? 'text-emerald-700' : data.status === 'pending' ? 'text-amber-700' : 'text-red-600';
+
+      document.getElementById('booking-content').innerHTML = `
+        <div class="flex justify-between"><span class="text-muted">الاسم:</span><span class="font-bold text-charcoal">${data.client_name}</span></div>
+        <div class="flex justify-between"><span class="text-muted">الهاتف:</span><span class="font-bold text-charcoal" dir="ltr">${data.client_phone}</span></div>
+        <div class="flex justify-between"><span class="text-muted">التاريخ:</span><span class="font-bold text-charcoal">${data.booking_date}</span></div>
+        <div class="flex justify-between"><span class="text-muted">الأخصائية:</span><span class="font-bold text-charcoal">${data.stylist || '-'}</span></div>
+        <div class="flex justify-between"><span class="text-muted">الحالة:</span><span class="font-bold ${statusColor}">${statusText}</span></div>
+        <div class="border-t border-blush pt-2">
+          <p class="text-muted mb-1">الخدمات:</p>
+          <p class="font-bold text-charcoal text-xs">${services}</p>
+        </div>
+        <div class="bg-blush/60 rounded-xl p-3 flex justify-between items-center">
+          <span class="font-bold text-charcoal">المجموع:</span>
+          <span class="text-lg font-extrabold text-roseDark">${Number(data.total).toLocaleString()} دج</span>
+        </div>
+        <div class="border-t border-blush pt-2 text-xs text-muted flex items-start gap-2">
+          <i class="fa-solid fa-location-dot text-roseGold mt-0.5"></i>
+          <span>${CFG.address || ''}</span>
+        </div>
+      `;
+
+      document.getElementById('booking-actions').classList.add('hidden');
+      document.getElementById('policy-lock-msg').classList.add('hidden');
+
+      if (data.status === 'confirmed') {
+        if (canModifyWithin24h(data)) {
+          document.getElementById('booking-actions').classList.remove('hidden');
+          const minDate = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+          document.getElementById('new-date').min = minDate;
+          document.getElementById('new-date').value = data.booking_date >= minDate ? data.booking_date : minDate;
+        } else {
+          document.getElementById('policy-lock-msg').classList.remove('hidden');
+        }
+      }
+    }
+
+    function showReschedule() {
+      if (!currentBooking || !canModifyWithin24h(currentBooking)) {
+        showToast('لا يمكن التأجيل في أقل من 24 ساعة');
+        return;
+      }
+      document.getElementById('reschedule-form').classList.remove('hidden');
+      document.getElementById('booking-actions').classList.add('hidden');
+    }
+
+    function hideReschedule() {
+      document.getElementById('reschedule-form').classList.add('hidden');
+      document.getElementById('booking-actions').classList.remove('hidden');
+    }
+
+    async function confirmReschedule() {
+      if (!currentBooking || !canModifyWithin24h(currentBooking)) {
+        showToast('لا يمكن التأجيل في أقل من 24 ساعة');
+        return;
+      }
+      const newDate = document.getElementById('new-date').value;
+      if (!newDate) { showToast('اختاري التاريخ'); return; }
+
+      const minDate = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+      if (newDate < minDate) {
+        showToast('يجب اختيار تاريخ يبعد بـ 24 ساعة على الأقل');
+        return;
+      }
+
+      const { error } = await supabaseClient
+        .from('bookings')
+        .update({ booking_date: newDate })
+        .eq('ref', currentRef);
+
+      if (error) { showToast('خطأ في التأجيل'); return; }
+
+      showToast('تم تأجيل الحجز ✓');
+      hideReschedule();
+      await loadBooking();
+    }
+
+    async function cancelBooking() {
+      if (!currentBooking || !canModifyWithin24h(currentBooking)) {
+        showToast('لا يمكن الإلغاء في أقل من 24 ساعة');
+        return;
+      }
+      const { error } = await supabaseClient
+        .from('bookings')
+        .update({ status: 'cancelled' })
+        .eq('ref', currentRef);
+
+      if (error) { showToast('خطأ في الإلغاء'); return; }
+
+      showToast('تم إلغاء الحجز ✓');
+      await loadBooking();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2500);
+    }
+
+    window.addEventListener('DOMContentLoaded', loadBooking);
+  </script>
+</body>
+</html>
+```[cite: 11]
+
+---
+
+## 2. `index_4.html` — التعديلات المطلوبة (24h)
+
+* **سياسة الإلغاء (AR & FR):** بدّلت `12 ساعة` بـ `24 ساعة` في `cancel_policy`[cite: 12].
+* **التحقق قبل الحجز (`handleBookingSubmit`):** زدت فحص `date >= min24hDate` باش ما ي-t-savelch حجز أقل من 24 ساعة (ila habbit تخلي الحجز الفوري مفتوح كيما كان، نحي شرط `min24hDate` من `handleBookingSubmit` w khalli غير النص 24h)[cite: 12].
+
+```javascript
+// داخل handleBookingSubmit في index_4.html:
+const minDate24h = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+if (date < minDate24h) {
+  showToast(currentLang === 'ar' ? 'يرجى اختيار موعد يبعد بـ 24 ساعة على الأقل' : 'Veuillez choisir un créneau au moins 24h à l’avance');
+  return;
+}

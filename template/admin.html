@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الإدارة | Flora Beauté</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script src="config.js"></script>
+  <script>
+    const THEMES = {
+      'rose-or': { cream: '#FDF7F5', blush: '#F5E6E1', roseGold: '#C9A96E', roseDark: '#A67C52', charcoal: '#1A1A1A', muted: '#6E6A66' },
+      'noir-dore': { cream: '#0F0F0F', blush: '#1A1A1A', roseGold: '#D4AF37', roseDark: '#B8941F', charcoal: '#FFFFFF', muted: '#A0A0A0' },
+      'vert-or': { cream: '#F5F9F6', blush: '#E8F0EA', roseGold: '#2D6A4F', roseDark: '#1B4332', charcoal: '#1A1A1A', muted: '#5A6A5F' },
+      'bleu-argent': { cream: '#F4F7FB', blush: '#E1E8F5', roseGold: '#2C5282', roseDark: '#1A365D', charcoal: '#1A1A1A', muted: '#5A6A7F' },
+      'terre-or': { cream: '#FAF6F0', blush: '#F0E6D8', roseGold: '#8B5A2B', roseDark: '#5D3A1A', charcoal: '#1A1A1A', muted: '#6E5F4F' }
+    };
+    const CFG = window.SALON_CONFIG || {};
+    const THEME = THEMES[CFG.theme || 'rose-or'] || THEMES['rose-or'];
+
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          cream: THEME.cream, blush: THEME.blush, roseGold: THEME.roseGold,
+          roseDark: THEME.roseDark, charcoal: THEME.charcoal, muted: THEME.muted
+        },
+        fontFamily: { ar: ['Cairo', 'sans-serif'], serif: ['Playfair Display', 'serif'] }
+      }}
+    };
+  </script>
+
+  <style>
+    body { font-family: 'Cairo', sans-serif; background: #FDF7F5; color: #1A1A1A; }
+    .glass { background: rgba(255,255,255,0.9); backdrop-filter: blur(10px); }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-cream to-blush">
+    <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-2xl border border-blush max-w-md w-full space-y-6">
+      <div class="text-center space-y-2">
+        <div class="w-16 h-16 mx-auto rounded-full bg-roseGold text-white flex items-center justify-center text-2xl"><i class="fa-solid fa-lock"></i></div>
+        <h1 class="text-2xl font-extrabold text-charcoal">لوحة الإدارة</h1>
+        <p class="text-xs text-muted" id="admin-brand">Flora Beauté</p>
+      </div>
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1.5">الإيميل</label>
+          <input type="email" id="login-email" required dir="ltr" placeholder="admin@example.com" class="w-full px-4 py-3 rounded-2xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1.5">كلمة السر</label>
+          <div class="relative">
+            <input type="password" id="login-password" required dir="ltr" placeholder="••••••••" class="w-full ps-12 pe-4 py-3 rounded-2xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" />
+            <button type="button" onclick="togglePassword()" class="absolute top-1/2 -translate-y-1/2 start-3 text-muted hover:text-roseDark" aria-label="إظهار كلمة السر">
+              <i id="password-eye" class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <p id="login-error" class="hidden text-xs text-red-600 bg-red-50 p-3 rounded-xl border border-red-200"></p>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-roseGold hover:bg-roseDark text-white font-bold transition-colors">
+          <i class="fa-solid fa-right-to-bracket me-2"></i> دخول
+        </button>
+        <div class="text-center pt-1">
+          <button type="button" onclick="handleForgotPassword()" class="text-xs font-bold text-roseDark hover:underline">نسيت كلمة السر؟</button>
+        </div>
+      </form>
+      <a href="index.html" class="block text-center text-xs text-muted hover:text-roseDark">← رجوع للموقع</a>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="hidden min-h-screen">
+    <header class="glass sticky top-0 z-40 border-b border-blush">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-roseGold text-white flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></div>
+          <div>
+            <h1 class="font-extrabold text-charcoal text-sm sm:text-base">لوحة الإدارة</h1>
+            <p id="user-email" class="text-[11px] text-muted" dir="ltr"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="index.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-full border border-blush text-muted hover:bg-cream">
+            <i class="fa-solid fa-globe"></i> الموقع
+          </a>
+          <button onclick="handleLogout()" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-full bg-charcoal text-white hover:bg-roseDark">
+            <i class="fa-solid fa-right-from-bracket"></i> خروج
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-8">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-blush shadow-card">
+          <p class="text-xs text-muted font-bold">إجمالي الحجوزات</p>
+          <p id="stat-total" class="text-3xl font-extrabold text-charcoal mt-1">0</p>
+        </div>
+        <div class="bg-emerald-50 rounded-2xl p-5 border border-emerald-100">
+          <p class="text-xs text-emerald-700 font-bold">حجوزات مؤكدة</p>
+          <p id="stat-confirmed" class="text-3xl font-extrabold text-emerald-700 mt-1">0</p>
+        </div>
+        <div class="bg-cream rounded-2xl p-5 border border-roseGold/20">
+          <p class="text-xs text-roseDark font-bold">الإيراد الفعلي (مدفوع)</p>
+          <p id="stat-revenue" class="text-3xl font-extrabold text-roseDark mt-1">0 دج</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 border-b border-blush pb-3">
+        <button onclick="switchTab('bookings')" id="tab-bookings" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-roseGold text-white"><i class="fa-solid fa-calendar-check me-1"></i> الحجوزات</button>
+        <button onclick="switchTab('services')" id="tab-services" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-cream text-muted hover:bg-blush"><i class="fa-solid fa-scissors me-1"></i> الخدمات</button>
+        <button onclick="switchTab('gallery')" id="tab-gallery" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-cream text-muted hover:bg-blush"><i class="fa-solid fa-images me-1"></i> المعرض</button>
+        <button onclick="switchTab('stylists')" id="tab-stylists" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-cream text-muted hover:bg-blush"><i class="fa-solid fa-user-tie me-1"></i> الأخصائيات</button>
+        <button onclick="switchTab('stats')" id="tab-stats" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-cream text-muted hover:bg-blush"><i class="fa-solid fa-chart-column me-1"></i> الإحصائيات</button>
+      </div>
+
+      <div id="panel-bookings" class="space-y-4">
+        <div class="bg-white rounded-2xl border border-blush overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-cream text-muted text-xs">
+                <tr>
+                  <th class="p-3 text-start">المرجع</th>
+                  <th class="p-3 text-start">الزبونة</th>
+                  <th class="p-3 text-start">الخدمات</th>
+                  <th class="p-3 text-start">الأخصائية</th>
+                  <th class="p-3 text-start">اليوم</th>
+                  <th class="p-3 text-start">السعر</th>
+                  <th class="p-3 text-start">الحالة</th>
+                  <th class="p-3 text-start">مدفوع</th>
+                  <th class="p-3 text-start">إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="bookings-tbody" class="divide-y divide-blush"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-services" class="hidden space-y-4">
+        <div class="flex justify-between items-center">
+          <h2 class="font-extrabold text-charcoal text-lg">إدارة الخدمات</h2>
+          <button onclick="openServiceModal()" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-roseGold hover:bg-roseDark text-white text-sm font-bold">
+            <i class="fa-solid fa-plus"></i> خدمة جديدة
+          </button>
+        </div>
+        <div id="services-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div id="panel-gallery" class="hidden space-y-4">
+        <div class="flex justify-between items-center">
+          <h2 class="font-extrabold text-charcoal text-lg">إدارة المعرض</h2>
+          <label class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-roseGold hover:bg-roseDark text-white text-sm font-bold cursor-pointer">
+            <i class="fa-solid fa-upload"></i> رفع صورة
+            <input type="file" id="gallery-upload" accept="image/*" onchange="handleGalleryUpload(event)" class="hidden" />
+          </label>
+        </div>
+        <div id="gallery-list" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <div id="panel-stylists" class="hidden space-y-4">
+        <div class="flex justify-between items-center">
+          <h2 class="font-extrabold text-charcoal text-lg">إدارة الأخصائيات</h2>
+          <button onclick="openStylistModal()" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-roseGold hover:bg-roseDark text-white text-sm font-bold">
+            <i class="fa-solid fa-plus"></i> أخصائية جديدة
+          </button>
+        </div>
+        <div id="stylists-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <div id="panel-stats" class="hidden space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <h2 class="font-extrabold text-charcoal text-lg">أداء الأخصائيات</h2>
+          <div class="flex flex-wrap gap-2">
+            <select id="stats-period" onchange="renderStylistStats()" class="px-4 py-2 rounded-full bg-white border border-blush text-xs font-bold text-charcoal outline-none">
+              <option value="week">هذا الأسبوع (7 أيام)</option>
+              <option value="month" selected>هذا الشهر</option>
+              <option value="all">الكل</option>
+            </select>
+            <select id="stats-filter" onchange="renderStylistStats()" class="px-4 py-2 rounded-full bg-white border border-blush text-xs font-bold text-charcoal outline-none">
+              <option value="active">غير الملغاة</option>
+              <option value="confirmed">المؤكدة فقط</option>
+              <option value="paid">المدفوعة فقط</option>
+            </select>
+            <button type="button" onclick="exportStylistStatsCSV()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-charcoal hover:bg-roseDark text-white text-xs font-bold transition-colors">
+              <i class="fa-solid fa-file-csv"></i> تصدير CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-blush overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-cream text-muted text-xs">
+                <tr>
+                  <th class="p-3 text-start">الأخصائية</th>
+                  <th class="p-3 text-start">عدد الحجوزات</th>
+                  <th class="p-3 text-start">عدد الخدمات</th>
+                  <th class="p-3 text-start">الإجمالي</th>
+                  <th class="p-3 text-start">المدفوع</th>
+                </tr>
+              </thead>
+              <tbody id="stats-tbody" class="divide-y divide-blush"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT PRICE / PAYMENT MODAL -->
+  <div id="edit-price-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-blush space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 class="font-extrabold text-charcoal text-lg">تعديل السعر قبل الدفع</h3>
+        <button onclick="closeEditPriceModal()" class="w-9 h-9 rounded-full bg-cream text-muted hover:text-charcoal flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p id="edit-price-ref" class="text-xs font-bold text-roseDark"></p>
+      <form onsubmit="saveBookingPrice(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1.5">السعر النهائي (دج) *</label>
+          <input id="edit-price-input" type="number" min="0" step="50" required class="w-full px-4 py-3 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm font-bold" />
+        </div>
+        <label class="flex items-center gap-2 text-sm font-bold text-charcoal cursor-pointer">
+          <input id="edit-price-paid" type="checkbox" class="w-4 h-4 accent-roseGold" />
+          <span>تعليم الحجز كـ "مدفوع"</span>
+        </label>
+        <div class="flex gap-2 pt-2">
+          <button type="submit" class="flex-1 py-2.5 rounded-full bg-roseGold hover:bg-roseDark text-white font-bold text-sm">حفظ</button>
+          <button type="button" onclick="closeEditPriceModal()" class="px-4 py-2.5 rounded-full bg-cream text-muted font-bold text-sm">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SERVICE MODAL -->
+  <div id="service-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-blush max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-5">
+        <h3 id="service-modal-title" class="font-extrabold text-charcoal text-lg">خدمة جديدة</h3>
+        <button onclick="closeServiceModal()" class="w-9 h-9 rounded-full bg-cream text-muted hover:text-charcoal flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="service-form" onsubmit="handleServiceSave(event)" class="space-y-4">
+        <input type="hidden" id="service-id" />
+        <div class="grid grid-cols-2 gap-4">
+          <div><label class="block text-xs font-bold text-muted mb-1.5">الاسم (عربي) *</label><input type="text" id="service-name-ar" required class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
+          <div><label class="block text-xs font-bold text-muted mb-1.5">Nom (FR) *</label><input type="text" id="service-name-fr" required dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div><label class="block text-xs font-bold text-muted mb-1.5">الوصف (عربي)</label><textarea id="service-desc-ar" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm resize-none"></textarea></div>
+          <div><label class="block text-xs font-bold text-muted mb-1.5">Description (FR)</label><textarea id="service-desc-fr" rows="2" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm resize-none"></textarea></div>
+        </div>
+        <div class="grid grid-cols-3 gap-4">
+          <div><label class="block text-xs font-bold text-muted mb-1.5">السعر (دج) *</label><input type="number" id="service-price" required min="0" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
+          <div><label class="block text-xs font-bold text-muted mb-1.5">المدة (دقيقة) *</label><input type="number" id="service-duration" required min="1" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
+          <div><label class="block text-xs font-bold text-muted mb-1.5">الفئة *</label><select id="service-category" required class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm"><option value="hair">شعر وقص</option><option value="color">صباغة وعلاج</option><option value="makeup">مكياج</option><option value="nails">أظافر</option><option value="bridal">عرائس ومناسبات</option></select></div>
+        </div>
+        <div><label class="block text-xs font-bold text-muted mb-1.5">الأيقونة (Font Awesome)</label><input type="text" id="service-icon" dir="ltr" placeholder="fa-scissors" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
+        <button type="submit" class="w-full py-3 rounded-full bg-roseGold hover:bg-roseDark text-white font-bold"><i class="fa-solid fa-save me-1"></i> حفظ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- STYLIST MODAL -->
+  <div id="stylist-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-blush max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-5">
+        <h3 id="stylist-modal-title" class="font-extrabold text-charcoal text-lg">أخصائية جديدة</h3>
+        <button onclick="closeStylistModal()" class="w-9 h-9 rounded-full bg-cream text-muted hover:text-charcoal flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="stylist-form" onsubmit="handleStylistSave(event)" class="space-y-4">
+        <input type="hidden" id="stylist-id" />
+        <div><label class="block text-xs font-bold text-muted mb-1.5">الاسم (عربي) *</label><input type="text" id="stylist-name-ar" required placeholder="سارة" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
+        <div><label class="block text-xs font-bold text-muted mb-1.5">Nom (FR) *</label><input type="text" id="stylist-name-fr" required dir="ltr" placeholder="Sara" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
+        <div><label class="block text-xs font-bold text-muted mb-1.5">الأيقونة (Font Awesome)</label><input type="text" id="stylist-icon" dir="ltr" placeholder="fa-user-check" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
+
+        <div>
+          <label class="block text-xs font-bold text-muted mb-2">أيام العمل *</label>
+          <div class="grid grid-cols-7 gap-1.5">
+            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="0" /><span class="text-[10px] mt-1">أحد</span></label>
+            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="1" /><span class="text-[10px] mt-1">إثنين</span></label>
+            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="2" /><span class="text-[10px] mt-1">ثلاثاء</span></label>
+            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="3" /><span class="text-[10px] mt-1">أربعاء</span></label>
+            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="4" /><span class="text-[10px] mt-1">خميس</span></label>
+            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="5" /><span class="text-[10px] mt-1">جمعة</span></label>
+            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="6" /><span class="text-[10px] mt-1">سبت</span></label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-muted mb-1.5">السعة في اليوم *</label>
+          <input type="number" id="stylist-capacity" required min="1" max="20" value="3" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" />
+          <p class="text-[11px] text-muted mt-1">شحال زبونة تقدر تاخد في اليوم</p>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-full bg-roseGold hover:bg-roseDark text-white font-bold"><i class="fa-solid fa-save me-1"></i> حفظ</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-6 start-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-charcoal text-white text-xs font-bold shadow-xl"></div>
+
+  <script>
+    const supabaseClient = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey);
+
+    let salonId = null;
+    let currentUser = null;
+    let bookingsList = [];
+    let servicesList = [];
+    let galleryList = [];
+    let stylistsList = [];
+    let scheduleList = [];
+    let pendingPriceBooking = null;
+    let lastStatsRows = [];
+
+    async function loadSalon() {
+      const { data, error } = await supabaseClient
+        .from('salons')
+        .select('*')
+        .eq('code', CFG.salonCode)
+        .single();
+      if (error || !data) { console.error('Salon not found:', CFG.salonCode); return; }
+      salonId = data.id;
+      if (data.name) {
+        const brandEl = document.getElementById('admin-brand');
+        if (brandEl) brandEl.textContent = data.name;
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('admin-brand').textContent = CFG.name || 'Salon';
+      document.title = `لوحة الإدارة | ${CFG.name || 'Salon'}`;
+
+      await loadSalon();
+
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session) {
+        currentUser = session.user;
+        showDashboard();
+      }
+    });
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const errorEl = document.getElementById('login-error');
+      errorEl.classList.add('hidden');
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) { errorEl.textContent = 'خطأ في الدخول: ' + (error.message || ''); errorEl.classList.remove('hidden'); return; }
+      currentUser = data.user;
+      showDashboard();
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('login-password');
+      const eye = document.getElementById('password-eye');
+      if (input.type === 'password') { input.type = 'text'; eye.className = 'fa-solid fa-eye-slash'; }
+      else { input.type = 'password'; eye.className = 'fa-solid fa-eye'; }
+    }
+
+    async function handleForgotPassword() {
+      const email = document.getElementById('login-email').value.trim();
+      const errorEl = document.getElementById('login-error');
+      errorEl.classList.add('hidden');
+      if (!email) { errorEl.textContent = 'اكتب الإيميل أولاً'; errorEl.classList.remove('hidden'); return; }
+      const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/admin.html' });
+      if (error) { errorEl.textContent = 'خطأ: ' + (error.message || ''); errorEl.classList.remove('hidden'); return; }
+      alert('بعثنالك رابط على الإيميل.');
+    }
+
+    async function handleLogout() { await supabaseClient.auth.signOut(); location.reload(); }
+
+    function showDashboard() {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('dashboard').classList.remove('hidden');
+      document.getElementById('user-email').textContent = currentUser?.email || '';
+      loadAll();
+    }
+
+    async function loadAll() {
+      await loadSchedule();
+      await loadStylists();
+      await Promise.all([loadBookings(), loadServices(), loadGallery()]);
+      renderStylistStats();
+    }
+
+    async function loadBookings() {
+      const { data, error } = await supabaseClient.from('bookings').select('*').eq('salon_id', salonId).order('created_at', { ascending: false });
+      if (error) { console.error(error); return; }
+      bookingsList = (data || []).map(b => ({ ...b, paid: b.paid || false }));
+      renderBookings();
+      renderStylistStats();
+    }
+
+    async function loadServices() {
+      const { data, error } = await supabaseClient.from('services').select('*').eq('salon_id', salonId).order('id');
+      if (error) { console.error(error); return; }
+      servicesList = data || [];
+      renderServices();
+    }
+
+    async function loadGallery() {
+      const { data, error } = await supabaseClient.from('gallery').select('*').eq('salon_id', salonId).order('created_at', { ascending: false });
+      if (error) { console.error(error); return; }
+      galleryList = data || [];
+      renderGallery();
+    }
+
+    async function loadStylists() {
+      const { data, error } = await supabaseClient.from('stylists').select('*').eq('active', true).eq('salon_id', salonId).order('id');
+      if (error) { console.error(error); return; }
+      stylistsList = data || [];
+      await loadSchedule();
+      renderStylists();
+      renderStylistStats();
+    }
+
+    async function loadSchedule() {
+      const { data, error } = await supabaseClient.from('stylist_schedule').select('*').eq('active', true).eq('salon_id', salonId);
+      if (error) { console.error(error); return; }
+      scheduleList = data || [];
+    }
+
+    function switchTab(tab) {
+      ['bookings', 'services', 'gallery', 'stylists', 'stats'].forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('tab-' + t).className = t === tab
+          ? 'tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-roseGold text-white'
+          : 'tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-cream text-muted hover:bg-blush';
+      });
+      if (tab === 'stats') renderStylistStats();
+    }
+
+    function formatLocalISO(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getPeriodStartISO(period) {
+      const now = new Date();
+      if (period === 'week') {
+        const d = new Date(now);
+        d.setDate(now.getDate() - 7);
+        return formatLocalISO(d);
+      }
+      if (period === 'month') {
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
+      }
+      return null;
+    }
+
+    function computeStylistStats() {
+      const period = document.getElementById('stats-period')?.value || 'month';
+      const filter = document.getElementById('stats-filter')?.value || 'active';
+      const startISO = getPeriodStartISO(period);
+
+      const aliasToKey = new Map();
+      const keyMeta = new Map();
+
+      stylistsList.forEach(s => {
+        const key = s.code || String(s.id);
+        keyMeta.set(key, { name: s.name_ar || s.name_fr || key, code: s.code || '' });
+        [s.code, s.name_ar, s.name_fr, String(s.id)].filter(Boolean).forEach(a => {
+          aliasToKey.set(String(a).trim().toLowerCase(), key);
+        });
+      });
+
+      const filtered = bookingsList.filter(b => {
+        if (startISO && (b.booking_date || '') < startISO) return false;
+        if (filter === 'active' && b.status === 'cancelled') return false;
+        if (filter === 'confirmed' && b.status !== 'confirmed') return false;
+        if (filter === 'paid' && !b.paid) return false;
+        return true;
+      });
+
+      const stats = new Map();
+      filtered.forEach(b => {
+        const raw = String(b.stylist || 'غير محدد').trim();
+        const key = aliasToKey.get(raw.toLowerCase()) || raw;
+        if (!keyMeta.has(key)) keyMeta.set(key, { name: raw, code: '' });
+
+        const cur = stats.get(key) || { bookings: 0, services: 0, total: 0, paid: 0 };
+        const svcCount = Array.isArray(b.services) ? b.services.length : (b.services ? 1 : 0);
+        const amount = Number(b.total || 0);
+
+        cur.bookings += 1;
+        cur.services += svcCount;
+        cur.total += amount;
+        if (b.paid) cur.paid += amount;
+        stats.set(key, cur);
+      });
+
+      return Array.from(stats.entries())
+        .map(([key, s]) => {
+          const meta = keyMeta.get(key) || { name: key, code: '' };
+          return { key, name: meta.name, code: meta.code, ...s };
+        })
+        .sort((a, b) => b.bookings - a.bookings || b.total - a.total);
+    }
+
+    function renderStylistStats() {
+      const tbody = document.getElementById('stats-tbody');
+      if (!tbody) return;
+      const rows = computeStylistStats();
+      lastStatsRows = rows;
+
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-xs text-muted">لا توجد بيانات في هذه الفترة</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-cream/50">
+          <td class="p-3 font-bold text-charcoal">${r.name} ${r.code ? `<span class="text-[11px] text-muted ms-1">(${r.code})</span>` : ''}</td>
+          <td class="p-3 font-extrabold text-roseDark">${r.bookings}</td>
+          <td class="p-3 font-bold">${r.services}</td>
+          <td class="p-3 font-bold">${r.total.toLocaleString()} دج</td>
+          <td class="p-3 font-extrabold text-emerald-700">${r.paid.toLocaleString()} دج</td>
+        </tr>
+      `).join('');
+    }
+
+    function csvEscape(val) {
+      const str = String(val ?? '');
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+
+    function exportStylistStatsCSV() {
+      const rows = lastStatsRows.length ? lastStatsRows : computeStylistStats();
+      if (!rows.length) {
+        showToast('لا توجد بيانات للتصدير');
+        return;
+      }
+
+      const period = document.getElementById('stats-period')?.value || 'month';
+      const filter = document.getElementById('stats-filter')?.value || 'active';
+
+      const headers = ['الأخصائية', 'الرمز', 'الفترة', 'الحالة', 'عدد الحجوزات', 'عدد الخدمات', 'الإجمالي (دج)', 'المدفوع (دج)'];
+      const lines = [
+        headers.map(csvEscape).join(','),
+        ...rows.map(r => [
+          r.name,
+          r.code,
+          period,
+          filter,
+          r.bookings,
+          r.services,
+          r.total,
+          r.paid
+        ].map(csvEscape).join(','))
+      ];
+
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `stylist-stats-${period}-${formatLocalISO(new Date())}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير CSV ✓');
+    }
+
+    function renderBookings() {
+      const tbody = document.getElementById('bookings-tbody');
+      const confirmed = bookingsList.filter(b => b.status === 'confirmed');
+      const paidList = bookingsList.filter(b => b.paid === true);
+      const revenue = paidList.reduce((sum, b) => sum + Number(b.total || 0), 0);
+
+      document.getElementById('stat-total').textContent = bookingsList.length;
+      document.getElementById('stat-confirmed').textContent = confirmed.length;
+      document.getElementById('stat-revenue').textContent = revenue.toLocaleString() + ' دج';
+
+      if (bookingsList.length === 0) { tbody.innerHTML = '<tr><td colspan="9" class="p-6 text-center text-xs text-muted">لا توجد حجوزات</td></tr>'; return; }
+
+      tbody.innerHTML = bookingsList.map(b => {
+        const badge = b.status === 'confirmed' ? 'bg-emerald-100 text-emerald-700' : b.status === 'pending' ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-600';
+        const statusText = b.status === 'confirmed' ? 'مؤكد' : b.status === 'pending' ? 'قيد الانتظار' : 'ملغى';
+        const services = Array.isArray(b.services) ? b.services.join('، ') : (b.services || '');
+        const paidBtn = b.paid
+          ? `<button type="button" onclick="togglePayment('${b.ref}')" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 hover:opacity-80">مدفوع ✓</button>`
+          : `<button type="button" onclick="editBookingPrice('${b.ref}', true)" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-700 hover:opacity-80">غير مدفوع</button>`;
+        return `
+          <tr class="hover:bg-cream/50">
+            <td class="p-3 font-bold text-roseDark whitespace-nowrap">#${b.ref}</td>
+            <td class="p-3"><div class="font-bold text-charcoal">${b.client_name}</div><div class="text-[11px] text-muted" dir="ltr">${b.client_phone}</div></td>
+            <td class="p-3 text-xs max-w-[200px]">${services}</td>
+            <td class="p-3 text-xs font-bold text-charcoal whitespace-nowrap">${b.stylist || '-'}</td>
+            <td class="p-3 text-xs whitespace-nowrap">${b.booking_date}</td>
+            <td class="p-3 whitespace-nowrap">
+              <button type="button" onclick="editBookingPrice('${b.ref}')" class="font-extrabold text-roseDark hover:underline cursor-pointer" title="تعديل السعر قبل الدفع">
+                ${Number(b.total || 0).toLocaleString()} دج
+              </button>
+            </td>
+            <td class="p-3 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badge}">${statusText}</span></td>
+            <td class="p-3 whitespace-nowrap">${paidBtn}</td>
+            <td class="p-3 whitespace-nowrap"><button type="button" onclick="toggleBookingStatus('${b.ref}')" class="text-xs font-bold px-3 py-1 rounded-full border border-blush hover:bg-blush">${b.status === 'confirmed' ? 'إلغاء' : 'تأكيد'}</button></td>
+          </tr>`;
+      }).join('');
+    }
+
+    function editBookingPrice(ref, markPaidByDefault = null) {
+      const target = bookingsList.find(b => b.ref === ref);
+      if (!target) return;
+      pendingPriceBooking = { ref };
+      document.getElementById('edit-price-ref').textContent = `الحجز #${ref} — ${target.client_name}`;
+      const input = document.getElementById('edit-price-input');
+      const paidCheckbox = document.getElementById('edit-price-paid');
+      input.value = Number(target.total || 0);
+      paidCheckbox.checked = markPaidByDefault !== null ? markPaidByDefault : Boolean(target.paid);
+      document.getElementById('edit-price-modal').classList.remove('hidden');
+      input.focus();
+    }
+
+    function closeEditPriceModal() {
+      pendingPriceBooking = null;
+      document.getElementById('edit-price-modal').classList.add('hidden');
+    }
+
+    async function saveBookingPrice(e) {
+      e.preventDefault();
+      if (!pendingPriceBooking) return;
+
+      const newTotal = Number(document.getElementById('edit-price-input').value);
+      const markPaid = document.getElementById('edit-price-paid').checked;
+
+      if (!Number.isFinite(newTotal) || newTotal < 0) {
+        showToast('أدخل سعراً صحيحاً');
+        return;
+      }
+
+      const { error } = await supabaseClient
+        .from('bookings')
+        .update({ total: newTotal, paid: markPaid })
+        .eq('ref', pendingPriceBooking.ref);
+
+      if (error) { console.error(error); showToast('تعذر تحديث السعر'); return; }
+
+      closeEditPriceModal();
+      showToast(markPaid ? 'تم تحديث السعر وتأكيد الدفع ✓' : 'تم تحديث السعر ✓');
+      await loadBookings();
+    }
+
+    async function toggleBookingStatus(ref) {
+      const target = bookingsList.find(b => b.ref === ref);
+      if (!target) return;
+      const newStatus = target.status === 'confirmed' ? 'cancelled' : 'confirmed';
+      const { error } = await supabaseClient.from('bookings').update({ status: newStatus }).eq('ref', ref);
+      if (error) { showToast('خطأ'); return; }
+      showToast('تم التحديث');
+      await loadBookings();
+    }
+
+    async function togglePayment(ref) {
+      const target = bookingsList.find(b => b.ref === ref);
+      if (!target) return;
+      const newPaid = !target.paid;
+      const { error } = await supabaseClient.from('bookings').update({ paid: newPaid }).eq('ref', ref);
+      if (error) { showToast('خطأ'); return; }
+      showToast(newPaid ? 'تم تأكيد الدفع ✓' : 'تم إلغاء الدفع');
+      await loadBookings();
+    }
+
+    function renderServices() {
+      const container = document.getElementById('services-list');
+      if (servicesList.length === 0) { container.innerHTML = '<p class="col-span-full text-center text-xs text-muted py-10">لا توجد خدمات</p>'; return; }
+      container.innerHTML = servicesList.map(s => `
+        <div class="bg-white rounded-2xl p-5 border border-blush shadow-card ${!s.active ? 'opacity-50' : ''}">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div class="w-11 h-11 rounded-xl bg-blush text-roseDark flex items-center justify-center"><i class="fa-solid ${s.icon || 'fa-spa'}"></i></div>
+            <span class="text-xs font-bold text-roseDark">${Number(s.price).toLocaleString()} دج</span>
+          </div>
+          <h3 class="font-bold text-charcoal text-sm">${s.name_ar}</h3>
+          <p class="text-[11px] text-muted mt-1" dir="ltr">${s.name_fr}</p>
+          <p class="text-xs text-muted mt-2">${s.duration} دقيقة • ${s.category}</p>
+          <div class="flex gap-2 mt-4">
+            <button onclick="openServiceModal(${s.id})" class="flex-1 py-2 rounded-full bg-cream hover:bg-blush text-xs font-bold text-charcoal"><i class="fa-solid fa-pen"></i> تعديل</button>
+            <button onclick="deleteService(${s.id})" class="py-2 px-3 rounded-full bg-red-50 hover:bg-red-100 text-xs font-bold text-red-600"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>`).join('');
+    }
+
+    function openServiceModal(id = null) {
+      document.getElementById('service-form').reset();
+      document.getElementById('service-id').value = '';
+      document.getElementById('service-modal-title').textContent = 'خدمة جديدة';
+      if (id) {
+        const s = servicesList.find(x => x.id === id);
+        if (s) {
+          document.getElementById('service-modal-title').textContent = 'تعديل الخدمة';
+          document.getElementById('service-id').value = s.id;
+          document.getElementById('service-name-ar').value = s.name_ar;
+          document.getElementById('service-name-fr').value = s.name_fr;
+          document.getElementById('service-desc-ar').value = s.desc_ar || '';
+          document.getElementById('service-desc-fr').value = s.desc_fr || '';
+          document.getElementById('service-price').value = s.price;
+          document.getElementById('service-duration').value = s.duration;
+          document.getElementById('service-category').value = s.category;
+          document.getElementById('service-icon').value = s.icon || '';
+        }
+      }
+      document.getElementById('service-modal').classList.remove('hidden');
+    }
+
+    function closeServiceModal() { document.getElementById('service-modal').classList.add('hidden'); }
+
+    async function handleServiceSave(e) {
+      e.preventDefault();
+      const id = document.getElementById('service-id').value;
+      const payload = {
+        name_ar: document.getElementById('service-name-ar').value.trim(),
+        name_fr: document.getElementById('service-name-fr').value.trim(),
+        desc_ar: document.getElementById('service-desc-ar').value.trim() || null,
+        desc_fr: document.getElementById('service-desc-fr').value.trim() || null,
+        price: Number(document.getElementById('service-price').value),
+        duration: Number(document.getElementById('service-duration').value),
+        category: document.getElementById('service-category').value,
+        icon: document.getElementById('service-icon').value.trim() || 'fa-spa',
+        active: true
+      };
+      let error;
+      if (id) ({ error } = await supabaseClient.from('services').update(payload).eq('id', id));
+      else ({ error } = await supabaseClient.from('services').insert([{ ...payload, salon_id: salonId }]));
+      if (error) { console.error(error); showToast('خطأ في الحفظ'); return; }
+      closeServiceModal();
+      showToast(id ? 'تم التعديل' : 'تمت الإضافة');
+      await loadServices();
+    }
+
+    async function deleteService(id) {
+      if (!confirm('متأكدة تحيد الخدمة؟')) return;
+      const { error } = await supabaseClient.from('services').delete().eq('id', id);
+      if (error) { showToast('خطأ'); return; }
+      showToast('تم الحذف');
+      await loadServices();
+    }
+
+    function renderGallery() {
+      const container = document.getElementById('gallery-list');
+      if (galleryList.length === 0) { container.innerHTML = '<p class="col-span-full text-center text-xs text-muted py-10">لا توجد صور</p>'; return; }
+      container.innerHTML = galleryList.map(g => `
+        <div class="bg-white rounded-2xl overflow-hidden border border-blush shadow-card">
+          <img src="${g.image_url}" alt="" class="w-full h-40 object-cover" />
+          <div class="p-3">
+            <p class="text-xs font-bold text-charcoal truncate">${g.title_ar || g.title_fr || ''}</p>
+            <button onclick="deleteGalleryImage(${g.id}, '${g.image_url}')" class="mt-2 w-full py-1.5 rounded-full bg-red-50 hover:bg-red-100 text-[11px] font-bold text-red-600"><i class="fa-solid fa-trash"></i> حذف</button>
+          </div>
+        </div>`).join('');
+    }
+
+    async function handleGalleryUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const fileName = `gallery-${Date.now()}.${file.name.split('.').pop()}`;
+      const { error: uploadError } = await supabaseClient.storage.from('gallery').upload(fileName, file);
+      if (uploadError) { console.error(uploadError); showToast('خطأ في الرفع'); return; }
+      const { data: urlData } = supabaseClient.storage.from('gallery').getPublicUrl(fileName);
+      const { error: dbError } = await supabaseClient.from('gallery').insert([{
+        title_ar: file.name, title_fr: file.name, image_url: urlData.publicUrl, category: 'hair', salon_id: salonId
+      }]);
+      if (dbError) { console.error(dbError); showToast('خطأ في الحفظ'); return; }
+      showToast('تم الرفع');
+      await loadGallery();
+      e.target.value = '';
+    }
+
+    async function deleteGalleryImage(id, imageUrl) {
+      if (!confirm('متأكدة تحيد الصورة؟')) return;
+      const parts = imageUrl.split('/gallery/');
+      if (parts.length > 1) await supabaseClient.storage.from('gallery').remove([parts[1]]);
+      const { error } = await supabaseClient.from('gallery').delete().eq('id', id);
+      if (error) { showToast('خطأ'); return; }
+      showToast('تم الحذف');
+      await loadGallery();
+    }
+
+    // ===== STYLISTS =====
+    function renderStylists() {
+      const container = document.getElementById('stylists-list');
+      if (stylistsList.length === 0) { container.innerHTML = '<p class="col-span-full text-center text-xs text-muted py-10">لا توجد أخصائيات</p>'; return; }
+      container.innerHTML = stylistsList.map(s => {
+        const days = scheduleList.filter(sc => sc.stylist_code === s.code).map(sc => sc.work_day);
+        const max = scheduleList.find(sc => sc.stylist_code === s.code)?.max_bookings || 0;
+        const dayNames = ['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+        return `
+        <div class="bg-white rounded-2xl p-5 border border-blush shadow-card">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div class="w-11 h-11 rounded-xl bg-blush text-roseDark flex items-center justify-center"><i class="fa-solid ${s.icon || 'fa-user-check'}"></i></div>
+            <span class="text-xs font-bold text-muted">${s.code}</span>
+          </div>
+          <h3 class="font-bold text-charcoal text-sm">${s.name_ar}</h3>
+          <p class="text-[11px] text-muted mt-1" dir="ltr">${s.name_fr}</p>
+          <p class="text-[11px] text-muted mt-2">${days.length ? days.map(d => dayNames[d]).join(' • ') : 'لا توجد أيام'}</p>
+          <p class="text-[11px] text-roseDark font-bold mt-1">السعة: ${max} زبونة/يوم</p>
+          <div class="flex gap-2 mt-4">
+            <button onclick="openStylistModal(${s.id})" class="flex-1 py-2 rounded-full bg-cream hover:bg-blush text-xs font-bold text-charcoal"><i class="fa-solid fa-pen"></i> تعديل</button>
+            <button onclick="deleteStylist(${s.id})" class="py-2 px-3 rounded-full bg-red-50 hover:bg-red-100 text-xs font-bold text-red-600"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    async function openStylistModal(id = null) {
+      document.getElementById('stylist-form').reset();
+      document.getElementById('stylist-id').value = '';
+      document.getElementById('stylist-modal-title').textContent = 'أخصائية جديدة';
+      document.querySelectorAll('.stylist-day').forEach(cb => cb.checked = false);
+      document.getElementById('stylist-capacity').value = 3;
+
+      if (id) {
+        const s = stylistsList.find(x => x.id === id);
+        if (s) {
+          document.getElementById('stylist-modal-title').textContent = 'تعديل الأخصائية';
+          document.getElementById('stylist-id').value = s.id;
+          document.getElementById('stylist-name-ar').value = s.name_ar;
+          document.getElementById('stylist-name-fr').value = s.name_fr;
+          document.getElementById('stylist-icon').value = s.icon || '';
+
+          const days = scheduleList.filter(sc => sc.stylist_code === s.code).map(sc => sc.work_day);
+          days.forEach(d => {
+            const cb = document.querySelector(`.stylist-day[value="${d}"]`);
+            if (cb) cb.checked = true;
+          });
+          const max = scheduleList.find(sc => sc.stylist_code === s.code)?.max_bookings || 3;
+          document.getElementById('stylist-capacity').value = max;
+        }
+      }
+      document.getElementById('stylist-modal').classList.remove('hidden');
+    }
+
+    function closeStylistModal() { document.getElementById('stylist-modal').classList.add('hidden'); }
+
+    async function handleStylistSave(e) {
+      e.preventDefault();
+      const id = document.getElementById('stylist-id').value;
+      let code;
+      if (id) {
+        const s = stylistsList.find(x => x.id == id);
+        code = s.code;
+      } else {
+        code = 's' + Date.now();
+      }
+      const payload = {
+        code,
+        name_ar: document.getElementById('stylist-name-ar').value.trim(),
+        name_fr: document.getElementById('stylist-name-fr').value.trim(),
+        icon: document.getElementById('stylist-icon').value.trim() || 'fa-user-check',
+        active: true
+      };
+      let error;
+      if (id) ({ error } = await supabaseClient.from('stylists').update(payload).eq('id', id));
+      else ({ error } = await supabaseClient.from('stylists').insert([{ ...payload, salon_id: salonId }]));
+      if (error) { console.error(error); showToast('خطأ في الحفظ'); return; }
+
+      const days = Array.from(document.querySelectorAll('.stylist-day:checked')).map(cb => Number(cb.value));
+      const capacity = Number(document.getElementById('stylist-capacity').value);
+
+      await supabaseClient.from('stylist_schedule').delete().eq('stylist_code', code);
+      const rows = days.map(day => ({ stylist_code: code, work_day: day, max_bookings: capacity, active: true, salon_id: salonId }));
+      if (rows.length > 0) await supabaseClient.from('stylist_schedule').insert(rows);
+
+      closeStylistModal();
+      showToast(id ? 'تم التعديل' : 'تمت الإضافة');
+      await loadSchedule();
+      await loadStylists();
+    }
+
+    async function deleteStylist(id) {
+      if (!confirm('متأكدة تحيد الأخصائية؟')) return;
+      const s = stylistsList.find(x => x.id === id);
+      if (s) await supabaseClient.from('stylist_schedule').delete().eq('stylist_code', s.code);
+      const { error } = await supabaseClient.from('stylists').delete().eq('id', id);
+      if (error) { showToast('خطأ'); return; }
+      showToast('تم الحذف');
+      await loadSchedule();
+      await loadStylists();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2500);
+    }
+  </script>
+</body>
+</html>
