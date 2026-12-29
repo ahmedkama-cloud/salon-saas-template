@@ -3,27 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Salon-01 | Coiffure & Beauté</title>
-
-  <!-- ===== SEO ===== -->
-  <meta name="description" content="Salon-01 — صالون حفافا نساء في الجزائر العاصمة. قص، صباغة، بروتين، مكياج، عناية بالأظافر. احجزي موعدك الآن." />
-  <meta name="keywords" content="صالون حفافا, صالون نساء, الجزائر العاصمة, قص شعر, صباغة, بروتين, مكياج, أظافر" />
-  <meta name="author" content="Salon-01" />
-
-  <!-- ===== Open Graph ===== -->
-  <meta property="og:title" content="Salon-01 — صالون حفافا نساء" />
-  <meta property="og:description" content="صالون نسائي راقٍ في الجزائر العاصمة. احجزي موعدك الآن." />
-  <meta property="og:image" content="https://florabeaute.flora-beaute.workers.dev/logo.png" />
-  <meta property="og:url" content="https://florabeaute.flora-beaute.workers.dev/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="ar_DZ" />
-
+  <title>Salon | Coiffure & Beauté</title>
+  <meta name="description" content="صالون حفافا نساء. قص، صباغة، بروتين، مكياج، عناية بالأظافر. احجزي موعدك الآن." />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
   <script src="config.js"></script>
   <script>
     const THEMES = {
@@ -33,179 +17,113 @@
       'bleu-argent': { cream: '#F4F7FB', blush: '#E1E8F5', roseGold: '#2C5282', roseDark: '#1A365D', charcoal: '#1A1A1A', muted: '#5A6A7F', goldSoft: '#A0B5D9' },
       'terre-or': { cream: '#FAF6F0', blush: '#F0E6D8', roseGold: '#8B5A2B', roseDark: '#5D3A1A', charcoal: '#1A1A1A', muted: '#6E5F4F', goldSoft: '#D9B99B' }
     };
-
     const CFG = window.SALON_CONFIG || {};
     const THEME = THEMES[CFG.theme || 'rose-or'] || THEMES['rose-or'];
-
     tailwind.config = {
       theme: { extend: {
-        colors: {
-          cream: THEME.cream, blush: THEME.blush, roseGold: THEME.roseGold,
-          roseDark: THEME.roseDark, charcoal: THEME.charcoal, muted: THEME.muted, goldSoft: THEME.goldSoft
-        },
-        fontFamily: {
-          ar: ['Cairo', 'Tajawal', 'sans-serif'],
-          fr: ['Tajawal', 'sans-serif'],
-          serifDisplay: ['Playfair Display', 'serif']
-        },
-        boxShadow: {
-          soft: '0 10px 30px -10px rgba(166, 124, 82, 0.15)',
-          card: '0 4px 20px rgba(26, 26, 26, 0.05)'
-        }
+        colors: { cream: THEME.cream, blush: THEME.blush, roseGold: THEME.roseGold, roseDark: THEME.roseDark, charcoal: THEME.charcoal, muted: THEME.muted, goldSoft: THEME.goldSoft },
+        fontFamily: { ar: ['Cairo', 'Tajawal', 'sans-serif'], fr: ['Tajawal', 'sans-serif'], serifDisplay: ['Playfair Display', 'serif'] },
+        boxShadow: { soft: '0 10px 30px -10px rgba(166, 124, 82, 0.15)', card: '0 4px 20px rgba(26, 26, 26, 0.05)' }
       }}
     };
   </script>
-
   <style>
     html { scroll-behavior: smooth; }
     body { background-color: #FDF7F5; color: #1A1A1A; font-family: 'Cairo', 'Tajawal', sans-serif; overflow-x: hidden; }
-
     .logo-watermark { position: fixed; inset: 0; z-index: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; overflow: hidden; }
     .logo-watermark img { width: min(95vw, 850px); height: auto; opacity: 0.50; mix-blend-mode: multiply; transform: scale(1.05); user-select: none; }
     .content-layer { position: relative; z-index: 1; }
-
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #FDF7F5; }
     ::-webkit-scrollbar-thumb { background: #E8D5B7; border-radius: 9999px; }
-
-    .hero-bg {
-      background:
-        radial-gradient(circle at 15% 25%, rgba(201, 169, 110, 0.15) 0%, transparent 45%),
-        radial-gradient(circle at 85% 75%, rgba(232, 213, 183, 0.20) 0%, transparent 45%),
-        linear-gradient(135deg, rgba(253, 247, 245, 0.90) 0%, rgba(245, 230, 225, 0.90) 100%);
-    }
+    .hero-bg { background: radial-gradient(circle at 15% 25%, rgba(201, 169, 110, 0.15) 0%, transparent 45%), radial-gradient(circle at 85% 75%, rgba(232, 213, 183, 0.20) 0%, transparent 45%), linear-gradient(135deg, rgba(253, 247, 245, 0.90) 0%, rgba(245, 230, 225, 0.90) 100%); }
     .glass-nav { background: rgba(253, 247, 245, 0.90); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
     .gallery-card-1 { background: linear-gradient(135deg, #E8D5B7 0%, #C9A96E 100%); }
     .gallery-card-2 { background: linear-gradient(135deg, #D4C0A0 0%, #A67C52 100%); }
     .gallery-card-3 { background: linear-gradient(135deg, #F5E6E1 0%, #D9B99B 100%); }
     .gallery-card-4 { background: linear-gradient(135deg, #E8D5B7 0%, #8C6A5E 100%); }
-
     @keyframes slideUpFade { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
     .toast-anim { animation: slideUpFade 0.3s ease-out forwards; }
   </style>
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body class="pb-20 md:pb-0">
-
   <div class="logo-watermark"><img src="logo.png" alt="" /></div>
-
   <div class="content-layer">
-
-  <!-- ===== HEADER ===== -->
   <header class="glass-nav sticky top-0 z-40 border-b border-blush">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 md:h-20">
         <a href="#home" class="flex items-center gap-3 group">
-          <img src="logo.png" alt="Salon-01" class="h-14 w-auto group-hover:scale-105 transition-transform" />
+          <img src="logo.png" alt="Salon" class="h-14 w-auto group-hover:scale-105 transition-transform" />
           <div class="hidden sm:flex flex-col leading-tight">
-            <span id="brand-name" class="text-lg md:text-xl font-extrabold text-charcoal tracking-tight">Salon-01</span>
+            <span id="brand-name" class="text-lg md:text-xl font-extrabold text-charcoal tracking-tight">Salon</span>
             <span class="text-[11px] font-serifDisplay italic text-roseDark tracking-wider">Coiffure & Beauté</span>
           </div>
         </a>
-
         <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-muted">
-          <a href="#home" class="hover:text-roseDark transition-colors" data-i18n="nav_home">الرئيسية</a>
-          <a href="#services" class="hover:text-roseDark transition-colors" data-i18n="nav_services">الخدمات والأسعار</a>
-          <a href="#booking" class="hover:text-roseDark transition-colors" data-i18n="nav_booking">احجزي الآن</a>
-          <a href="#gallery" class="hover:text-roseDark transition-colors" data-i18n="nav_gallery">معرض الأعمال</a>
-          <a href="#contact" class="hover:text-roseDark transition-colors" data-i18n="nav_contact">تواصل معنا</a>
+          <a href="#home" class="hover:text-roseDark transition-colors">الرئيسية</a>
+          <a href="#services" class="hover:text-roseDark transition-colors">الخدمات والأسعار</a>
+          <a href="#booking" class="hover:text-roseDark transition-colors">احجزي الآن</a>
+          <a href="#gallery" class="hover:text-roseDark transition-colors">معرض الأعمال</a>
+          <a href="#contact" class="hover:text-roseDark transition-colors">تواصل معنا</a>
         </nav>
-
         <div class="flex items-center gap-2 sm:gap-3">
           <a href="admin.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-full border border-roseGold/40 text-roseDark hover:bg-blush transition-colors">
-            <i class="fa-solid fa-shield-halved"></i>
-            <span data-i18n="nav_admin">لوحة الإدارة</span>
+            <i class="fa-solid fa-shield-halved"></i><span>لوحة الإدارة</span>
           </a>
-
-          <button id="lang-toggle" onclick="toggleLanguage()" class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-full bg-charcoal text-white hover:bg-roseDark transition-colors shadow-sm">
-            <i class="fa-solid fa-globe"></i>
-            <span id="lang-label">FR</span>
-          </button>
-
           <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-full bg-blush/80 text-charcoal flex items-center justify-center">
             <i id="mobile-menu-icon" class="fa-solid fa-bars"></i>
           </button>
         </div>
       </div>
     </div>
-
     <div id="mobile-menu" class="hidden md:hidden border-t border-blush bg-cream px-4 py-4 space-y-2 shadow-lg">
-      <a href="#home" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-blush font-semibold" data-i18n="nav_home">الرئيسية</a>
-      <a href="#services" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-blush font-semibold" data-i18n="nav_services">الخدمات والأسعار</a>
-      <a href="#booking" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-blush font-semibold" data-i18n="nav_booking">احجزي الآن</a>
-      <a href="#gallery" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-blush font-semibold" data-i18n="nav_gallery">معرض الأعمال</a>
-      <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-blush font-semibold" data-i18n="nav_contact">تواصل معنا</a>
+      <a href="#home" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-blush font-semibold">الرئيسية</a>
+      <a href="#services" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-blush font-semibold">الخدمات والأسعار</a>
+      <a href="#booking" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-blush font-semibold">احجزي الآن</a>
+      <a href="#gallery" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-blush font-semibold">معرض الأعمال</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-blush font-semibold">تواصل معنا</a>
       <a href="admin.html" onclick="toggleMobileMenu()" class="w-full text-start py-2 px-3 rounded-xl bg-blush/60 text-roseDark font-bold flex items-center gap-2">
-        <i class="fa-solid fa-shield-halved"></i>
-        <span data-i18n="nav_admin">لوحة الإدارة</span>
+        <i class="fa-solid fa-shield-halved"></i><span>لوحة الإدارة</span>
       </a>
     </div>
   </header>
-
-  <!-- ===== HERO ===== -->
   <section id="home" class="hero-bg relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-24">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 space-y-6 text-center lg:text-start">
           <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-roseGold/30 text-roseDark text-xs font-bold shadow-sm">
-            <i class="fa-solid fa-sparkles"></i>
-            <span data-i18n="hero_badge">جمالكِ وعنايتكِ في مكان واحد — الجزائر العاصمة</span>
+            <i class="fa-solid fa-sparkles"></i><span>جمالكِ وعنايتكِ في مكان واحد</span>
           </div>
-
           <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-charcoal leading-tight">
-            <span data-i18n="hero_title_1">إطلالة راقية تليق بكِ</span>
-            <span class="block text-roseDark mt-2" data-i18n="hero_title_2">احجزي موعدكِ في ثوانٍ</span>
+            <span>إطلالة راقية تليق بكِ</span>
+            <span class="block text-roseDark mt-2">احجزي موعدكِ في ثوانٍ</span>
           </h1>
-
-          <p class="text-muted text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed" data-i18n="hero_desc">
-            استمتعي بخدمات الحلاقة، الصباغة، العلاج بالبروتين، المكياج، والعناية بالأظافر مع فريق محترف ومنتجات أصلية، مع شفافية تامة في الأسعار وحجز فوري دون انتظار.
+          <p class="text-muted text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            استمتعي بخدمات الحلاقة، الصباغة، العلاج بالبروتين، المكياج، والعناية بالأظافر مع فريق محترف ومنتجات أصلية.
           </p>
-
           <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2 flex-wrap">
-            <a href="#booking" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-roseGold hover:bg-roseDark text-white font-bold shadow-soft transition-all transform hover:-translate-y-0.5">
-              <i class="fa-regular fa-calendar-check"></i>
-              <span data-i18n="hero_cta_book">احجزي موعدك الآن</span>
+            <a href="#booking" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-roseGold hover:bg-roseDark text-white font-bold shadow-soft transition-all">
+              <i class="fa-regular fa-calendar-check"></i><span>احجزي موعدك الآن</span>
             </a>
             <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-blush text-charcoal border border-roseGold/30 font-bold transition-all">
-              <i class="fa-solid fa-tags text-roseDark"></i>
-              <span data-i18n="hero_cta_tarifs">استعرضي الأسعار</span>
+              <i class="fa-solid fa-tags text-roseDark"></i><span>استعرضي الأسعار</span>
             </a>
-            <button onclick="openManageBooking()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-blush text-charcoal border border-roseGold/30 font-bold transition-all">
-              <i class="fa-solid fa-calendar-edit text-roseDark"></i>
-              <span>تعديل / إلغاء الحجز</span>
-            </button>
-          </div>
-
-          <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-6 max-w-lg mx-auto lg:mx-0">
-            <div class="bg-white/75 rounded-2xl p-3 border border-white shadow-card text-center">
-              <i class="fa-regular fa-clock text-roseDark text-lg mb-1"></i>
-              <p class="text-xs font-bold text-charcoal" data-i18n="badge_1">مواعيد مرنة</p>
-            </div>
-            <div class="bg-white/75 rounded-2xl p-3 border border-white shadow-card text-center">
-              <i class="fa-solid fa-wand-magic-sparkles text-roseDark text-lg mb-1"></i>
-              <p class="text-xs font-bold text-charcoal" data-i18n="badge_2">أخصائيات محترفات</p>
-            </div>
-            <div class="bg-white/75 rounded-2xl p-3 border border-white shadow-card text-center">
-              <i class="fa-solid fa-gem text-roseDark text-lg mb-1"></i>
-              <p class="text-xs font-bold text-charcoal" data-i18n="badge_3">منتجات أصلية</p>
-            </div>
           </div>
         </div>
-
         <div class="lg:col-span-5 hidden sm:block">
           <div class="relative mx-auto max-w-md">
             <div class="absolute -inset-4 bg-roseGold/20 rounded-[2.5rem] blur-2xl"></div>
             <div class="relative bg-white rounded-[2rem] p-6 shadow-soft border border-blush space-y-5">
               <div class="h-56 rounded-2xl bg-gradient-to-br from-blush to-roseGold/40 border border-roseGold/30 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden shadow-card">
                 <img src="logo.png" alt="Salon" class="max-h-36 w-auto object-contain mix-blend-multiply" />
-                <p class="text-xs mt-3 text-roseDark font-semibold" data-i18n="hero_card_sub">باقات عرائس ومناسبات مصممة خصيصاً لكِ</p>
+                <p class="text-xs mt-3 text-roseDark font-semibold">باقات عرائس ومناسبات مصممة خصيصاً لكِ</p>
               </div>
               <div class="flex items-center justify-between px-2">
                 <div>
-                  <p class="text-xs text-muted" data-i18n="hero_hours_label">أوقات العمل</p>
+                  <p class="text-xs text-muted">أوقات العمل</p>
                   <p class="text-sm font-bold text-charcoal" id="hours-val">السبت – الخميس: 09:00 – 19:00</p>
                 </div>
                 <div class="flex items-center gap-1 text-amber-500 text-sm font-bold bg-amber-50 px-3 py-1.5 rounded-full">
@@ -218,15 +136,12 @@
       </div>
     </div>
   </section>
-
-  <!-- ===== SERVICES ===== -->
   <section id="services" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center max-w-2xl mx-auto mb-10">
-      <span class="text-xs font-bold uppercase tracking-widest text-roseDark bg-blush px-3.5 py-1 rounded-full" data-i18n="sec_services_badge">الشفافية والوضوح</span>
-      <h2 class="text-3xl md:text-4xl font-extrabold text-charcoal mt-3" data-i18n="sec_services_title">قائمة الخدمات والأسعار</h2>
-      <p class="text-muted text-sm sm:text-base mt-2" data-i18n="sec_services_desc">اختاري الخدمة المناسبة وأضيفيها مباشرة إلى نموذج الحجز ليتم حساب المدة والسعر الإجمالي تلقائياً.</p>
+      <span class="text-xs font-bold uppercase tracking-widest text-roseDark bg-blush px-3.5 py-1 rounded-full">الشفافية والوضوح</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-charcoal mt-3">قائمة الخدمات والأسعار</h2>
+      <p class="text-muted text-sm sm:text-base mt-2">اختاري الخدمة المناسبة وأضيفيها مباشرة إلى نموذج الحجز.</p>
     </div>
-
     <div class="bg-white/80 backdrop-blur-sm rounded-3xl p-4 sm:p-5 shadow-card border border-blush mb-8 space-y-4">
       <div class="relative max-w-md mx-auto">
         <i class="fa-solid fa-magnifying-glass absolute top-1/2 -translate-y-1/2 start-4 text-muted text-sm"></i>
@@ -234,310 +149,217 @@
       </div>
       <div id="category-tabs" class="flex flex-wrap items-center justify-center gap-2"></div>
     </div>
-
     <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
       <p class="col-span-full text-center text-muted text-sm py-10" id="services-loading">جاري تحميل الخدمات...</p>
     </div>
   </section>
-
-  <!-- ===== BOOKING ===== -->
   <section id="booking" class="py-16 md:py-24 bg-blush/60 border-y border-blush">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-xs font-bold uppercase tracking-widest text-roseDark bg-white px-3.5 py-1 rounded-full shadow-sm" data-i18n="sec_book_badge">حجز سريع ومضمون</span>
-        <h2 class="text-3xl md:text-4xl font-extrabold text-charcoal mt-3" data-i18n="sec_book_title">احجزي موعدكِ الآن</h2>
-        <p class="text-muted text-sm sm:text-base mt-2" data-i18n="sec_book_desc">أكملي الخطوات البسيطة التالية للحصول على تأكيد فوري برقم حجز خاص بكِ.</p>
+        <span class="text-xs font-bold uppercase tracking-widest text-roseDark bg-white px-3.5 py-1 rounded-full shadow-sm">حجز سريع ومضمون</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-charcoal mt-3">احجزي موعدكِ الآن</h2>
+        <p class="text-muted text-sm sm:text-base mt-2">أكملي الخطوات البسيطة التالية للحصول على تأكيد فوري برقم حجز خاص بكِ.</p>
       </div>
-
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-blush space-y-8">
           <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-8">
-
             <div>
               <div class="flex items-center gap-3 mb-4">
                 <span class="w-8 h-8 rounded-full bg-roseGold text-white font-bold flex items-center justify-center text-sm">1</span>
-                <h3 class="text-lg font-bold text-charcoal" data-i18n="step_1">اختاري الخدمات</h3>
+                <h3 class="text-lg font-bold text-charcoal">اختاري الخدمات</h3>
               </div>
               <div id="booking-selected-chips" class="flex flex-wrap gap-2 mb-3"></div>
-              <p id="no-service-hint" class="text-xs text-roseDark bg-blush/50 rounded-xl p-3 border border-roseGold/20" data-i18n="step_1_hint">
-                لم تختاري أي خدمة بعد. يمكنكِ النقر على "أضيفي للحجز" من القائمة أعلاه أو اختيار خدمة سريعة من هنا:
-              </p>
+              <p id="no-service-hint" class="text-xs text-roseDark bg-blush/50 rounded-xl p-3 border border-roseGold/20">لم تختاري أي خدمة بعد.</p>
               <div class="mt-3 flex flex-wrap gap-2" id="quick-service-select"></div>
             </div>
-
             <hr class="border-blush" />
-
             <div>
               <div class="flex items-center gap-3 mb-4">
                 <span class="w-8 h-8 rounded-full bg-roseGold text-white font-bold flex items-center justify-center text-sm">2</span>
-                <h3 class="text-lg font-bold text-charcoal" data-i18n="step_2_date">اختاري اليوم</h3>
+                <h3 class="text-lg font-bold text-charcoal">اختاري اليوم</h3>
               </div>
               <div class="bg-cream rounded-2xl p-6 border-2 border-roseGold/30">
-                <label class="block text-xs font-bold text-muted mb-3" data-i18n="label_date">اختاري اليوم المناسب لكِ</label>
+                <label class="block text-xs font-bold text-muted mb-3">اختاري اليوم المناسب لكِ</label>
                 <input type="date" id="booking-date" required onchange="onDateChange()" class="w-full px-5 py-4 rounded-2xl bg-white border-2 border-blush focus:border-roseGold focus:outline-none font-bold text-charcoal cursor-pointer" style="font-size: 18px;" />
-                <p class="text-xs text-muted mt-3" data-i18n="date_hint">اختاري اليوم المناسب لكِ — الوقت نتفقو عليه في الصالون</p>
               </div>
             </div>
-
             <hr class="border-blush" />
-
             <div id="stylist-section" class="hidden">
               <div class="flex items-center gap-3 mb-4">
                 <span class="w-8 h-8 rounded-full bg-roseGold text-white font-bold flex items-center justify-center text-sm">3</span>
-                <h3 class="text-lg font-bold text-charcoal" data-i18n="step_3">اختاري الأخصائية</h3>
+                <h3 class="text-lg font-bold text-charcoal">اختاري الأخصائية</h3>
               </div>
               <div id="stylist-options" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
             </div>
-
             <hr class="border-blush" id="stylist-divider" />
-
             <div>
               <div class="flex items-center gap-3 mb-4">
                 <span class="w-8 h-8 rounded-full bg-roseGold text-white font-bold flex items-center justify-center text-sm">4</span>
-                <h3 class="text-lg font-bold text-charcoal" data-i18n="step_4">بياناتكِ للتأكيد</h3>
+                <h3 class="text-lg font-bold text-charcoal">بياناتكِ للتأكيد</h3>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_name">الاسم الكامل *</label>
+                  <label class="block text-xs font-bold text-muted mb-1.5">الاسم الكامل *</label>
                   <input type="text" id="client-name" required placeholder="مثال: أميرة بن علي" class="w-full px-4 py-3 rounded-2xl bg-cream border border-blush focus:border-roseGold focus:outline-none text-sm" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_phone">رقم الهاتف *</label>
+                  <label class="block text-xs font-bold text-muted mb-1.5">رقم الهاتف *</label>
                   <input type="tel" id="client-phone" required dir="ltr" placeholder="05 / 06 / 07 XX XX XX XX" class="w-full px-4 py-3 rounded-2xl bg-cream border border-blush focus:border-roseGold focus:outline-none text-sm text-start" />
                 </div>
                 <div class="sm:col-span-2">
-                  <label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_notes">ملاحظات إضافية (اختياري)</label>
-                  <textarea id="client-notes" rows="2" placeholder="نوع الشعر، لون مفضل، أو طلب خاص..." class="w-full px-4 py-3 rounded-2xl bg-cream border border-blush focus:border-roseGold focus:outline-none text-sm resize-none"></textarea>
+                  <label class="block text-xs font-bold text-muted mb-1.5">ملاحظات إضافية (اختياري)</label>
+                  <textarea id="client-notes" rows="2" class="w-full px-4 py-3 rounded-2xl bg-cream border border-blush focus:border-roseGold focus:outline-none text-sm resize-none"></textarea>
                 </div>
               </div>
             </div>
-
             <button type="submit" class="w-full py-4 rounded-full bg-roseGold hover:bg-roseDark text-white font-bold text-base shadow-soft transition-all flex items-center justify-center gap-2">
-              <i class="fa-regular fa-circle-check"></i>
-              <span data-i18n="btn_confirm">تأكيد الحجز</span>
+              <i class="fa-regular fa-circle-check"></i><span>تأكيد الحجز</span>
             </button>
           </form>
         </div>
-
         <div class="lg:col-span-4 lg:sticky lg:top-24">
           <div class="bg-white rounded-3xl p-6 shadow-soft border border-blush space-y-5">
             <h3 class="text-lg font-extrabold text-charcoal flex items-center gap-2">
-              <i class="fa-solid fa-receipt text-roseDark"></i>
-              <span data-i18n="summary_title">ملخص الحجز</span>
+              <i class="fa-solid fa-receipt text-roseDark"></i><span>ملخص الحجز</span>
             </h3>
-
             <div id="summary-services-list" class="space-y-2.5 max-h-56 overflow-y-auto pe-1"></div>
-
             <div class="border-t border-dashed border-roseGold/30 pt-4 space-y-2 text-sm">
-              <div class="flex justify-between">
-                <span class="text-muted" data-i18n="summary_stylist">الأخصائية:</span>
-                <span id="summary-stylist" class="font-bold text-charcoal">-</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-muted" data-i18n="summary_date">التاريخ:</span>
-                <span id="summary-datetime" class="font-bold text-charcoal">-</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-muted" data-i18n="summary_duration">المدة التقريبية:</span>
-                <span id="summary-duration" class="font-bold text-charcoal">0 دقيقة</span>
-              </div>
+              <div class="flex justify-between"><span class="text-muted">الأخصائية:</span><span id="summary-stylist" class="font-bold text-charcoal">-</span></div>
+              <div class="flex justify-between"><span class="text-muted">التاريخ:</span><span id="summary-datetime" class="font-bold text-charcoal">-</span></div>
+              <div class="flex justify-between"><span class="text-muted">المدة التقريبية:</span><span id="summary-duration" class="font-bold text-charcoal">0 دقيقة</span></div>
             </div>
-
             <div class="bg-blush/60 rounded-2xl p-4 flex items-center justify-between">
-              <span class="font-bold text-charcoal" data-i18n="summary_total">المجموع التقديري</span>
+              <span class="font-bold text-charcoal">المجموع التقديري</span>
               <span id="summary-total" class="text-xl font-extrabold text-roseDark">0 دج</span>
             </div>
-
-            <p class="text-[11px] text-muted leading-relaxed flex items-start gap-2">
-              <i class="fa-solid fa-circle-info text-roseGold mt-0.5"></i>
-              <span data-i18n="cancel_policy">سياسة الإلغاء: يرجى إبلاغ الصالون قبل 12 ساعة على الأقل في حال رغبتِ بتأجيل أو إلغاء الموعد.</span>
-            </p>
           </div>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- ===== GALLERY ===== -->
   <section id="gallery" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center max-w-2xl mx-auto mb-10">
-      <span class="text-xs font-bold uppercase tracking-widest text-roseDark bg-blush px-3.5 py-1 rounded-full" data-i18n="sec_gallery_badge">لمستنا الخاصة</span>
-      <h2 class="text-3xl md:text-4xl font-extrabold text-charcoal mt-3" data-i18n="sec_gallery_title">معرض الأعمال</h2>
-      <p class="text-muted text-sm sm:text-base mt-2" data-i18n="sec_gallery_desc">نماذج من أعمالنا المصنفة مع مراعاة كاملة لخصوصية الزبونات.</p>
+      <span class="text-xs font-bold uppercase tracking-widest text-roseDark bg-blush px-3.5 py-1 rounded-full">لمستنا الخاصة</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-charcoal mt-3">معرض الأعمال</h2>
     </div>
-
-    <div id="public-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-20">
-      <div class="gallery-card-1 rounded-3xl p-6 h-56 flex flex-col justify-between text-white shadow-card hover:-translate-y-1 transition-transform">
-        <i class="fa-solid fa-scissors text-2xl opacity-90"></i>
-        <div><h4 class="font-bold text-lg" data-i18n="gal_1_title">قص وتصفيف عصري</h4><p class="text-xs opacity-90" data-i18n="gal_1_sub">بروشينغ، ويفي وتسريحات راقية</p></div>
-      </div>
-      <div class="gallery-card-2 rounded-3xl p-6 h-56 flex flex-col justify-between text-white shadow-card hover:-translate-y-1 transition-transform">
-        <i class="fa-solid fa-droplet text-2xl opacity-90"></i>
-        <div><h4 class="font-bold text-lg" data-i18n="gal_2_title">أومبري وبروتين</h4><p class="text-xs opacity-90" data-i18n="gal_2_sub">ألوان طبيعية ولمعان يدوم طويلاً</p></div>
-      </div>
-      <div class="gallery-card-3 rounded-3xl p-6 h-56 flex flex-col justify-between text-charcoal shadow-card hover:-translate-y-1 transition-transform">
-        <i class="fa-solid fa-wand-magic-sparkles text-2xl text-roseDark"></i>
-        <div><h4 class="font-bold text-lg" data-i18n="gal_3_title">مكياج عرائس</h4><p class="text-xs text-muted" data-i18n="gal_3_sub">إطلالات ناعمة وفخمة للمناسبات</p></div>
-      </div>
-      <div class="gallery-card-4 rounded-3xl p-6 h-56 flex flex-col justify-between text-white shadow-card hover:-translate-y-1 transition-transform">
-        <i class="fa-solid fa-hand-sparkles text-2xl opacity-90"></i>
-        <div><h4 class="font-bold text-lg" data-i18n="gal_4_title">عناية بالأظافر</h4><p class="text-xs opacity-90" data-i18n="gal_4_sub">مانيكير، جيل وديزاين أنيق</p></div>
-      </div>
-    </div>
-
+    <div id="public-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-20"></div>
     <div id="contact" class="bg-white/90 backdrop-blur-sm rounded-[2rem] p-6 sm:p-10 shadow-soft border border-blush">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-7 space-y-5">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal" data-i18n="contact_title">تفضلي بزيارتنا أو تواصلي معنا</h2>
-          <p class="text-muted text-sm" data-i18n="contact_desc">يسعدنا استقبالكِ في أجواء هادئة ومريحة مخصصة للنساء فقط.</p>
-
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal">تفضلي بزيارتنا أو تواصلي معنا</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
             <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream">
               <div class="w-10 h-10 rounded-full bg-blush text-roseDark flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot"></i></div>
-              <div><p class="text-xs text-muted font-bold" data-i18n="contact_addr_label">العنوان</p><p class="text-sm font-bold text-charcoal" id="contact-address">العنوان هنا، الجزائر العاصمة</p></div>
+              <div><p class="text-xs text-muted font-bold">العنوان</p><p class="text-sm font-bold text-charcoal" id="contact-address">-</p></div>
             </div>
             <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream">
               <div class="w-10 h-10 rounded-full bg-blush text-roseDark flex items-center justify-center shrink-0"><i class="fa-regular fa-clock"></i></div>
-              <div><p class="text-xs text-muted font-bold" data-i18n="hero_hours_label">أوقات العمل</p><p class="text-sm font-bold text-charcoal" id="contact-hours">السبت – الخميس: 09:00 – 19:00</p></div>
+              <div><p class="text-xs text-muted font-bold">أوقات العمل</p><p class="text-sm font-bold text-charcoal" id="contact-hours">-</p></div>
             </div>
             <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream">
               <div class="w-10 h-10 rounded-full bg-blush text-roseDark flex items-center justify-center shrink-0"><i class="fa-solid fa-phone"></i></div>
-              <div><p class="text-xs text-muted font-bold" data-i18n="contact_phone_label">الهاتف</p><p class="text-sm font-bold text-charcoal" dir="ltr" id="contact-phone">+213 XXX XX XX XX</p></div>
+              <div><p class="text-xs text-muted font-bold">الهاتف</p><p class="text-sm font-bold text-charcoal" dir="ltr" id="contact-phone">-</p></div>
             </div>
             <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream">
               <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i class="fa-brands fa-whatsapp text-lg"></i></div>
-              <div><p class="text-xs text-muted font-bold">WhatsApp</p><a id="contact-wa" href="#" target="_blank" class="text-sm font-bold text-emerald-700 hover:underline" data-i18n="contact_wa_link">تحدثي معنا مباشرة</a></div>
+              <div><p class="text-xs text-muted font-bold">WhatsApp</p><a id="contact-wa" href="#" target="_blank" class="text-sm font-bold text-emerald-700 hover:underline">تحدثي معنا مباشرة</a></div>
             </div>
           </div>
         </div>
-
         <div class="lg:col-span-5">
           <div class="rounded-3xl bg-gradient-to-br from-blush to-cream border border-roseGold/20 p-8 text-center space-y-4">
             <div class="w-16 h-16 mx-auto rounded-full bg-white text-roseDark flex items-center justify-center shadow-card"><i class="fa-solid fa-map-location-dot text-2xl"></i></div>
-            <h3 class="font-bold text-lg text-charcoal" data-i18n="map_title">موقعنا على الخريطة</h3>
-            <p class="text-xs text-muted" data-i18n="map_desc">اضغطي لفتح الموقع على خرائط Google.</p>
+            <h3 class="font-bold text-lg text-charcoal">موقعنا على الخريطة</h3>
             <a id="contact-maps" href="#" target="_blank" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-charcoal text-white text-xs font-bold hover:bg-roseDark transition-colors">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i><span data-i18n="map_btn">فتح Google Maps</span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i><span>فتح Google Maps</span>
             </a>
           </div>
         </div>
       </div>
     </div>
   </section>
-
   <footer class="bg-charcoal text-cream/80 py-8 mt-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
       <div class="flex items-center gap-2">
         <i class="fa-solid fa-spa text-roseGold"></i>
-        <span class="font-bold text-white" id="footer-name">Salon-01</span><span>© 2026</span>
+        <span class="font-bold text-white" id="footer-name">Salon</span><span>© 2026</span>
       </div>
       <div class="flex items-center gap-4">
-        <a href="admin.html" class="hover:text-roseGold transition-colors underline" data-i18n="nav_admin">لوحة الإدارة</a>
-        <span data-i18n="footer_note">للاستفسار اتصلو على :0699 19 40 38</span>
+        <a href="admin.html" class="hover:text-roseGold transition-colors underline">لوحة الإدارة</a>
       </div>
     </div>
   </footer>
-
   <div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-blush px-4 py-3 flex items-center gap-3 shadow-lg">
     <a href="#booking" class="flex-1 py-3 rounded-full bg-roseGold text-white text-sm font-bold flex items-center justify-center gap-2 shadow-soft">
-      <i class="fa-regular fa-calendar-check"></i><span data-i18n="mobile_book_btn">احجزي الآن</span>
+      <i class="fa-regular fa-calendar-check"></i><span>احجزي الآن</span>
     </a>
     <a id="wa-floating" href="#" target="_blank" class="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-soft shrink-0">
       <i class="fa-brands fa-whatsapp text-2xl"></i>
     </a>
   </div>
-
-  <!-- ===== CONFIRM MODAL ===== -->
   <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-blush toast-anim space-y-5 relative max-h-[90vh] overflow-y-auto">
       <button onclick="closeConfirmModal()" class="absolute top-4 end-4 w-8 h-8 rounded-full bg-cream text-muted hover:text-charcoal flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       <div class="text-center space-y-2">
         <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl"><i class="fa-solid fa-check"></i></div>
-        <h3 class="text-xl font-extrabold text-charcoal" data-i18n="modal_confirm_title">تم تأكيد حجزكِ بنجاح!</h3>
-        <p class="text-xs text-muted" data-i18n="modal_confirm_sub">احتفظي برقم الحجز التالي عند قدومكِ للصالون:</p>
+        <h3 class="text-xl font-extrabold text-charcoal">تم تأكيد حجزكِ بنجاح!</h3>
+        <p class="text-xs text-muted">احتفظي برقم الحجز التالي عند قدومكِ للصالون:</p>
         <div id="confirm-ref" class="inline-block px-5 py-1.5 rounded-full bg-blush text-roseDark font-extrabold tracking-wider text-lg">#ELG-0000</div>
       </div>
-
       <div id="confirm-details" class="bg-cream rounded-2xl p-4 text-sm space-y-2 border border-blush"></div>
-
       <div id="qr-code" class="flex justify-center my-2"></div>
-      <p class="text-center text-[10px] text-muted">صوري الـ QR باش تحتفظي بتفاصيل الحجز في التيليفون</p>
-
+      <p class="text-center text-[10px] text-muted">صوري الـ QR باش تحتفظي بتفاصيل الحجز</p>
       <div class="space-y-2.5">
-        <button id="confirm-pdf-btn" onclick="downloadBookingPDF()" class="w-full py-3 rounded-full bg-charcoal hover:bg-roseDark text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors">
-          <i class="fa-solid fa-download text-lg"></i>
-          <span>تحميل وصل الحجز</span>
+        <button onclick="downloadBookingPDF()" class="w-full py-3 rounded-full bg-charcoal hover:bg-roseDark text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+          <i class="fa-solid fa-download text-lg"></i><span>تحميل وصل الحجز</span>
         </button>
-        <button onclick="closeConfirmModal()" class="w-full py-2.5 rounded-full bg-blush text-roseDark font-bold text-xs hover:bg-roseGold/20 transition-colors">
-          إغلاق
-        </button>
+        <button onclick="closeConfirmModal()" class="w-full py-2.5 rounded-full bg-blush text-roseDark font-bold text-xs hover:bg-roseGold/20 transition-colors">إغلاق</button>
       </div>
     </div>
   </div>
-
-  <!-- ===== MANAGE BOOKING MODAL ===== -->
-  <div id="manage-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-blush toast-anim space-y-5 relative">
-      <button onclick="closeManageModal()" class="absolute top-4 end-4 w-8 h-8 rounded-full bg-cream text-muted hover:text-charcoal flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-      <div class="text-center space-y-2">
-        <div class="w-16 h-16 mx-auto rounded-full bg-blush text-roseDark flex items-center justify-center text-2xl"><i class="fa-solid fa-calendar-edit"></i></div>
-        <h3 class="text-xl font-extrabold text-charcoal">تعديل / إلغاء الحجز</h3>
-        <p class="text-xs text-muted">أدخلي رقم الحجز تاعك</p>
-      </div>
-      <form onsubmit="handleManageBooking(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-muted mb-1.5">رقم الحجز</label>
-          <input type="text" id="manage-ref" required placeholder="ELG-1234" dir="ltr" class="w-full px-4 py-3 rounded-2xl bg-cream border border-blush focus:border-roseGold outline-none text-sm text-center font-bold" />
-        </div>
-        <p id="manage-error" class="hidden text-xs text-red-600 bg-red-50 p-3 rounded-xl border border-red-200"></p>
-        <button type="submit" class="w-full py-3.5 rounded-full bg-roseGold hover:bg-roseDark text-white font-bold transition-colors">
-          <i class="fa-solid fa-arrow-right me-2"></i> متابعة
-        </button>
-      </form>
-    </div>
-  </div>
-
   <div id="toast-box" class="hidden fixed bottom-24 md:bottom-6 start-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-charcoal text-white text-xs font-bold shadow-xl toast-anim"></div>
-
-  <!-- ==================== SCRIPT ==================== -->
   <script>
     const SITE_URL = CFG.siteUrl || window.location.origin;
-    const WA_NUMBER = CFG.whatsapp || '';
-    const ADDRESS = CFG.address || '';
-    const MAPS_URL = CFG.mapsUrl || '';
-
     const supabaseClient = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey);
-const i18n = { ar: { /* ... */ }, fr: { /* ... */ } };
-const categories = [ /* ... */ ]; 
     let salonId = null;
+    let salonData = null;
     let servicesData = [];
     let stylistsData = [];
-    let currentLang = 'ar';
     let activeCategory = 'all';
     let selectedServiceIds = [];
     let selectedStylistId = 'any';
 
     function getTodayISO() { return new Date().toISOString().split('T')[0]; }
 
-    // ===== SALON (salon_id من salonCode) =====
     async function loadSalon() {
-      const { data, error } = await supabaseClient
-        .from('salons')
-        .select('*')
-        .eq('code', CFG.salonCode)
-        .single();
+      const { data, error } = await supabaseClient.from('salons').select('*').eq('code', CFG.salonCode).single();
       if (error || !data) { console.error('Salon not found:', CFG.salonCode); return; }
       salonId = data.id;
+      salonData = data;
+      applySalonData(data);
     }
 
-    // ===== LOAD SERVICES =====
+    function applySalonData(s) {
+      if (s.name) {
+        document.getElementById('brand-name').textContent = s.name;
+        document.getElementById('footer-name').textContent = s.name;
+        document.title = `${s.name} | Coiffure & Beauté`;
+      }
+      if (s.phone) document.getElementById('contact-phone').textContent = s.phone;
+      if (s.address) document.getElementById('contact-address').textContent = s.address;
+      if (s.whatsapp) {
+        document.getElementById('contact-wa').href = `https://wa.me/${s.whatsapp}`;
+        document.getElementById('wa-floating').href = `https://wa.me/${s.whatsapp}`;
+      }
+      if (s.maps_url) document.getElementById('contact-maps').href = s.maps_url;
+      const hoursEl = document.getElementById('hours-val');
+      const hoursEl2 = document.getElementById('contact-hours');
+      if (hoursEl) hoursEl.textContent = s.hours || 'السبت – الخميس: 09:00 – 19:00';
+      if (hoursEl2) hoursEl2.textContent = s.hours || 'السبت – الخميس: 09:00 – 19:00';
+    }
+
     async function loadServicesFromSupabase() {
-      const { data, error } = await supabaseClient
-        .from('services')
-        .select('*')
-        .eq('salon_id', salonId)
-        .eq('active', true)
-        .order('id');
+      const { data, error } = await supabaseClient.from('services').select('*').eq('salon_id', salonId).eq('active', true).order('id');
       if (error) { console.error(error); return; }
       servicesData = (data || []).map(s => ({
         id: s.id, cat: s.category, ar: s.name_ar, fr: s.name_fr,
@@ -548,70 +370,37 @@ const categories = [ /* ... */ ];
       renderBookingSummary();
     }
 
-    // ===== LOAD GALLERY =====
     async function loadGallery() {
-      const { data, error } = await supabaseClient
-        .from('gallery')
-        .select('*')
-        .eq('salon_id', salonId)
-        .order('created_at', { ascending: false });
+      const { data, error } = await supabaseClient.from('gallery').select('*').eq('salon_id', salonId).order('created_at', { ascending: false });
       if (error) { console.error(error); return; }
       const container = document.getElementById('public-gallery');
-      if (!data || data.length === 0) return;
+      if (!data || data.length === 0) { container.innerHTML = '<p class="col-span-full text-center text-muted text-sm py-10">لا توجد صور حالياً</p>'; return; }
       container.innerHTML = data.map(g => `
         <div class="rounded-3xl overflow-hidden shadow-card hover:-translate-y-1 transition-transform bg-white border border-blush">
-          <img src="${g.image_url}" alt="${g.title_ar || ''}" class="w-full h-56 object-cover" />
+          <img src="${g.image_url}" alt="" class="w-full h-56 object-cover" />
         </div>
       `).join('');
     }
 
-    // ===== BOOKING SUMMARY (سيو / stylists) =====
     async function onDateChange() {
       const dateVal = document.getElementById('booking-date').value;
       const stylistSection = document.getElementById('stylist-section');
       const stylistDivider = document.getElementById('stylist-divider');
-
-      if (!dateVal) {
-        stylistSection.classList.add('hidden');
-        stylistDivider.classList.add('hidden');
-        renderBookingSummary();
-        return;
-      }
-
+      if (!dateVal) { stylistSection.classList.add('hidden'); stylistDivider.classList.add('hidden'); renderBookingSummary(); return; }
       stylistSection.classList.remove('hidden');
       stylistDivider.classList.remove('hidden');
-
-      const { data: schedule } = await supabaseClient
-        .from('stylist_schedule')
-        .select('*')
-        .eq('salon_id', salonId)
-        .eq('active', true);
-      const { data: bookings } = await supabaseClient
-        .from('bookings')
-        .select('stylist')
-        .eq('salon_id', salonId)
-        .eq('booking_date', dateVal)
-        .eq('status', 'confirmed');
-
+      const { data: schedule } = await supabaseClient.from('stylist_schedule').select('*').eq('salon_id', salonId).eq('active', true);
+      const { data: bookings } = await supabaseClient.from('bookings').select('stylist').eq('salon_id', salonId).eq('booking_date', dateVal).eq('status', 'confirmed');
       const dayOfWeek = new Date(dateVal + 'T12:00:00').getDay();
-
       const counts = {};
       (bookings || []).forEach(b => { counts[b.stylist] = (counts[b.stylist] || 0) + 1; });
-
-      const { data: stylists } = await supabaseClient
-        .from('stylists')
-        .select('*')
-        .eq('salon_id', salonId)
-        .eq('active', true)
-        .order('id');
-
+      const { data: stylists } = await supabaseClient.from('stylists').select('*').eq('salon_id', salonId).eq('active', true).order('id');
       const available = (stylists || []).filter(s => {
         const sc = (schedule || []).find(x => x.stylist_code === s.code && x.work_day === dayOfWeek);
         if (!sc) return false;
         const cnt = counts[s.name_ar] || 0;
         return cnt < sc.max_bookings;
       });
-
       stylistsData = [
         { id: 'any', code: 'any', name_ar: 'أول أخصائية متاحة', name_fr: 'Première dispo', icon: 'fa-users' },
         ...available.map(s => ({ id: s.code, code: s.code, name_ar: s.name_ar, name_fr: s.name_fr, icon: s.icon }))
@@ -622,37 +411,20 @@ const categories = [ /* ... */ ];
 
     window.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('booking-date').value = getTodayISO();
-      document.getElementById('brand-name').textContent = CFG.name || 'Salon-01';
-      document.getElementById('footer-name').textContent = CFG.name || 'Salon-01';
-      document.getElementById('hours-val').textContent = CFG.hours || '';
-      document.getElementById('contact-hours').textContent = CFG.hours || '';
-      document.getElementById('contact-address').textContent = CFG.address || '';
-      document.getElementById('contact-phone').textContent = CFG.phone || '';
-      document.getElementById('contact-wa').href = `https://wa.me/${CFG.whatsapp}`;
-      document.getElementById('wa-floating').href = `https://wa.me/${CFG.whatsapp}`;
-      document.getElementById('contact-maps').href = CFG.mapsUrl || '';
-
-      renderCategories();
+      document.getElementById('brand-name').textContent = CFG.name || 'Salon';
+      document.getElementById('footer-name').textContent = CFG.name || 'Salon';
+      document.getElementById('contact-phone').textContent = CFG.phone || '-';
+      document.getElementById('contact-address').textContent = CFG.address || '-';
+      document.getElementById('hours-val').textContent = CFG.hours || 'السبت – الخميس: 09:00 – 19:00';
+      document.getElementById('contact-hours').textContent = CFG.hours || 'السبت – الخميس: 09:00 – 19:00';
+      document.getElementById('contact-wa').href = `https://wa.me/${CFG.whatsapp || ''}`;
+      document.getElementById('wa-floating').href = `https://wa.me/${CFG.whatsapp || ''}`;
+      document.getElementById('contact-maps').href = CFG.mapsUrl || '#';
       await loadSalon();
       await loadServicesFromSupabase();
       await loadGallery();
       await onDateChange();
     });
-
-    function toggleLanguage() {
-      currentLang = currentLang === 'ar' ? 'fr' : 'ar';
-      const htmlEl = document.documentElement;
-      htmlEl.lang = currentLang;
-      htmlEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-      document.getElementById('lang-label').textContent = currentLang === 'ar' ? 'FR' : 'AR';
-      document.getElementById('brand-name').textContent = i18n[currentLang].brand;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
-      });
-      document.getElementById('service-search').placeholder = i18n[currentLang].search_ph;
-      renderCategories(); renderServices(); renderStylists(); renderBookingSummary();
-    }
 
     function toggleMobileMenu() {
       const menu = document.getElementById('mobile-menu');
@@ -663,9 +435,12 @@ const categories = [ /* ... */ ];
 
     function renderCategories() {
       const container = document.getElementById('category-tabs');
-      container.innerHTML = categories.map(cat => {
+      const cats = [{ id: 'all', ar: 'الكل', fr: 'Tous' }];
+      const seen = new Set();
+      servicesData.forEach(s => { if (s.cat && !seen.has(s.cat)) { seen.add(s.cat); cats.push({ id: s.cat, ar: s.cat, fr: s.cat }); } });
+      container.innerHTML = cats.map(cat => {
         const active = cat.id === activeCategory;
-        return `<button onclick="setCategory('${cat.id}')" class="px-4 py-2 rounded-full text-xs font-bold transition-all ${active ? 'bg-roseGold text-white shadow-soft' : 'bg-cream text-muted hover:bg-blush hover:text-charcoal'}">${currentLang === 'ar' ? cat.ar : cat.fr}</button>`;
+        return `<button onclick="setCategory('${cat.id}')" class="px-4 py-2 rounded-full text-xs font-bold transition-all ${active ? 'bg-roseGold text-white shadow-soft' : 'bg-cream text-muted hover:bg-blush hover:text-charcoal'}">${cat.ar}</button>`;
       }).join('');
     }
     function setCategory(catId) { activeCategory = catId; renderCategories(); renderServices(); }
@@ -676,44 +451,42 @@ const categories = [ /* ... */ ];
       const query = document.getElementById('service-search').value.trim().toLowerCase();
       const filtered = servicesData.filter(s => {
         const matchCat = activeCategory === 'all' || s.cat === activeCategory;
-        const matchQuery = !query || (s.ar || '').toLowerCase().includes(query) || (s.fr || '').toLowerCase().includes(query) || (s.descAr || '').toLowerCase().includes(query);
+        const matchQuery = !query || (s.ar || '').toLowerCase().includes(query) || (s.fr || '').toLowerCase().includes(query);
         return matchCat && matchQuery;
       });
       grid.innerHTML = filtered.map(s => {
         const isSelected = selectedServiceIds.includes(s.id);
-        const name = currentLang === 'ar' ? s.ar : s.fr;
-        const desc = currentLang === 'ar' ? s.descAr : s.descFr;
         return `
           <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-5 shadow-card border ${isSelected ? 'border-roseGold ring-1 ring-roseGold/30' : 'border-blush'} flex flex-col justify-between gap-4 hover:shadow-soft transition-all">
             <div class="space-y-2.5">
               <div class="flex items-start justify-between gap-3">
                 <div class="w-11 h-11 rounded-2xl bg-blush/80 text-roseDark flex items-center justify-center shrink-0"><i class="fa-solid ${s.icon || 'fa-spa'} text-lg"></i></div>
-                <span class="text-xs font-bold text-muted bg-cream px-3 py-1 rounded-full flex items-center gap-1"><i class="fa-regular fa-clock text-roseGold"></i>${s.duration} ${i18n[currentLang].min_unit}</span>
+                <span class="text-xs font-bold text-muted bg-cream px-3 py-1 rounded-full flex items-center gap-1"><i class="fa-regular fa-clock text-roseGold"></i>${s.duration} دقيقة</span>
               </div>
-              <h3 class="text-base font-extrabold text-charcoal">${name}</h3>
-              <p class="text-xs text-muted leading-relaxed">${desc || ''}</p>
+              <h3 class="text-base font-extrabold text-charcoal">${s.ar}</h3>
+              <p class="text-xs text-muted leading-relaxed">${s.descAr || ''}</p>
             </div>
             <div class="pt-3 border-t border-blush flex items-center justify-between gap-3">
-              <span class="text-lg font-extrabold text-roseDark">${Number(s.price).toLocaleString()} ${i18n[currentLang].currency}</span>
-              <button onclick="toggleServiceSelection(${s.id})" class="px-4 py-2 rounded-full text-xs font-bold transition-all ${isSelected ? 'bg-emerald-600 text-white' : 'bg-charcoal text-white hover:bg-roseGold'}">${isSelected ? i18n[currentLang].added_btn : i18n[currentLang].add_btn}</button>
+              <span class="text-lg font-extrabold text-roseDark">${Number(s.price).toLocaleString()} دج</span>
+              <button onclick="toggleServiceSelection(${s.id})" class="px-4 py-2 rounded-full text-xs font-bold transition-all ${isSelected ? 'bg-emerald-600 text-white' : 'bg-charcoal text-white hover:bg-roseGold'}">${isSelected ? 'مضافة ✓' : 'أضيفي'}</button>
             </div>
           </div>`;
       }).join('');
+      renderCategories();
     }
 
     function toggleServiceSelection(id) {
-      if (selectedServiceIds.includes(id)) { selectedServiceIds = selectedServiceIds.filter(i => i !== id); showToast(i18n[currentLang].toast_removed); }
-      else { selectedServiceIds.push(id); showToast(i18n[currentLang].toast_added); }
+      if (selectedServiceIds.includes(id)) selectedServiceIds = selectedServiceIds.filter(i => i !== id);
+      else selectedServiceIds.push(id);
       renderServices(); renderBookingSummary();
     }
 
     function renderStylists() {
       const container = document.getElementById('stylist-options');
-      const list = stylistsData;
-      if (!list.length) { container.innerHTML = '<p class="col-span-full text-center text-xs text-muted py-4">لا توجد أخصائيات متاحة في هاد اليوم</p>'; return; }
-      container.innerHTML = list.map(st => {
+      if (!stylistsData.length) { container.innerHTML = '<p class="col-span-full text-center text-xs text-muted py-4">لا توجد أخصائيات متاحة في هاد اليوم</p>'; return; }
+      container.innerHTML = stylistsData.map(st => {
         const active = st.id === selectedStylistId;
-        return `<button type="button" onclick="selectStylist('${st.id}')" class="p-3 rounded-2xl border text-center transition-all flex flex-col items-center gap-1.5 ${active ? 'bg-blush border-roseGold text-roseDark font-bold shadow-sm' : 'bg-cream border-blush text-muted hover:border-roseGold/50'}"><i class="fa-solid ${st.icon || 'fa-user-check'} text-base"></i><span class="text-xs leading-tight">${currentLang === 'ar' ? st.name_ar : st.name_fr}</span></button>`;
+        return `<button type="button" onclick="selectStylist('${st.id}')" class="p-3 rounded-2xl border text-center transition-all flex flex-col items-center gap-1.5 ${active ? 'bg-blush border-roseGold text-roseDark font-bold shadow-sm' : 'bg-cream border-blush text-muted hover:border-roseGold/50'}"><i class="fa-solid ${st.icon || 'fa-user-check'} text-base"></i><span class="text-xs leading-tight">${st.name_ar}</span></button>`;
       }).join('');
     }
     function selectStylist(id) { selectedStylistId = id; renderStylists(); renderBookingSummary(); }
@@ -724,75 +497,58 @@ const categories = [ /* ... */ ];
       const hintEl = document.getElementById('no-service-hint');
       const quickEl = document.getElementById('quick-service-select');
       const summaryList = document.getElementById('summary-services-list');
-
       if (selected.length === 0) { chipsEl.innerHTML = ''; hintEl.classList.remove('hidden'); }
       else {
         hintEl.classList.add('hidden');
-        chipsEl.innerHTML = selected.map(s => `<span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blush text-roseDark text-xs font-bold">${currentLang === 'ar' ? s.ar : s.fr}<button type="button" onclick="toggleServiceSelection(${s.id})" class="hover:text-charcoal"><i class="fa-solid fa-xmark"></i></button></span>`).join('');
+        chipsEl.innerHTML = selected.map(s => `<span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blush text-roseDark text-xs font-bold">${s.ar}<button type="button" onclick="toggleServiceSelection(${s.id})" class="hover:text-charcoal"><i class="fa-solid fa-xmark"></i></button></span>`).join('');
       }
-
-      quickEl.innerHTML = servicesData.filter(s => !selectedServiceIds.includes(s.id)).slice(0, 4).map(s => `<button type="button" onclick="toggleServiceSelection(${s.id})" class="text-[11px] font-semibold px-3 py-1 rounded-full border border-dashed border-roseGold/50 text-muted hover:text-roseDark hover:bg-blush/50 transition-colors">+ ${currentLang === 'ar' ? s.ar : s.fr}</button>`).join('');
-
+      quickEl.innerHTML = servicesData.filter(s => !selectedServiceIds.includes(s.id)).slice(0, 4).map(s => `<button type="button" onclick="toggleServiceSelection(${s.id})" class="text-[11px] font-semibold px-3 py-1 rounded-full border border-dashed border-roseGold/50 text-muted hover:text-roseDark hover:bg-blush/50 transition-colors">+ ${s.ar}</button>`).join('');
       summaryList.innerHTML = selected.length === 0 ? `<p class="text-xs text-muted text-center py-4">—</p>`
-        : selected.map(s => `<div class="flex items-center justify-between text-xs bg-cream rounded-xl p-2.5"><span class="font-bold text-charcoal">${currentLang === 'ar' ? s.ar : s.fr}</span><span class="font-bold text-roseDark shrink-0 ms-2">${Number(s.price).toLocaleString()} ${i18n[currentLang].currency}</span></div>`).join('');
-
+        : selected.map(s => `<div class="flex items-center justify-between text-xs bg-cream rounded-xl p-2.5"><span class="font-bold text-charcoal">${s.ar}</span><span class="font-bold text-roseDark shrink-0 ms-2">${Number(s.price).toLocaleString()} دج</span></div>`).join('');
       const totalPrice = selected.reduce((sum, s) => sum + Number(s.price), 0);
       const totalDur = selected.reduce((sum, s) => sum + Number(s.duration), 0);
       const stylistObj = stylistsData.find(st => st.id === selectedStylistId);
       const dateVal = document.getElementById('booking-date').value || getTodayISO();
-
-      document.getElementById('summary-stylist').textContent = stylistObj ? (currentLang === 'ar' ? stylistObj.name_ar : stylistObj.name_fr) : '-';
+      document.getElementById('summary-stylist').textContent = stylistObj ? stylistObj.name_ar : '-';
       document.getElementById('summary-datetime').textContent = dateVal;
-      document.getElementById('summary-duration').textContent = `${totalDur} ${i18n[currentLang].min_unit}`;
-      document.getElementById('summary-total').textContent = `${totalPrice.toLocaleString()} ${i18n[currentLang].currency}`;
+      document.getElementById('summary-duration').textContent = `${totalDur} دقيقة`;
+      document.getElementById('summary-total').textContent = `${totalPrice.toLocaleString()} دج`;
     }
 
     async function handleBookingSubmit(e) {
       e.preventDefault();
-      if (selectedServiceIds.length === 0) { showToast(i18n[currentLang].toast_select_service); return; }
+      if (selectedServiceIds.length === 0) { showToast('اختاري خدمة على الأقل'); return; }
       const date = document.getElementById('booking-date').value;
-      if (!date) { showToast(i18n[currentLang].toast_select_date); return; }
-
+      if (!date) { showToast('اختاري التاريخ'); return; }
       const name = document.getElementById('client-name').value.trim();
       const phone = document.getElementById('client-phone').value.trim();
       const notes = document.getElementById('client-notes').value.trim();
       const selected = servicesData.filter(s => selectedServiceIds.includes(s.id));
-      const serviceNames = selected.map(s => currentLang === 'ar' ? s.ar : s.fr);
+      const serviceNames = selected.map(s => s.ar);
       const total = selected.reduce((sum, s) => sum + Number(s.price), 0);
-      const stylistObj = stylistsData.find(st => st.id === selectedStylistId) || { name_ar: '-', name_fr: '-' };
-      const stylistName = currentLang === 'ar' ? stylistObj.name_ar : stylistObj.name_fr;
+      const stylistObj = stylistsData.find(st => st.id === selectedStylistId) || { name_ar: '-' };
+      const stylistName = stylistObj.name_ar;
       const refNum = 'ELG-' + Math.floor(1000 + Math.random() * 9000);
-
       const { error } = await supabaseClient.from('bookings').insert([{
         ref: refNum, client_name: name, client_phone: phone, services: serviceNames,
         booking_date: date, booking_time: '00:00', stylist: stylistName,
         total: total, status: 'confirmed', paid: false, notes: notes || null,
-        salon_id: salonId   // ← ربط الحجز بالصالون
+        salon_id: salonId
       }]);
-
       if (error) { console.error(error); showToast('تعذر حفظ الحجز'); return; }
-
       document.getElementById('confirm-ref').textContent = `#${refNum}`;
       document.getElementById('confirm-details').innerHTML = `
-        <div class="flex justify-between"><span class="text-muted">${i18n[currentLang].label_name}:</span><span class="font-bold">${name}</span></div>
-        <div class="flex justify-between"><span class="text-muted">${i18n[currentLang].summary_stylist}</span><span class="font-bold">${stylistName}</span></div>
-        <div class="flex justify-between"><span class="text-muted">${i18n[currentLang].summary_date}</span><span class="font-bold">${date}</span></div>
+        <div class="flex justify-between"><span class="text-muted">الاسم:</span><span class="font-bold">${name}</span></div>
+        <div class="flex justify-between"><span class="text-muted">الأخصائية:</span><span class="font-bold">${stylistName}</span></div>
+        <div class="flex justify-between"><span class="text-muted">التاريخ:</span><span class="font-bold">${date}</span></div>
         <div class="flex justify-between"><span class="text-muted">الخدمات:</span><span class="font-bold text-end">${serviceNames.join('، ')}</span></div>
-        <div class="border-t border-blush pt-2 flex justify-between text-roseDark font-extrabold"><span>${i18n[currentLang].summary_total}:</span><span>${total.toLocaleString()} ${i18n[currentLang].currency}</span></div>
+        <div class="border-t border-blush pt-2 flex justify-between text-roseDark font-extrabold"><span>المجموع:</span><span>${total.toLocaleString()} دج</span></div>
       `;
-
       window._currentBooking = { ref: refNum, name, date, services: serviceNames, total, stylist: stylistName };
-
       const qrContainer = document.getElementById('qr-code');
       qrContainer.innerHTML = '';
       const bookingUrl = `${SITE_URL}/booking.html?ref=${refNum}`;
-      if (window.QRCode) {
-        new QRCode(qrContainer, {
-          text: bookingUrl, width: 160, height: 160,
-          colorDark: '#1A1A1A', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.H
-        });
-      }
-
+      if (window.QRCode) new QRCode(qrContainer, { text: bookingUrl, width: 160, height: 160, colorDark: '#1A1A1A', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.H });
       document.getElementById('confirm-modal').classList.remove('hidden');
       document.getElementById('booking-form').reset();
       document.getElementById('booking-date').value = date;
@@ -805,13 +561,11 @@ const categories = [ /* ... */ ];
       if (!b) { showToast('لا يوجد حجز'); return; }
       const qrCanvas = document.querySelector('#qr-code canvas');
       const qrImg = qrCanvas ? qrCanvas.toDataURL('image/png') : '';
-
       const wrapper = document.createElement('div');
       wrapper.style.cssText = 'position:absolute;left:0;top:0;width:500px;padding:40px;background:#fff;font-family:Arial,sans-serif;direction:rtl;color:#1A1A1A;z-index:-1;';
       wrapper.innerHTML = `
         <div style="text-align:center;margin-bottom:20px;">
-          <h1 style="color:${THEME.roseGold};font-size:28px;margin:0;">${CFG.name || 'Salon-01'}</h1>
-          <p style="color:${THEME.roseDark};font-style:italic;margin:4px 0;font-size:14px;">${CFG.nameFr || 'Coiffure & Beauté'}</p>
+          <h1 style="color:${THEME.roseGold};font-size:28px;margin:0;">${salonData?.name || CFG.name || 'Salon'}</h1>
         </div>
         <div style="border-top:2px dashed ${THEME.roseGold};margin:20px 0;"></div>
         <h2 style="text-align:center;margin:10px 0;font-size:22px;">وصل الحجز</h2>
@@ -829,9 +583,8 @@ const categories = [ /* ... */ ];
         ${qrImg ? `<div style="text-align:center;margin-top:24px;"><img src="${qrImg}" style="width:150px;height:150px;" /></div>` : ''}
         <div style="border-top:2px dashed ${THEME.roseGold};margin:20px 0;"></div>
         <div style="font-size:12px;color:#6E6A66;text-align:center;line-height:1.8;">
-          <p style="margin:4px 0;"><strong>📍 العنوان:</strong> ${ADDRESS}</p>
-          <p style="margin:4px 0;"><strong>📞 الهاتف:</strong> ${CFG.phone}</p>
-          <p style="margin:4px 0;"><strong>🗺️ الخريطة:</strong> ${MAPS_URL}</p>
+          <p style="margin:4px 0;"><strong>📍 العنوان:</strong> ${salonData?.address || CFG.address || '-'}</p>
+          <p style="margin:4px 0;"><strong>📞 الهاتف:</strong> ${salonData?.phone || CFG.phone || '-'}</p>
         </div>
         <p style="text-align:center;color:${THEME.roseDark};margin-top:20px;font-size:12px;">شكراً لثقتكِ 🌸</p>
       `;
@@ -839,7 +592,7 @@ const categories = [ /* ... */ ];
       await new Promise(r => setTimeout(r, 200));
       const canvas = await html2canvas(wrapper, { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false });
       const link = document.createElement('a');
-      link.download = `${CFG.name || 'Salon-01'}-${b.ref}.png`;
+      link.download = `${salonData?.name || 'Salon'}-${b.ref}.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
       document.body.removeChild(wrapper);
@@ -847,7 +600,6 @@ const categories = [ /* ... */ ];
     }
 
     function closeConfirmModal() { document.getElementById('confirm-modal').classList.add('hidden'); }
-
     function showToast(msg) {
       const box = document.getElementById('toast-box');
       box.textContent = msg;
@@ -855,43 +607,7 @@ const categories = [ /* ... */ ];
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => box.classList.add('hidden'), 2400);
     }
-
-    // ===== MANAGE BOOKING =====
-    function openManageBooking() {
-      document.getElementById('manage-modal').classList.remove('hidden');
-      document.getElementById('manage-ref').value = '';
-      document.getElementById('manage-error').classList.add('hidden');
-      document.getElementById('manage-ref').focus();
-    }
-
-    function closeManageModal() {
-      document.getElementById('manage-modal').classList.add('hidden');
-    }
-
-    async function handleManageBooking(e) {
-      e.preventDefault();
-      const ref = document.getElementById('manage-ref').value.trim().toUpperCase();
-      const errorEl = document.getElementById('manage-error');
-      errorEl.classList.add('hidden');
-
-      if (!ref) { errorEl.textContent = 'أدخلي رقم الحجز'; errorEl.classList.remove('hidden'); return; }
-
-      const { data, error } = await supabaseClient
-        .from('bookings')
-        .select('ref')
-        .eq('ref', ref)
-        .single();
-
-      if (error || !data) {
-        errorEl.textContent = 'رقم الحجز غير موجود. تحققي من الرقم.';
-        errorEl.classList.remove('hidden');
-        return;
-      }
-
-      window.location.href = `${SITE_URL}/booking.html?ref=${ref}`;
-    }
   </script>
-
   </div>
 </body>
 </html>
