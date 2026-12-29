@@ -58,7 +58,7 @@
         <a href="#home" class="flex items-center gap-3 group">
           <img src="logo.png" alt="Salon" class="h-14 w-auto group-hover:scale-105 transition-transform" />
           <div class="hidden sm:flex flex-col leading-tight">
-            <span id="brand-name" class="text-lg md:text-xl font-extrabold text-charcoal tracking-tight">Salon</span>
+            <span id="brand-name" class="text-lg md:text-xl font-extrabold text-charcoal tracking-tight">...</span>
             <span class="text-[11px] font-serifDisplay italic text-roseDark tracking-wider">Coiffure & Beauté</span>
           </div>
         </a>
@@ -282,7 +282,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
       <div class="flex items-center gap-2">
         <i class="fa-solid fa-spa text-roseGold"></i>
-        <span class="font-bold text-white" id="footer-name">Salon</span><span>© 2026</span>
+        <span class="font-bold text-white" id="footer-name">...</span><span>© 2026</span>
       </div>
       <div class="flex items-center gap-4">
         <a href="admin.html" class="hover:text-roseGold transition-colors underline">لوحة الإدارة</a>
@@ -411,12 +411,12 @@
 
     window.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('booking-date').value = getTodayISO();
-      document.getElementById('brand-name').textContent = CFG.name || 'Salon';
-      document.getElementById('footer-name').textContent = CFG.name || 'Salon';
-      document.getElementById('contact-phone').textContent = CFG.phone || '-';
-      document.getElementById('contact-address').textContent = CFG.address || '-';
-      document.getElementById('hours-val').textContent = CFG.hours || 'السبت – الخميس: 09:00 – 19:00';
-      document.getElementById('contact-hours').textContent = CFG.hours || 'السبت – الخميس: 09:00 – 19:00';
+      document.getElementById('brand-name').textContent = '...';
+      document.getElementById('footer-name').textContent = '...';
+      document.getElementById('contact-phone').textContent = '-';
+      document.getElementById('contact-address').textContent = '-';
+      document.getElementById('hours-val').textContent = 'السبت – الخميس: 09:00 – 19:00';
+      document.getElementById('contact-hours').textContent = 'السبت – الخميس: 09:00 – 19:00';
       document.getElementById('contact-wa').href = `https://wa.me/${CFG.whatsapp || ''}`;
       document.getElementById('wa-floating').href = `https://wa.me/${CFG.whatsapp || ''}`;
       document.getElementById('contact-maps').href = CFG.mapsUrl || '#';
@@ -520,6 +520,11 @@
       if (selectedServiceIds.length === 0) { showToast('اختاري خدمة على الأقل'); return; }
       const date = document.getElementById('booking-date').value;
       if (!date) { showToast('اختاري التاريخ'); return; }
+      // Check 24h cancellation policy
+      if (!canModifyOrCancel(date)) {
+        showToast('لا يمكن تعديل أو إلغاء الحجز قبل أقل من 24 ساعة من الموعد');
+        return;
+      }
       const name = document.getElementById('client-name').value.trim();
       const phone = document.getElementById('client-phone').value.trim();
       const notes = document.getElementById('client-notes').value.trim();
@@ -556,9 +561,21 @@
       renderBookingSummary();
     }
 
+    function canModifyOrCancel(bookingDate) {
+      if (!bookingDate) return false;
+      const now = new Date();
+      const target = new Date(bookingDate + 'T00:00:00');
+      const diffHours = (target - now) / (1000 * 60 * 60);
+      return diffHours >= 24;
+    }
+
     async function downloadBookingPDF() {
       const b = window._currentBooking;
       if (!b) { showToast('لا يوجد حجز'); return; }
+      if (!canModifyOrCancel(b.date)) {
+        showToast('لا يمكن تحميل وصل حجز قريب أقل من 24 ساعة');
+        return;
+      }
       const qrCanvas = document.querySelector('#qr-code canvas');
       const qrImg = qrCanvas ? qrCanvas.toDataURL('image/png') : '';
       const wrapper = document.createElement('div');
