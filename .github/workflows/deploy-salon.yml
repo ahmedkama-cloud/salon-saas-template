@@ -95,8 +95,8 @@ jobs:
 
       - name: Ensure Pages project exists
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ cfut_NIsYwYWGi0jr4gEfWRGI3vavpAaptD6tnYHKlrkA6899bb29 }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ 84fd62d57028d160b8eca1be19c7d921 }}
           SALON_CODE: ${{ inputs.salon_code }}
         run: |
           echo "Checking project $SALON_CODE..."
@@ -108,8 +108,8 @@ jobs:
 
       - name: Deploy to Cloudflare Pages
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ cfut_NIsYwYWGi0jr4gEfWRGI3vavpAaptD6tnYHKlrkA6899bb29 }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ 84fd62d57028d160b8eca1be19c7d921 }}
           SALON_CODE: ${{ inputs.salon_code }}
         run: |
           npx --yes wrangler@latest pages deploy build_salon \
