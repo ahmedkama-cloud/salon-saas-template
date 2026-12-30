@@ -99,12 +99,8 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           SALON_CODE: ${{ inputs.salon_code }}
         run: |
-          echo "Checking project $SALON_CODE..."
-          if npx --yes wrangler@latest pages project list | grep -qw "$SALON_CODE"; then
-            echo "Exists."
-          else
-            npx --yes wrangler@latest pages project create "$SALON_CODE" --production-branch=main
-          fi
+          echo "Ensuring Pages project '$SALON_CODE' exists..."
+          npx --yes wrangler@latest pages project create "$SALON_CODE" --production-branch=main 2>&1 || true
 
       - name: Deploy to Cloudflare Pages
         env:
