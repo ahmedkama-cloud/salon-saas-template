@@ -520,11 +520,6 @@
       if (selectedServiceIds.length === 0) { showToast('اختاري خدمة على الأقل'); return; }
       const date = document.getElementById('booking-date').value;
       if (!date) { showToast('اختاري التاريخ'); return; }
-      // Check 24h cancellation policy
-      if (!canModifyOrCancel(date)) {
-        showToast('لا يمكن تعديل أو إلغاء الحجز قبل أقل من 24 ساعة من الموعد');
-        return;
-      }
       const name = document.getElementById('client-name').value.trim();
       const phone = document.getElementById('client-phone').value.trim();
       const notes = document.getElementById('client-notes').value.trim();
@@ -564,7 +559,7 @@
     function canModifyOrCancel(bookingDate) {
       if (!bookingDate) return false;
       const now = new Date();
-      const target = new Date(bookingDate + 'T00:00:00');
+      const target = new Date(bookingDate + 'T23:59:59');
       const diffHours = (target - now) / (1000 * 60 * 60);
       return diffHours >= 24;
     }
