@@ -93,6 +93,17 @@ jobs:
           };
           EOF
 
+      - name: Download salon logo
+        env:
+          SALON_LOGO: ${{ inputs.logo_url }}
+        run: |
+          if [ -n "$SALON_LOGO" ]; then
+            echo "Downloading logo from $SALON_LOGO..."
+            curl -L -o build_salon/logo.png "$SALON_LOGO" || echo "Logo download failed, using template logo"
+          else
+            echo "No logo_url provided, using template logo"
+          fi
+
       - name: Ensure Pages project exists
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
