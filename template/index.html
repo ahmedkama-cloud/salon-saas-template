@@ -124,7 +124,7 @@
               <div class="flex items-center justify-between px-2">
                 <div>
                   <p class="text-xs text-muted">أوقات العمل</p>
-                  <p class="text-sm font-bold text-charcoal" id="hours-val">السبت – الخميس: 09:00 – 19:00</p>
+                  <p class="text-sm font-bold text-charcoal" id="hours-val">كل أيام الاسبوع: 09:00 – 19:00</p>
                 </div>
                 <div class="flex items-center gap-1 text-amber-500 text-sm font-bold bg-amber-50 px-3 py-1.5 rounded-full">
                   <i class="fa-solid fa-star"></i><span>4.9</span>
@@ -181,6 +181,7 @@
               <div class="bg-cream rounded-2xl p-6 border-2 border-roseGold/30">
                 <label class="block text-xs font-bold text-muted mb-3">اختاري اليوم المناسب لكِ</label>
                 <input type="date" id="booking-date" required onchange="onDateChange()" class="w-full px-5 py-4 rounded-2xl bg-white border-2 border-blush focus:border-roseGold focus:outline-none font-bold text-charcoal cursor-pointer" style="font-size: 18px;" />
+                <p class="text-xs text-muted mt-3">اختاري اليوم المناسب لكِ (الحجز متاح ابتداءً من 24 ساعة مسبقاً)</p>
               </div>
             </div>
             <hr class="border-blush" />
@@ -232,6 +233,10 @@
               <span class="font-bold text-charcoal">المجموع التقديري</span>
               <span id="summary-total" class="text-xl font-extrabold text-roseDark">0 دج</span>
             </div>
+            <p class="text-[11px] text-muted leading-relaxed flex items-start gap-2">
+              <i class="fa-solid fa-circle-info text-roseGold mt-0.5"></i>
+              <span>سياسة الإلغاء: يرجى إبلاغ الصالون قبل 24 ساعة على الأقل في حال رغبتِ بتأجيل أو إلغاء الموعد.</span>
+            </p>
           </div>
         </div>
       </div>
@@ -329,7 +334,26 @@
     let selectedServiceIds = [];
     let selectedStylistId = 'any';
 
-    function getTodayISO() { return new Date().toISOString().split('T')[0]; }
+    function formatLocalDateISO(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getMinBookingDateISO() {
+      const minDate = new Date();
+      minDate.setHours(0, 0, 0, 0);
+      minDate.setDate(minDate.getDate() + 1);
+      return formatLocalDateISO(minDate);
+    }
+
+    function isAtLeast24HoursAhead(dateISO) {
+      if (!dateISO) return false;
+      return dateISO >= getMinBookingDateISO();
+    }
+
+    function getTodayISO() { return getMinBookingDateISO(); }
 
     async function loadSalon() {
       const { data, error } = await supabaseClient.from('salons').select('*').eq('code', CFG.salonCode).single();
@@ -354,8 +378,8 @@
       if (s.maps_url) document.getElementById('contact-maps').href = s.maps_url;
       const hoursEl = document.getElementById('hours-val');
       const hoursEl2 = document.getElementById('contact-hours');
-      if (hoursEl) hoursEl.textContent = s.hours || 'السبت – الخميس: 09:00 – 19:00';
-      if (hoursEl2) hoursEl2.textContent = s.hours || 'السبت – الخميس: 09:00 – 19:00';
+      if (hoursEl) hoursEl.textContent = s.hours || 'كل أيام الاسبوع: 09:00 – 19:00';
+      if (hoursEl2) hoursEl2.textContent = s.hours || 'كل أيام الاسبوع: 09:00 – 19:00';
     }
 
     async function loadServicesFromSupabase() {
@@ -383,7 +407,17 @@
     }
 
     async function onDateChange() {
-      const dateVal = document.getElementById('booking-date').value;
+      const dateInput = document.getElementById('booking-date');
+      const minISO = getMinBookingDateISO();
+      dateInput.min = minISO;
+
+      let dateVal = dateInput.value;
+      if (!dateVal || !isAtLeast24HoursAhead(dateVal)) {
+        dateVal = minISO;
+        dateInput.value = minISO;
+        showToast('يجب أن يكون الحجز قبل 24 ساعة على الأقل من اليوم.');
+      }
+
       const stylistSection = document.getElementById('stylist-section');
       const stylistDivider = document.getElementById('stylist-divider');
       if (!dateVal) { stylistSection.classList.add('hidden'); stylistDivider.classList.add('hidden'); renderBookingSummary(); return; }
@@ -410,13 +444,17 @@
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
-      document.getElementById('booking-date').value = getTodayISO();
+      const minISO = getMinBookingDateISO();
+      const dateInput = document.getElementById('booking-date');
+      dateInput.min = minISO;
+      dateInput.value = minISO;
+
       document.getElementById('brand-name').textContent = '...';
       document.getElementById('footer-name').textContent = '...';
       document.getElementById('contact-phone').textContent = '-';
       document.getElementById('contact-address').textContent = '-';
-      document.getElementById('hours-val').textContent = 'السبت – الخميس: 09:00 – 19:00';
-      document.getElementById('contact-hours').textContent = 'السبت – الخميس: 09:00 – 19:00';
+      document.getElementById('hours-val').textContent = 'كل أيام الاسبوع: 09:00 – 19:00';
+      document.getElementById('contact-hours').textContent = 'كل أيام الاسبوع: 09:00 – 19:00';
       document.getElementById('contact-wa').href = `https://wa.me/${CFG.whatsapp || ''}`;
       document.getElementById('wa-floating').href = `https://wa.me/${CFG.whatsapp || ''}`;
       document.getElementById('contact-maps').href = CFG.mapsUrl || '#';
@@ -520,6 +558,14 @@
       if (selectedServiceIds.length === 0) { showToast('اختاري خدمة على الأقل'); return; }
       const date = document.getElementById('booking-date').value;
       if (!date) { showToast('اختاري التاريخ'); return; }
+      if (!isAtLeast24HoursAhead(date)) {
+        const minISO = getMinBookingDateISO();
+        document.getElementById('booking-date').min = minISO;
+        document.getElementById('booking-date').value = minISO;
+        await onDateChange();
+        showToast('يجب أن يكون الحجز قبل 24 ساعة على الأقل من اليوم.');
+        return;
+      }
       const name = document.getElementById('client-name').value.trim();
       const phone = document.getElementById('client-phone').value.trim();
       const notes = document.getElementById('client-notes').value.trim();
@@ -551,26 +597,15 @@
       if (window.QRCode) new QRCode(qrContainer, { text: bookingUrl, width: 160, height: 160, colorDark: '#1A1A1A', colorLight: '#FFFFFF', correctLevel: QRCode.CorrectLevel.H });
       document.getElementById('confirm-modal').classList.remove('hidden');
       document.getElementById('booking-form').reset();
+      document.getElementById('booking-date').min = getMinBookingDateISO();
       document.getElementById('booking-date').value = date;
       await onDateChange();
       renderBookingSummary();
     }
 
-    function canModifyOrCancel(bookingDate) {
-      if (!bookingDate) return false;
-      const now = new Date();
-      const target = new Date(bookingDate + 'T23:59:59');
-      const diffHours = (target - now) / (1000 * 60 * 60);
-      return diffHours >= 24;
-    }
-
     async function downloadBookingPDF() {
       const b = window._currentBooking;
       if (!b) { showToast('لا يوجد حجز'); return; }
-      if (!canModifyOrCancel(b.date)) {
-        showToast('لا يمكن تحميل وصل حجز قريب أقل من 24 ساعة');
-        return;
-      }
       const qrCanvas = document.querySelector('#qr-code canvas');
       const qrImg = qrCanvas ? qrCanvas.toDataURL('image/png') : '';
       const wrapper = document.createElement('div');
