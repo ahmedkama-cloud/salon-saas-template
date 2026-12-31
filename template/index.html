@@ -63,16 +63,19 @@
           </div>
         </a>
         <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-muted">
-          <a href="#home" class="hover:text-roseDark transition-colors">الرئيسية</a>
-          <a href="#services" class="hover:text-roseDark transition-colors">الخدمات والأسعار</a>
-          <a href="#booking" class="hover:text-roseDark transition-colors">احجزي الآن</a>
-          <a href="#gallery" class="hover:text-roseDark transition-colors">معرض الأعمال</a>
-          <a href="#contact" class="hover:text-roseDark transition-colors">تواصل معنا</a>
+          <a href="#home" class="hover:text-roseDark transition-colors" data-i18n="nav_home">الرئيسية</a>
+          <a href="#services" class="hover:text-roseDark transition-colors" data-i18n="nav_services">الخدمات والأسعار</a>
+          <a href="#booking" class="hover:text-roseDark transition-colors" data-i18n="nav_booking">احجزي الآن</a>
+          <a href="#gallery" class="hover:text-roseDark transition-colors" data-i18n="nav_gallery">معرض الأعمال</a>
+          <a href="#contact" class="hover:text-roseDark transition-colors" data-i18n="nav_contact">تواصل معنا</a>
         </nav>
         <div class="flex items-center gap-2 sm:gap-3">
           <a href="admin.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-full border border-roseGold/40 text-roseDark hover:bg-blush transition-colors">
-            <i class="fa-solid fa-shield-halved"></i><span>لوحة الإدارة</span>
+            <i class="fa-solid fa-shield-halved"></i><span data-i18n="nav_admin">لوحة الإدارة</span>
           </a>
+          <button id="lang-toggle" onclick="toggleLanguage()" class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-full bg-charcoal text-white hover:bg-roseDark transition-colors shadow-sm">
+            <i class="fa-solid fa-globe"></i><span id="lang-label">FR</span>
+          </button>
           <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-full bg-blush/80 text-charcoal flex items-center justify-center">
             <i id="mobile-menu-icon" class="fa-solid fa-bars"></i>
           </button>
@@ -80,13 +83,13 @@
       </div>
     </div>
     <div id="mobile-menu" class="hidden md:hidden border-t border-blush bg-cream px-4 py-4 space-y-2 shadow-lg">
-      <a href="#home" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-blush font-semibold">الرئيسية</a>
-      <a href="#services" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-blush font-semibold">الخدمات والأسعار</a>
-      <a href="#booking" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-blush font-semibold">احجزي الآن</a>
-      <a href="#gallery" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-blush font-semibold">معرض الأعمال</a>
-      <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-blush font-semibold">تواصل معنا</a>
+      <a href="#home" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-blush font-semibold" data-i18n="nav_home">الرئيسية</a>
+      <a href="#services" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-blush font-semibold" data-i18n="nav_services">الخدمات والأسعار</a>
+      <a href="#booking" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-blush font-semibold" data-i18n="nav_booking">احجزي الآن</a>
+      <a href="#gallery" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-blush font-semibold" data-i18n="nav_gallery">معرض الأعمال</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-blush font-semibold" data-i18n="nav_contact">تواصل معنا</a>
       <a href="admin.html" onclick="toggleMobileMenu()" class="w-full text-start py-2 px-3 rounded-xl bg-blush/60 text-roseDark font-bold flex items-center gap-2">
-        <i class="fa-solid fa-shield-halved"></i><span>لوحة الإدارة</span>
+        <i class="fa-solid fa-shield-halved"></i><span data-i18n="nav_admin">لوحة الإدارة</span>
       </a>
     </div>
   </header>
@@ -95,21 +98,21 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 space-y-6 text-center lg:text-start">
           <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-roseGold/30 text-roseDark text-xs font-bold shadow-sm">
-            <i class="fa-solid fa-sparkles"></i><span>جمالكِ وعنايتكِ في مكان واحد</span>
+            <i class="fa-solid fa-sparkles"></i><span data-i18n="hero_badge">جمالكِ وعنايتكِ في مكان واحد</span>
           </div>
           <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-charcoal leading-tight">
-            <span>إطلالة راقية تليق بكِ</span>
-            <span class="block text-roseDark mt-2">احجزي موعدكِ في ثوانٍ</span>
+            <span data-i18n="hero_title_1">إطلالة راقية تليق بكِ</span>
+            <span class="block text-roseDark mt-2" data-i18n="hero_title_2">احجزي موعدكِ في ثوانٍ</span>
           </h1>
-          <p class="text-muted text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          <p class="text-muted text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed" data-i18n="hero_desc">
             استمتعي بخدمات الحلاقة، الصباغة، العلاج بالبروتين، المكياج، والعناية بالأظافر مع فريق محترف ومنتجات أصلية.
           </p>
           <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2 flex-wrap">
             <a href="#booking" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-roseGold hover:bg-roseDark text-white font-bold shadow-soft transition-all">
-              <i class="fa-regular fa-calendar-check"></i><span>احجزي موعدك الآن</span>
+              <i class="fa-regular fa-calendar-check"></i><span data-i18n="hero_cta_book">احجزي موعدك الآن</span>
             </a>
             <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-blush text-charcoal border border-roseGold/30 font-bold transition-all">
-              <i class="fa-solid fa-tags text-roseDark"></i><span>استعرضي الأسعار</span>
+              <i class="fa-solid fa-tags text-roseDark"></i><span data-i18n="hero_cta_tarifs">استعرضي الأسعار</span>
             </a>
           </div>
         </div>
@@ -119,11 +122,11 @@
             <div class="relative bg-white rounded-[2rem] p-6 shadow-soft border border-blush space-y-5">
               <div class="h-56 rounded-2xl bg-gradient-to-br from-blush to-roseGold/40 border border-roseGold/30 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden shadow-card">
                 <img src="logo.png" alt="Salon" class="max-h-36 w-auto object-contain mix-blend-multiply" />
-                <p class="text-xs mt-3 text-roseDark font-semibold">باقات عرائس ومناسبات مصممة خصيصاً لكِ</p>
+                <p class="text-xs mt-3 text-roseDark font-semibold" data-i18n="hero_card_sub">باقات عرائس ومناسبات مصممة خصيصاً لكِ</p>
               </div>
               <div class="flex items-center justify-between px-2">
                 <div>
-                  <p class="text-xs text-muted">أوقات العمل</p>
+                  <p class="text-xs text-muted" data-i18n="hero_hours_label">أوقات العمل</p>
                   <p class="text-sm font-bold text-charcoal" id="hours-val">كل أيام الاسبوع: 09:00 – 19:00</p>
                 </div>
                 <div class="flex items-center gap-1 text-amber-500 text-sm font-bold bg-amber-50 px-3 py-1.5 rounded-full">
@@ -138,9 +141,9 @@
   </section>
   <section id="services" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center max-w-2xl mx-auto mb-10">
-      <span class="text-xs font-bold uppercase tracking-widest text-roseDark bg-blush px-3.5 py-1 rounded-full">الشفافية والوضوح</span>
-      <h2 class="text-3xl md:text-4xl font-extrabold text-charcoal mt-3">قائمة الخدمات والأسعار</h2>
-      <p class="text-muted text-sm sm:text-base mt-2">اختاري الخدمة المناسبة وأضيفيها مباشرة إلى نموذج الحجز.</p>
+      <span class="text-xs font-bold uppercase tracking-widest text-roseDark bg-blush px-3.5 py-1 rounded-full" data-i18n="sec_services_badge">الشفافية والوضوح</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-charcoal mt-3" data-i18n="sec_services_title">قائمة الخدمات والأسعار</h2>
+      <p class="text-muted text-sm sm:text-base mt-2" data-i18n="sec_services_desc">اختاري الخدمة المناسبة وأضيفيها مباشرة إلى نموذج الحجز.</p>
     </div>
     <div class="bg-white/80 backdrop-blur-sm rounded-3xl p-4 sm:p-5 shadow-card border border-blush mb-8 space-y-4">
       <div class="relative max-w-md mx-auto">
@@ -156,9 +159,9 @@
   <section id="booking" class="py-16 md:py-24 bg-blush/60 border-y border-blush">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-xs font-bold uppercase tracking-widest text-roseDark bg-white px-3.5 py-1 rounded-full shadow-sm">حجز سريع ومضمون</span>
-        <h2 class="text-3xl md:text-4xl font-extrabold text-charcoal mt-3">احجزي موعدكِ الآن</h2>
-        <p class="text-muted text-sm sm:text-base mt-2">أكملي الخطوات البسيطة التالية للحصول على تأكيد فوري برقم حجز خاص بكِ.</p>
+        <span class="text-xs font-bold uppercase tracking-widest text-roseDark bg-white px-3.5 py-1 rounded-full shadow-sm" data-i18n="sec_book_badge">حجز سريع ومضمون</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-charcoal mt-3" data-i18n="sec_book_title">احجزي موعدكِ الآن</h2>
+        <p class="text-muted text-sm sm:text-base mt-2" data-i18n="sec_book_desc">أكملي الخطوات البسيطة التالية للحصول على تأكيد فوري برقم حجز خاص بكِ.</p>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-blush space-y-8">
@@ -166,29 +169,29 @@
             <div>
               <div class="flex items-center gap-3 mb-4">
                 <span class="w-8 h-8 rounded-full bg-roseGold text-white font-bold flex items-center justify-center text-sm">1</span>
-                <h3 class="text-lg font-bold text-charcoal">اختاري الخدمات</h3>
+                <h3 class="text-lg font-bold text-charcoal" data-i18n="step_1">اختاري الخدمات</h3>
               </div>
               <div id="booking-selected-chips" class="flex flex-wrap gap-2 mb-3"></div>
-              <p id="no-service-hint" class="text-xs text-roseDark bg-blush/50 rounded-xl p-3 border border-roseGold/20">لم تختاري أي خدمة بعد.</p>
+              <p id="no-service-hint" class="text-xs text-roseDark bg-blush/50 rounded-xl p-3 border border-roseGold/20" data-i18n="step_1_hint">لم تختاري أي خدمة بعد.</p>
               <div class="mt-3 flex flex-wrap gap-2" id="quick-service-select"></div>
             </div>
             <hr class="border-blush" />
             <div>
               <div class="flex items-center gap-3 mb-4">
                 <span class="w-8 h-8 rounded-full bg-roseGold text-white font-bold flex items-center justify-center text-sm">2</span>
-                <h3 class="text-lg font-bold text-charcoal">اختاري اليوم</h3>
+                <h3 class="text-lg font-bold text-charcoal" data-i18n="step_2_date">اختاري اليوم</h3>
               </div>
               <div class="bg-cream rounded-2xl p-6 border-2 border-roseGold/30">
-                <label class="block text-xs font-bold text-muted mb-3">اختاري اليوم المناسب لكِ</label>
+                <label class="block text-xs font-bold text-muted mb-3" data-i18n="label_date">اختاري اليوم المناسب لكِ</label>
                 <input type="date" id="booking-date" required onchange="onDateChange()" class="w-full px-5 py-4 rounded-2xl bg-white border-2 border-blush focus:border-roseGold focus:outline-none font-bold text-charcoal cursor-pointer" style="font-size: 18px;" />
-                <p class="text-xs text-muted mt-3">اختاري اليوم المناسب لكِ (الحجز متاح ابتداءً من 24 ساعة مسبقاً)</p>
+                <p class="text-xs text-muted mt-3" data-i18n="date_hint">اختاري اليوم المناسب لكِ (الحجز متاح ابتداءً من 24 ساعة مسبقاً)</p>
               </div>
             </div>
             <hr class="border-blush" />
             <div id="stylist-section" class="hidden">
               <div class="flex items-center gap-3 mb-4">
                 <span class="w-8 h-8 rounded-full bg-roseGold text-white font-bold flex items-center justify-center text-sm">3</span>
-                <h3 class="text-lg font-bold text-charcoal">اختاري الأخصائية</h3>
+                <h3 class="text-lg font-bold text-charcoal" data-i18n="step_3">اختاري الأخصائية</h3>
               </div>
               <div id="stylist-options" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
             </div>
@@ -196,46 +199,46 @@
             <div>
               <div class="flex items-center gap-3 mb-4">
                 <span class="w-8 h-8 rounded-full bg-roseGold text-white font-bold flex items-center justify-center text-sm">4</span>
-                <h3 class="text-lg font-bold text-charcoal">بياناتكِ للتأكيد</h3>
+                <h3 class="text-lg font-bold text-charcoal" data-i18n="step_4">بياناتكِ للتأكيد</h3>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-bold text-muted mb-1.5">الاسم الكامل *</label>
+                  <label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_name">الاسم الكامل *</label>
                   <input type="text" id="client-name" required placeholder="مثال: أميرة بن علي" class="w-full px-4 py-3 rounded-2xl bg-cream border border-blush focus:border-roseGold focus:outline-none text-sm" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-muted mb-1.5">رقم الهاتف *</label>
+                  <label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_phone">رقم الهاتف *</label>
                   <input type="tel" id="client-phone" required dir="ltr" placeholder="05 / 06 / 07 XX XX XX XX" class="w-full px-4 py-3 rounded-2xl bg-cream border border-blush focus:border-roseGold focus:outline-none text-sm text-start" />
                 </div>
                 <div class="sm:col-span-2">
-                  <label class="block text-xs font-bold text-muted mb-1.5">ملاحظات إضافية (اختياري)</label>
+                  <label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_notes">ملاحظات إضافية (اختياري)</label>
                   <textarea id="client-notes" rows="2" class="w-full px-4 py-3 rounded-2xl bg-cream border border-blush focus:border-roseGold focus:outline-none text-sm resize-none"></textarea>
                 </div>
               </div>
             </div>
             <button type="submit" class="w-full py-4 rounded-full bg-roseGold hover:bg-roseDark text-white font-bold text-base shadow-soft transition-all flex items-center justify-center gap-2">
-              <i class="fa-regular fa-circle-check"></i><span>تأكيد الحجز</span>
+              <i class="fa-regular fa-circle-check"></i><span data-i18n="btn_confirm">تأكيد الحجز</span>
             </button>
           </form>
         </div>
         <div class="lg:col-span-4 lg:sticky lg:top-24">
           <div class="bg-white rounded-3xl p-6 shadow-soft border border-blush space-y-5">
             <h3 class="text-lg font-extrabold text-charcoal flex items-center gap-2">
-              <i class="fa-solid fa-receipt text-roseDark"></i><span>ملخص الحجز</span>
+              <i class="fa-solid fa-receipt text-roseDark"></i><span data-i18n="summary_title">ملخص الحجز</span>
             </h3>
             <div id="summary-services-list" class="space-y-2.5 max-h-56 overflow-y-auto pe-1"></div>
             <div class="border-t border-dashed border-roseGold/30 pt-4 space-y-2 text-sm">
-              <div class="flex justify-between"><span class="text-muted">الأخصائية:</span><span id="summary-stylist" class="font-bold text-charcoal">-</span></div>
-              <div class="flex justify-between"><span class="text-muted">التاريخ:</span><span id="summary-datetime" class="font-bold text-charcoal">-</span></div>
-              <div class="flex justify-between"><span class="text-muted">المدة التقريبية:</span><span id="summary-duration" class="font-bold text-charcoal">0 دقيقة</span></div>
+              <div class="flex justify-between"><span class="text-muted" data-i18n="summary_stylist">الأخصائية:</span><span id="summary-stylist" class="font-bold text-charcoal">-</span></div>
+              <div class="flex justify-between"><span class="text-muted" data-i18n="summary_date">التاريخ:</span><span id="summary-datetime" class="font-bold text-charcoal">-</span></div>
+              <div class="flex justify-between"><span class="text-muted" data-i18n="summary_duration">المدة التقريبية:</span><span id="summary-duration" class="font-bold text-charcoal">0 دقيقة</span></div>
             </div>
             <div class="bg-blush/60 rounded-2xl p-4 flex items-center justify-between">
-              <span class="font-bold text-charcoal">المجموع التقديري</span>
+              <span class="font-bold text-charcoal" data-i18n="summary_total">المجموع التقديري</span>
               <span id="summary-total" class="text-xl font-extrabold text-roseDark">0 دج</span>
             </div>
             <p class="text-[11px] text-muted leading-relaxed flex items-start gap-2">
               <i class="fa-solid fa-circle-info text-roseGold mt-0.5"></i>
-              <span>سياسة الإلغاء: يرجى إبلاغ الصالون قبل 24 ساعة على الأقل في حال رغبتِ بتأجيل أو إلغاء الموعد.</span>
+              <span data-i18n="cancel_policy">سياسة الإلغاء: يرجى إبلاغ الصالون قبل 24 ساعة على الأقل في حال رغبتِ بتأجيل أو إلغاء الموعد.</span>
             </p>
           </div>
         </div>
@@ -244,39 +247,39 @@
   </section>
   <section id="gallery" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center max-w-2xl mx-auto mb-10">
-      <span class="text-xs font-bold uppercase tracking-widest text-roseDark bg-blush px-3.5 py-1 rounded-full">لمستنا الخاصة</span>
-      <h2 class="text-3xl md:text-4xl font-extrabold text-charcoal mt-3">معرض الأعمال</h2>
+      <span class="text-xs font-bold uppercase tracking-widest text-roseDark bg-blush px-3.5 py-1 rounded-full" data-i18n="sec_gallery_badge">لمستنا الخاصة</span>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-charcoal mt-3" data-i18n="sec_gallery_title">معرض الأعمال</h2>
     </div>
     <div id="public-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-20"></div>
     <div id="contact" class="bg-white/90 backdrop-blur-sm rounded-[2rem] p-6 sm:p-10 shadow-soft border border-blush">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-7 space-y-5">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal">تفضلي بزيارتنا أو تواصلي معنا</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal" data-i18n="contact_title">تفضلي بزيارتنا أو تواصلي معنا</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
             <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream">
               <div class="w-10 h-10 rounded-full bg-blush text-roseDark flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot"></i></div>
-              <div><p class="text-xs text-muted font-bold">العنوان</p><p class="text-sm font-bold text-charcoal" id="contact-address">-</p></div>
+              <div><p class="text-xs text-muted font-bold" data-i18n="contact_addr_label">العنوان</p><p class="text-sm font-bold text-charcoal" id="contact-address">-</p></div>
             </div>
             <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream">
               <div class="w-10 h-10 rounded-full bg-blush text-roseDark flex items-center justify-center shrink-0"><i class="fa-regular fa-clock"></i></div>
-              <div><p class="text-xs text-muted font-bold">أوقات العمل</p><p class="text-sm font-bold text-charcoal" id="contact-hours">-</p></div>
+              <div><p class="text-xs text-muted font-bold" data-i18n="hero_hours_label">أوقات العمل</p><p class="text-sm font-bold text-charcoal" id="contact-hours">-</p></div>
             </div>
             <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream">
               <div class="w-10 h-10 rounded-full bg-blush text-roseDark flex items-center justify-center shrink-0"><i class="fa-solid fa-phone"></i></div>
-              <div><p class="text-xs text-muted font-bold">الهاتف</p><p class="text-sm font-bold text-charcoal" dir="ltr" id="contact-phone">-</p></div>
+              <div><p class="text-xs text-muted font-bold" data-i18n="contact_phone_label">الهاتف</p><p class="text-sm font-bold text-charcoal" dir="ltr" id="contact-phone">-</p></div>
             </div>
             <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-cream">
               <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i class="fa-brands fa-whatsapp text-lg"></i></div>
-              <div><p class="text-xs text-muted font-bold">WhatsApp</p><a id="contact-wa" href="#" target="_blank" class="text-sm font-bold text-emerald-700 hover:underline">تحدثي معنا مباشرة</a></div>
+              <div><p class="text-xs text-muted font-bold">WhatsApp</p><a id="contact-wa" href="#" target="_blank" class="text-sm font-bold text-emerald-700 hover:underline" data-i18n="contact_wa_link">تحدثي معنا مباشرة</a></div>
             </div>
           </div>
         </div>
         <div class="lg:col-span-5">
           <div class="rounded-3xl bg-gradient-to-br from-blush to-cream border border-roseGold/20 p-8 text-center space-y-4">
             <div class="w-16 h-16 mx-auto rounded-full bg-white text-roseDark flex items-center justify-center shadow-card"><i class="fa-solid fa-map-location-dot text-2xl"></i></div>
-            <h3 class="font-bold text-lg text-charcoal">موقعنا على الخريطة</h3>
+            <h3 class="font-bold text-lg text-charcoal" data-i18n="map_title">موقعنا على الخريطة</h3>
             <a id="contact-maps" href="#" target="_blank" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-charcoal text-white text-xs font-bold hover:bg-roseDark transition-colors">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i><span>فتح Google Maps</span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i><span data-i18n="map_btn">فتح Google Maps</span>
             </a>
           </div>
         </div>
@@ -290,13 +293,13 @@
         <span class="font-bold text-white" id="footer-name">...</span><span>© 2026</span>
       </div>
       <div class="flex items-center gap-4">
-        <a href="admin.html" class="hover:text-roseGold transition-colors underline">لوحة الإدارة</a>
+        <a href="admin.html" class="hover:text-roseGold transition-colors underline" data-i18n="nav_admin">لوحة الإدارة</a>
       </div>
     </div>
   </footer>
   <div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-blush px-4 py-3 flex items-center gap-3 shadow-lg">
     <a href="#booking" class="flex-1 py-3 rounded-full bg-roseGold text-white text-sm font-bold flex items-center justify-center gap-2 shadow-soft">
-      <i class="fa-regular fa-calendar-check"></i><span>احجزي الآن</span>
+      <i class="fa-regular fa-calendar-check"></i><span data-i18n="mobile_book_btn">احجزي الآن</span>
     </a>
     <a id="wa-floating" href="#" target="_blank" class="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-soft shrink-0">
       <i class="fa-brands fa-whatsapp text-2xl"></i>
@@ -307,8 +310,8 @@
       <button onclick="closeConfirmModal()" class="absolute top-4 end-4 w-8 h-8 rounded-full bg-cream text-muted hover:text-charcoal flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       <div class="text-center space-y-2">
         <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl"><i class="fa-solid fa-check"></i></div>
-        <h3 class="text-xl font-extrabold text-charcoal">تم تأكيد حجزكِ بنجاح!</h3>
-        <p class="text-xs text-muted">احتفظي برقم الحجز التالي عند قدومكِ للصالون:</p>
+        <h3 class="text-xl font-extrabold text-charcoal" data-i18n="modal_confirm_title">تم تأكيد حجزكِ بنجاح!</h3>
+        <p class="text-xs text-muted" data-i18n="modal_confirm_sub">احتفظي برقم الحجز التالي عند قدومكِ للصالون:</p>
         <div id="confirm-ref" class="inline-block px-5 py-1.5 rounded-full bg-blush text-roseDark font-extrabold tracking-wider text-lg">#ELG-0000</div>
       </div>
       <div id="confirm-details" class="bg-cream rounded-2xl p-4 text-sm space-y-2 border border-blush"></div>
@@ -326,10 +329,66 @@
   <script>
     const SITE_URL = CFG.siteUrl || window.location.origin;
     const supabaseClient = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey);
+    const i18n = {
+      ar: {
+        brand: CFG.name || 'Salon',
+        nav_home: 'الرئيسية', nav_services: 'الخدمات والأسعار', nav_booking: 'احجزي الآن', nav_gallery: 'معرض الأعمال', nav_contact: 'تواصل معنا', nav_admin: 'لوحة الإدارة',
+        hero_badge: 'جمالكِ وعنايتكِ في مكان واحد',
+        hero_title_1: 'إطلالة راقية تليق بكِ', hero_title_2: 'احجزي موعدكِ في ثوانٍ',
+        hero_desc: 'استمتعي بخدمات الحلاقة، الصباغة، العلاج بالبروتين، المكياج، والعناية بالأظافر مع فريق محترف ومنتجات أصلية.',
+        hero_cta_book: 'احجزي موعدك الآن', hero_cta_tarifs: 'استعرضي الأسعار',
+        hero_card_sub: 'باقات عرائس ومناسبات مصممة خصيصاً لكِ', hero_hours_label: 'أوقات العمل',
+        sec_services_badge: 'الشفافية والوضوح', sec_services_title: 'قائمة الخدمات والأسعار', sec_services_desc: 'اختاري الخدمة المناسبة وأضيفيها مباشرة إلى نموذج الحجز.',
+        search_ph: 'ابحثي عن خدمة...',
+        sec_book_badge: 'حجز سريع ومضمون', sec_book_title: 'احجزي موعدكِ الآن', sec_book_desc: 'أكملي الخطوات البسيطة التالية للحصول على تأكيد فوري برقم حجز خاص بكِ.',
+        step_1: 'اختاري الخدمات', step_1_hint: 'لم تختاري أي خدمة بعد.',
+        step_2_date: 'اختاري اليوم', label_date: 'اختاري اليوم المناسب لكِ', date_hint: 'اختاري اليوم المناسب لكِ (الحجز متاح ابتداءً من 24 ساعة مسبقاً)',
+        step_3: 'اختاري الأخصائية', step_4: 'بياناتكِ للتأكيد',
+        label_name: 'الاسم الكامل *', label_phone: 'رقم الهاتف *', label_notes: 'ملاحظات إضافية (اختياري)', btn_confirm: 'تأكيد الحجز',
+        summary_title: 'ملخص الحجز', summary_stylist: 'الأخصائية:', summary_date: 'التاريخ:', summary_duration: 'المدة التقريبية:', summary_total: 'المجموع التقديري',
+        cancel_policy: 'سياسة الإلغاء: يرجى إبلاغ الصالون قبل 24 ساعة على الأقل في حال رغبتِ بتأجيل أو إلغاء الموعد.',
+        sec_gallery_badge: 'لمستنا الخاصة', sec_gallery_title: 'معرض الأعمال',
+        contact_title: 'تفضلي بزيارتنا أو تواصلي معنا', contact_addr_label: 'العنوان', contact_phone_label: 'الهاتف', contact_wa_link: 'تحدثي معنا مباشرة',
+        map_title: 'موقعنا على الخريطة', map_btn: 'فتح Google Maps', mobile_book_btn: 'احجزي الآن',
+        modal_confirm_title: 'تم تأكيد حجزكِ بنجاح!', modal_confirm_sub: 'احتفظي برقم الحجز التالي عند قدومكِ للصالون:',
+        min_unit: 'دقيقة', currency: 'دج', add_btn: 'أضيفي', added_btn: 'مضافة ✓',
+        toast_added: 'تمت إضافة الخدمة ✓', toast_removed: 'تمت إزالة الخدمة',
+        toast_select_service: 'اختاري خدمة على الأقل', toast_select_date: 'اختاري التاريخ',
+        toast_24h_rule: 'يجب أن يكون الحجز قبل 24 ساعة على الأقل من اليوم.'
+      },
+      fr: {
+        brand: CFG.nameFr || CFG.name || 'Salon',
+        nav_home: 'Accueil', nav_services: 'Services & Tarifs', nav_booking: 'Réserver', nav_gallery: 'Galerie', nav_contact: 'Contact', nav_admin: 'Administration',
+        hero_badge: 'Beauté & soins dédiés',
+        hero_title_1: 'Une élégance qui vous ressemble', hero_title_2: 'Réservez en quelques secondes',
+        hero_desc: 'Coiffure, coloration, soin protéiné, maquillage et onglerie avec une équipe experte et des produits authentiques.',
+        hero_cta_book: 'Réserver maintenant', hero_cta_tarifs: 'Voir les tarifs',
+        hero_card_sub: 'Forfaits mariées et événements sur mesure', hero_hours_label: 'Horaires',
+        sec_services_badge: 'Transparence', sec_services_title: 'Services & Tarifs', sec_services_desc: 'Ajoutez vos prestations au panier pour calculer la durée et le montant estimé.',
+        search_ph: 'Rechercher un service...',
+        sec_book_badge: 'Réservation rapide', sec_book_title: 'Réserver votre rendez-vous', sec_book_desc: 'Complétez ces étapes pour obtenir votre référence de réservation.',
+        step_1: 'Choisissez vos services', step_1_hint: 'Aucun service sélectionné.',
+        step_2_date: 'Choisissez la date', label_date: 'Date souhaitée', date_hint: 'Réservation possible à partir de 24h à l’avance',
+        step_3: 'Choisissez la spécialiste', step_4: 'Vos coordonnées',
+        label_name: 'Nom complet *', label_phone: 'Téléphone *', label_notes: 'Notes (optionnel)', btn_confirm: 'Confirmer la réservation',
+        summary_title: 'Récapitulatif', summary_stylist: 'Spécialiste :', summary_date: 'Date :', summary_duration: 'Durée estimée :', summary_total: 'Total estimé',
+        cancel_policy: "Politique d'annulation : veuillez prévenir le salon au moins 24 heures à l'avance.",
+        sec_gallery_badge: 'Notre signature', sec_gallery_title: 'Galerie',
+        contact_title: 'Visitez-nous ou contactez-nous', contact_addr_label: 'Adresse', contact_phone_label: 'Téléphone', contact_wa_link: 'Discuter sur WhatsApp',
+        map_title: 'Localisation', map_btn: 'Ouvrir Google Maps', mobile_book_btn: 'Réserver',
+        modal_confirm_title: 'Réservation confirmée !', modal_confirm_sub: 'Conservez votre référence pour votre venue :',
+        min_unit: 'min', currency: 'DA', add_btn: 'Ajouter', added_btn: 'Ajouté ✓',
+        toast_added: 'Service ajouté ✓', toast_removed: 'Service retiré',
+        toast_select_service: 'Sélectionnez au moins un service', toast_select_date: 'Choisissez une date',
+        toast_24h_rule: "La réservation doit être effectuée au moins 24 heures à l'avance."
+      }
+    };
+
     let salonId = null;
     let salonData = null;
     let servicesData = [];
     let stylistsData = [];
+    let currentLang = 'ar';
     let activeCategory = 'all';
     let selectedServiceIds = [];
     let selectedStylistId = 'any';
@@ -340,19 +399,16 @@
       const d = String(dateObj.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
     }
-
     function getMinBookingDateISO() {
       const minDate = new Date();
       minDate.setHours(0, 0, 0, 0);
       minDate.setDate(minDate.getDate() + 1);
       return formatLocalDateISO(minDate);
     }
-
     function isAtLeast24HoursAhead(dateISO) {
       if (!dateISO) return false;
       return dateISO >= getMinBookingDateISO();
     }
-
     function getTodayISO() { return getMinBookingDateISO(); }
 
     async function loadSalon() {
@@ -410,14 +466,12 @@
       const dateInput = document.getElementById('booking-date');
       const minISO = getMinBookingDateISO();
       dateInput.min = minISO;
-
       let dateVal = dateInput.value;
       if (!dateVal || !isAtLeast24HoursAhead(dateVal)) {
         dateVal = minISO;
         dateInput.value = minISO;
-        showToast('يجب أن يكون الحجز قبل 24 ساعة على الأقل من اليوم.');
+        showToast(i18n[currentLang]?.toast_24h_rule || 'يجب أن يكون الحجز قبل 24 ساعة على الأقل من اليوم.');
       }
-
       const stylistSection = document.getElementById('stylist-section');
       const stylistDivider = document.getElementById('stylist-divider');
       if (!dateVal) { stylistSection.classList.add('hidden'); stylistDivider.classList.add('hidden'); renderBookingSummary(); return; }
@@ -448,13 +502,12 @@
       const dateInput = document.getElementById('booking-date');
       dateInput.min = minISO;
       dateInput.value = minISO;
-
-      document.getElementById('brand-name').textContent = '...';
-      document.getElementById('footer-name').textContent = '...';
-      document.getElementById('contact-phone').textContent = '-';
-      document.getElementById('contact-address').textContent = '-';
-      document.getElementById('hours-val').textContent = 'كل أيام الاسبوع: 09:00 – 19:00';
-      document.getElementById('contact-hours').textContent = 'كل أيام الاسبوع: 09:00 – 19:00';
+      document.getElementById('brand-name').textContent = CFG.name || '...';
+      document.getElementById('footer-name').textContent = CFG.name || '...';
+      document.getElementById('contact-phone').textContent = CFG.phone || '-';
+      document.getElementById('contact-address').textContent = CFG.address || '-';
+      document.getElementById('hours-val').textContent = CFG.hours || 'كل أيام الاسبوع: 09:00 – 19:00';
+      document.getElementById('contact-hours').textContent = CFG.hours || 'كل أيام الاسبوع: 09:00 – 19:00';
       document.getElementById('contact-wa').href = `https://wa.me/${CFG.whatsapp || ''}`;
       document.getElementById('wa-floating').href = `https://wa.me/${CFG.whatsapp || ''}`;
       document.getElementById('contact-maps').href = CFG.mapsUrl || '#';
@@ -463,6 +516,21 @@
       await loadGallery();
       await onDateChange();
     });
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'fr' : 'ar';
+      const htmlEl = document.documentElement;
+      htmlEl.lang = currentLang;
+      htmlEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('lang-label').textContent = currentLang === 'ar' ? 'FR' : 'AR';
+      document.getElementById('brand-name').textContent = i18n[currentLang].brand;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+      });
+      document.getElementById('service-search').placeholder = i18n[currentLang].search_ph;
+      renderCategories(); renderServices(); renderStylists(); renderBookingSummary();
+    }
 
     function toggleMobileMenu() {
       const menu = document.getElementById('mobile-menu');
@@ -473,12 +541,12 @@
 
     function renderCategories() {
       const container = document.getElementById('category-tabs');
-      const cats = [{ id: 'all', ar: 'الكل', fr: 'Tous' }];
+      const cats = [{ id: 'all', ar: 'الكل', fr: 'Tout' }];
       const seen = new Set();
       servicesData.forEach(s => { if (s.cat && !seen.has(s.cat)) { seen.add(s.cat); cats.push({ id: s.cat, ar: s.cat, fr: s.cat }); } });
       container.innerHTML = cats.map(cat => {
         const active = cat.id === activeCategory;
-        return `<button onclick="setCategory('${cat.id}')" class="px-4 py-2 rounded-full text-xs font-bold transition-all ${active ? 'bg-roseGold text-white shadow-soft' : 'bg-cream text-muted hover:bg-blush hover:text-charcoal'}">${cat.ar}</button>`;
+        return `<button onclick="setCategory('${cat.id}')" class="px-4 py-2 rounded-full text-xs font-bold transition-all ${active ? 'bg-roseGold text-white shadow-soft' : 'bg-cream text-muted hover:bg-blush hover:text-charcoal'}">${currentLang === 'ar' ? cat.ar : cat.fr}</button>`;
       }).join('');
     }
     function setCategory(catId) { activeCategory = catId; renderCategories(); renderServices(); }
@@ -494,19 +562,21 @@
       });
       grid.innerHTML = filtered.map(s => {
         const isSelected = selectedServiceIds.includes(s.id);
+        const name = currentLang === 'ar' ? s.ar : s.fr;
+        const desc = currentLang === 'ar' ? s.descAr : s.descFr;
         return `
           <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-5 shadow-card border ${isSelected ? 'border-roseGold ring-1 ring-roseGold/30' : 'border-blush'} flex flex-col justify-between gap-4 hover:shadow-soft transition-all">
             <div class="space-y-2.5">
               <div class="flex items-start justify-between gap-3">
                 <div class="w-11 h-11 rounded-2xl bg-blush/80 text-roseDark flex items-center justify-center shrink-0"><i class="fa-solid ${s.icon || 'fa-spa'} text-lg"></i></div>
-                <span class="text-xs font-bold text-muted bg-cream px-3 py-1 rounded-full flex items-center gap-1"><i class="fa-regular fa-clock text-roseGold"></i>${s.duration} دقيقة</span>
+                <span class="text-xs font-bold text-muted bg-cream px-3 py-1 rounded-full flex items-center gap-1"><i class="fa-regular fa-clock text-roseGold"></i>${s.duration} ${i18n[currentLang].min_unit}</span>
               </div>
-              <h3 class="text-base font-extrabold text-charcoal">${s.ar}</h3>
-              <p class="text-xs text-muted leading-relaxed">${s.descAr || ''}</p>
+              <h3 class="text-base font-extrabold text-charcoal">${name}</h3>
+              <p class="text-xs text-muted leading-relaxed">${desc || ''}</p>
             </div>
             <div class="pt-3 border-t border-blush flex items-center justify-between gap-3">
-              <span class="text-lg font-extrabold text-roseDark">${Number(s.price).toLocaleString()} دج</span>
-              <button onclick="toggleServiceSelection(${s.id})" class="px-4 py-2 rounded-full text-xs font-bold transition-all ${isSelected ? 'bg-emerald-600 text-white' : 'bg-charcoal text-white hover:bg-roseGold'}">${isSelected ? 'مضافة ✓' : 'أضيفي'}</button>
+              <span class="text-lg font-extrabold text-roseDark">${Number(s.price).toLocaleString()} ${i18n[currentLang].currency}</span>
+              <button onclick="toggleServiceSelection(${s.id})" class="px-4 py-2 rounded-full text-xs font-bold transition-all ${isSelected ? 'bg-emerald-600 text-white' : 'bg-charcoal text-white hover:bg-roseGold'}">${isSelected ? i18n[currentLang].added_btn : i18n[currentLang].add_btn}</button>
             </div>
           </div>`;
       }).join('');
@@ -514,8 +584,8 @@
     }
 
     function toggleServiceSelection(id) {
-      if (selectedServiceIds.includes(id)) selectedServiceIds = selectedServiceIds.filter(i => i !== id);
-      else selectedServiceIds.push(id);
+      if (selectedServiceIds.includes(id)) { selectedServiceIds = selectedServiceIds.filter(i => i !== id); showToast(i18n[currentLang].toast_removed); }
+      else { selectedServiceIds.push(id); showToast(i18n[currentLang].toast_added); }
       renderServices(); renderBookingSummary();
     }
 
@@ -524,7 +594,7 @@
       if (!stylistsData.length) { container.innerHTML = '<p class="col-span-full text-center text-xs text-muted py-4">لا توجد أخصائيات متاحة في هاد اليوم</p>'; return; }
       container.innerHTML = stylistsData.map(st => {
         const active = st.id === selectedStylistId;
-        return `<button type="button" onclick="selectStylist('${st.id}')" class="p-3 rounded-2xl border text-center transition-all flex flex-col items-center gap-1.5 ${active ? 'bg-blush border-roseGold text-roseDark font-bold shadow-sm' : 'bg-cream border-blush text-muted hover:border-roseGold/50'}"><i class="fa-solid ${st.icon || 'fa-user-check'} text-base"></i><span class="text-xs leading-tight">${st.name_ar}</span></button>`;
+        return `<button type="button" onclick="selectStylist('${st.id}')" class="p-3 rounded-2xl border text-center transition-all flex flex-col items-center gap-1.5 ${active ? 'bg-blush border-roseGold text-roseDark font-bold shadow-sm' : 'bg-cream border-blush text-muted hover:border-roseGold/50'}"><i class="fa-solid ${st.icon || 'fa-user-check'} text-base"></i><span class="text-xs leading-tight">${currentLang === 'ar' ? st.name_ar : st.name_fr}</span></button>`;
       }).join('');
     }
     function selectStylist(id) { selectedStylistId = id; renderStylists(); renderBookingSummary(); }
@@ -538,42 +608,42 @@
       if (selected.length === 0) { chipsEl.innerHTML = ''; hintEl.classList.remove('hidden'); }
       else {
         hintEl.classList.add('hidden');
-        chipsEl.innerHTML = selected.map(s => `<span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blush text-roseDark text-xs font-bold">${s.ar}<button type="button" onclick="toggleServiceSelection(${s.id})" class="hover:text-charcoal"><i class="fa-solid fa-xmark"></i></button></span>`).join('');
+        chipsEl.innerHTML = selected.map(s => `<span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blush text-roseDark text-xs font-bold">${currentLang === 'ar' ? s.ar : s.fr}<button type="button" onclick="toggleServiceSelection(${s.id})" class="hover:text-charcoal"><i class="fa-solid fa-xmark"></i></button></span>`).join('');
       }
-      quickEl.innerHTML = servicesData.filter(s => !selectedServiceIds.includes(s.id)).slice(0, 4).map(s => `<button type="button" onclick="toggleServiceSelection(${s.id})" class="text-[11px] font-semibold px-3 py-1 rounded-full border border-dashed border-roseGold/50 text-muted hover:text-roseDark hover:bg-blush/50 transition-colors">+ ${s.ar}</button>`).join('');
+      quickEl.innerHTML = servicesData.filter(s => !selectedServiceIds.includes(s.id)).slice(0, 4).map(s => `<button type="button" onclick="toggleServiceSelection(${s.id})" class="text-[11px] font-semibold px-3 py-1 rounded-full border border-dashed border-roseGold/50 text-muted hover:text-roseDark hover:bg-blush/50 transition-colors">+ ${currentLang === 'ar' ? s.ar : s.fr}</button>`).join('');
       summaryList.innerHTML = selected.length === 0 ? `<p class="text-xs text-muted text-center py-4">—</p>`
-        : selected.map(s => `<div class="flex items-center justify-between text-xs bg-cream rounded-xl p-2.5"><span class="font-bold text-charcoal">${s.ar}</span><span class="font-bold text-roseDark shrink-0 ms-2">${Number(s.price).toLocaleString()} دج</span></div>`).join('');
+        : selected.map(s => `<div class="flex items-center justify-between text-xs bg-cream rounded-xl p-2.5"><span class="font-bold text-charcoal">${currentLang === 'ar' ? s.ar : s.fr}</span><span class="font-bold text-roseDark shrink-0 ms-2">${Number(s.price).toLocaleString()} ${i18n[currentLang].currency}</span></div>`).join('');
       const totalPrice = selected.reduce((sum, s) => sum + Number(s.price), 0);
       const totalDur = selected.reduce((sum, s) => sum + Number(s.duration), 0);
       const stylistObj = stylistsData.find(st => st.id === selectedStylistId);
       const dateVal = document.getElementById('booking-date').value || getTodayISO();
-      document.getElementById('summary-stylist').textContent = stylistObj ? stylistObj.name_ar : '-';
+      document.getElementById('summary-stylist').textContent = stylistObj ? (currentLang === 'ar' ? stylistObj.name_ar : stylistObj.name_fr) : '-';
       document.getElementById('summary-datetime').textContent = dateVal;
-      document.getElementById('summary-duration').textContent = `${totalDur} دقيقة`;
-      document.getElementById('summary-total').textContent = `${totalPrice.toLocaleString()} دج`;
+      document.getElementById('summary-duration').textContent = `${totalDur} ${i18n[currentLang].min_unit}`;
+      document.getElementById('summary-total').textContent = `${totalPrice.toLocaleString()} ${i18n[currentLang].currency}`;
     }
 
     async function handleBookingSubmit(e) {
       e.preventDefault();
-      if (selectedServiceIds.length === 0) { showToast('اختاري خدمة على الأقل'); return; }
+      if (selectedServiceIds.length === 0) { showToast(i18n[currentLang].toast_select_service); return; }
       const date = document.getElementById('booking-date').value;
-      if (!date) { showToast('اختاري التاريخ'); return; }
+      if (!date) { showToast(i18n[currentLang].toast_select_date); return; }
       if (!isAtLeast24HoursAhead(date)) {
         const minISO = getMinBookingDateISO();
         document.getElementById('booking-date').min = minISO;
         document.getElementById('booking-date').value = minISO;
         await onDateChange();
-        showToast('يجب أن يكون الحجز قبل 24 ساعة على الأقل من اليوم.');
+        showToast(i18n[currentLang]?.toast_24h_rule || 'يجب أن يكون الحجز قبل 24 ساعة على الأقل من اليوم.');
         return;
       }
       const name = document.getElementById('client-name').value.trim();
       const phone = document.getElementById('client-phone').value.trim();
       const notes = document.getElementById('client-notes').value.trim();
       const selected = servicesData.filter(s => selectedServiceIds.includes(s.id));
-      const serviceNames = selected.map(s => s.ar);
+      const serviceNames = selected.map(s => currentLang === 'ar' ? s.ar : s.fr);
       const total = selected.reduce((sum, s) => sum + Number(s.price), 0);
-      const stylistObj = stylistsData.find(st => st.id === selectedStylistId) || { name_ar: '-' };
-      const stylistName = stylistObj.name_ar;
+      const stylistObj = stylistsData.find(st => st.id === selectedStylistId) || { name_ar: '-', name_fr: '-' };
+      const stylistName = currentLang === 'ar' ? stylistObj.name_ar : stylistObj.name_fr;
       const refNum = 'ELG-' + Math.floor(1000 + Math.random() * 9000);
       const { error } = await supabaseClient.from('bookings').insert([{
         ref: refNum, client_name: name, client_phone: phone, services: serviceNames,
@@ -584,11 +654,11 @@
       if (error) { console.error(error); showToast('تعذر حفظ الحجز'); return; }
       document.getElementById('confirm-ref').textContent = `#${refNum}`;
       document.getElementById('confirm-details').innerHTML = `
-        <div class="flex justify-between"><span class="text-muted">الاسم:</span><span class="font-bold">${name}</span></div>
-        <div class="flex justify-between"><span class="text-muted">الأخصائية:</span><span class="font-bold">${stylistName}</span></div>
-        <div class="flex justify-between"><span class="text-muted">التاريخ:</span><span class="font-bold">${date}</span></div>
+        <div class="flex justify-between"><span class="text-muted">${i18n[currentLang].label_name}:</span><span class="font-bold">${name}</span></div>
+        <div class="flex justify-between"><span class="text-muted">${i18n[currentLang].summary_stylist}</span><span class="font-bold">${stylistName}</span></div>
+        <div class="flex justify-between"><span class="text-muted">${i18n[currentLang].summary_date}</span><span class="font-bold">${date}</span></div>
         <div class="flex justify-between"><span class="text-muted">الخدمات:</span><span class="font-bold text-end">${serviceNames.join('، ')}</span></div>
-        <div class="border-t border-blush pt-2 flex justify-between text-roseDark font-extrabold"><span>المجموع:</span><span>${total.toLocaleString()} دج</span></div>
+        <div class="border-t border-blush pt-2 flex justify-between text-roseDark font-extrabold"><span>${i18n[currentLang].summary_total}:</span><span>${total.toLocaleString()} ${i18n[currentLang].currency}</span></div>
       `;
       window._currentBooking = { ref: refNum, name, date, services: serviceNames, total, stylist: stylistName };
       const qrContainer = document.getElementById('qr-code');
