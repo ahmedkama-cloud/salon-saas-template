@@ -467,7 +467,7 @@
       const stylistSelect = document.getElementById('stats-stylist');
       if (stylistSelect) {
         const current = stylistSelect.value;
-        stylistSelect.innerHTML = '<option value="all">كل الأخصائيات</option>' +
+        stylistSelect.innerHTML = '<option value="all"> الأخصائية</option>' +
           stylistsList.map(s => `<option value="${s.code || s.id}">${s.name_ar || s.name_fr}</option>`).join('');
         stylistSelect.value = current || 'all';
       }
@@ -479,7 +479,7 @@
           if (b.booking_date) years.add(b.booking_date.slice(0, 4));
         });
         const sorted = Array.from(years).sort((a, b) => b - a);
-        yearSelect.innerHTML = '<option value="all">كل السنوات</option>' +
+        yearSelect.innerHTML = '<option value="all">السنة</option>' +
           sorted.map(y => `<option value="${y}">${y}</option>`).join('');
         yearSelect.value = current || 'all';
       }
