@@ -436,12 +436,12 @@
       const hoursEl2 = document.getElementById('contact-hours');
       if (hoursEl) hoursEl.textContent = s.hours || 'كل أيام الأسبوع : 09:00 – 19:00';
       if (hoursEl2) hoursEl2.textContent = s.hours || 'كل أيام الأسبوع : 09:00 – 19:00';
+      if (s.logo_url) {
+        document.querySelectorAll('img[src="logo.png"]').forEach(img => {
+          img.src = s.logo_url;
+        });
+      }
     }
-if (s.logo_url) {
-  document.querySelectorAll('img[src="logo.png"]').forEach(img => {
-    img.src = s.logo_url;
-  });
-}
 
     async function loadServicesFromSupabase() {
       const { data, error } = await supabaseClient.from('services').select('*').eq('salon_id', salonId).eq('active', true).order('id');
