@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة الإدارة | Flora Beauté</title>
+  <title>لوحة الإدارة | Salon</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -46,16 +46,16 @@
     <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-2xl border border-blush max-w-md w-full space-y-6">
       <div class="text-center space-y-2">
         <div class="w-16 h-16 mx-auto rounded-full bg-roseGold text-white flex items-center justify-center text-2xl"><i class="fa-solid fa-lock"></i></div>
-        <h1 class="text-2xl font-extrabold text-charcoal">لوحة الإدارة</h1>
-        <p class="text-xs text-muted" id="admin-brand">Flora Beauté</p>
+        <h1 class="text-2xl font-extrabold text-charcoal" data-i18n="admin_title">لوحة الإدارة</h1>
+        <p class="text-xs text-muted" id="admin-brand">Salon</p>
       </div>
       <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-muted mb-1.5">الإيميل</label>
+          <label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_email">الإيميل</label>
           <input type="email" id="login-email" required dir="ltr" placeholder="admin@example.com" class="w-full px-4 py-3 rounded-2xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" />
         </div>
         <div>
-          <label class="block text-xs font-bold text-muted mb-1.5">كلمة السر</label>
+          <label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_password">كلمة السر</label>
           <div class="relative">
             <input type="password" id="login-password" required dir="ltr" placeholder="••••••••" class="w-full ps-12 pe-4 py-3 rounded-2xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" />
             <button type="button" onclick="togglePassword()" class="absolute top-1/2 -translate-y-1/2 start-3 text-muted hover:text-roseDark" aria-label="إظهار كلمة السر">
@@ -65,13 +65,13 @@
         </div>
         <p id="login-error" class="hidden text-xs text-red-600 bg-red-50 p-3 rounded-xl border border-red-200"></p>
         <button type="submit" class="w-full py-3.5 rounded-full bg-roseGold hover:bg-roseDark text-white font-bold transition-colors">
-          <i class="fa-solid fa-right-to-bracket me-2"></i> دخول
+          <i class="fa-solid fa-right-to-bracket me-2"></i> <span data-i18n="btn_login">دخول</span>
         </button>
         <div class="text-center pt-1">
-          <button type="button" onclick="handleForgotPassword()" class="text-xs font-bold text-roseDark hover:underline">نسيت كلمة السر؟</button>
+          <button type="button" onclick="handleForgotPassword()" class="text-xs font-bold text-roseDark hover:underline" data-i18n="forgot_password">نسيت كلمة السر؟</button>
         </div>
       </form>
-      <a href="index.html" class="block text-center text-xs text-muted hover:text-roseDark">← رجوع للموقع</a>
+      <a href="index.html" class="block text-center text-xs text-muted hover:text-roseDark" data-i18n="back_to_site">← رجوع للموقع</a>
     </div>
   </div>
 
@@ -82,16 +82,19 @@
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-full bg-roseGold text-white flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></div>
           <div>
-            <h1 class="font-extrabold text-charcoal text-sm sm:text-base">لوحة الإدارة</h1>
+            <h1 class="font-extrabold text-charcoal text-sm sm:text-base" data-i18n="admin_title">لوحة الإدارة</h1>
             <p id="user-email" class="text-[11px] text-muted" dir="ltr"></p>
           </div>
         </div>
         <div class="flex items-center gap-2">
           <a href="index.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-full border border-blush text-muted hover:bg-cream">
-            <i class="fa-solid fa-globe"></i> الموقع
+            <i class="fa-solid fa-globe"></i> <span data-i18n="nav_site">الموقع</span>
           </a>
+          <button id="lang-toggle" onclick="toggleLanguage()" class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-full bg-charcoal text-white hover:bg-roseDark transition-colors shadow-sm">
+            <i class="fa-solid fa-globe"></i><span id="lang-label">FR</span>
+          </button>
           <button onclick="handleLogout()" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-full bg-charcoal text-white hover:bg-roseDark">
-            <i class="fa-solid fa-right-from-bracket"></i> خروج
+            <i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="btn_logout">خروج</span>
           </button>
         </div>
       </div>
@@ -100,25 +103,25 @@
     <div class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 space-y-8">
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="bg-white rounded-2xl p-5 border border-blush shadow-card">
-          <p class="text-xs text-muted font-bold">إجمالي الحجوزات</p>
+          <p class="text-xs text-muted font-bold" data-i18n="stat_total">إجمالي الحجوزات</p>
           <p id="stat-total" class="text-3xl font-extrabold text-charcoal mt-1">0</p>
         </div>
         <div class="bg-emerald-50 rounded-2xl p-5 border border-emerald-100">
-          <p class="text-xs text-emerald-700 font-bold">حجوزات مؤكدة</p>
+          <p class="text-xs text-emerald-700 font-bold" data-i18n="stat_confirmed">حجوزات مؤكدة</p>
           <p id="stat-confirmed" class="text-3xl font-extrabold text-emerald-700 mt-1">0</p>
         </div>
         <div class="bg-cream rounded-2xl p-5 border border-roseGold/20">
-          <p class="text-xs text-roseDark font-bold">الإيراد الفعلي (مدفوع)</p>
+          <p class="text-xs text-roseDark font-bold" data-i18n="stat_revenue">الإيراد الفعلي (مدفوع)</p>
           <p id="stat-revenue" class="text-3xl font-extrabold text-roseDark mt-1">0 دج</p>
         </div>
       </div>
 
       <div class="flex flex-wrap gap-2 border-b border-blush pb-3">
-        <button onclick="switchTab('bookings')" id="tab-bookings" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-roseGold text-white"><i class="fa-solid fa-calendar-check me-1"></i> الحجوزات</button>
-        <button onclick="switchTab('services')" id="tab-services" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-cream text-muted hover:bg-blush"><i class="fa-solid fa-scissors me-1"></i> الخدمات</button>
-        <button onclick="switchTab('gallery')" id="tab-gallery" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-cream text-muted hover:bg-blush"><i class="fa-solid fa-images me-1"></i> المعرض</button>
-        <button onclick="switchTab('stylists')" id="tab-stylists" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-cream text-muted hover:bg-blush"><i class="fa-solid fa-user-tie me-1"></i> الأخصائيات</button>
-        <button onclick="switchTab('stats')" id="tab-stats" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-cream text-muted hover:bg-blush"><i class="fa-solid fa-chart-column me-1"></i> الإحصائيات</button>
+        <button onclick="switchTab('bookings')" id="tab-bookings" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-roseGold text-white"><i class="fa-solid fa-calendar-check me-1"></i> <span data-i18n="tab_bookings">الحجوزات</span></button>
+        <button onclick="switchTab('services')" id="tab-services" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-cream text-muted hover:bg-blush"><i class="fa-solid fa-scissors me-1"></i> <span data-i18n="tab_services">الخدمات</span></button>
+        <button onclick="switchTab('gallery')" id="tab-gallery" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-cream text-muted hover:bg-blush"><i class="fa-solid fa-images me-1"></i> <span data-i18n="tab_gallery">المعرض</span></button>
+        <button onclick="switchTab('stylists')" id="tab-stylists" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-cream text-muted hover:bg-blush"><i class="fa-solid fa-user-tie me-1"></i> <span data-i18n="tab_stylists">الأخصائيات</span></button>
+        <button onclick="switchTab('stats')" id="tab-stats" class="tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-cream text-muted hover:bg-blush"><i class="fa-solid fa-chart-column me-1"></i> <span data-i18n="tab_stats">الإحصائيات</span></button>
       </div>
 
       <div id="panel-bookings" class="space-y-4">
@@ -127,15 +130,15 @@
             <table class="w-full text-sm">
               <thead class="bg-cream text-muted text-xs">
                 <tr>
-                  <th class="p-3 text-start">المرجع</th>
-                  <th class="p-3 text-start">الزبونة</th>
-                  <th class="p-3 text-start">الخدمات</th>
-                  <th class="p-3 text-start">الأخصائية</th>
-                  <th class="p-3 text-start">اليوم</th>
-                  <th class="p-3 text-start">السعر</th>
-                  <th class="p-3 text-start">الحالة</th>
-                  <th class="p-3 text-start">مدفوع</th>
-                  <th class="p-3 text-start">إجراء</th>
+                  <th class="p-3 text-start" data-i18n="th_ref">المرجع</th>
+                  <th class="p-3 text-start" data-i18n="th_client">الزبونة</th>
+                  <th class="p-3 text-start" data-i18n="th_services">الخدمات</th>
+                  <th class="p-3 text-start" data-i18n="th_stylist">الأخصائية</th>
+                  <th class="p-3 text-start" data-i18n="th_date">اليوم</th>
+                  <th class="p-3 text-start" data-i18n="th_price">السعر</th>
+                  <th class="p-3 text-start" data-i18n="th_status">الحالة</th>
+                  <th class="p-3 text-start" data-i18n="th_paid">مدفوع</th>
+                  <th class="p-3 text-start" data-i18n="th_action">إجراء</th>
                 </tr>
               </thead>
               <tbody id="bookings-tbody" class="divide-y divide-blush"></tbody>
@@ -146,9 +149,9 @@
 
       <div id="panel-services" class="hidden space-y-4">
         <div class="flex justify-between items-center">
-          <h2 class="font-extrabold text-charcoal text-lg">إدارة الخدمات</h2>
+          <h2 class="font-extrabold text-charcoal text-lg" data-i18n="sec_services">إدارة الخدمات</h2>
           <button onclick="openServiceModal()" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-roseGold hover:bg-roseDark text-white text-sm font-bold">
-            <i class="fa-solid fa-plus"></i> خدمة جديدة
+            <i class="fa-solid fa-plus"></i> <span data-i18n="btn_new_service">خدمة جديدة</span>
           </button>
         </div>
         <div id="services-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -156,9 +159,9 @@
 
       <div id="panel-gallery" class="hidden space-y-4">
         <div class="flex justify-between items-center">
-          <h2 class="font-extrabold text-charcoal text-lg">إدارة المعرض</h2>
+          <h2 class="font-extrabold text-charcoal text-lg" data-i18n="sec_gallery">إدارة المعرض</h2>
           <label class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-roseGold hover:bg-roseDark text-white text-sm font-bold cursor-pointer">
-            <i class="fa-solid fa-upload"></i> رفع صورة
+            <i class="fa-solid fa-upload"></i> <span data-i18n="btn_upload">رفع صورة</span>
             <input type="file" id="gallery-upload" accept="image/*" onchange="handleGalleryUpload(event)" class="hidden" />
           </label>
         </div>
@@ -167,9 +170,9 @@
 
       <div id="panel-stylists" class="hidden space-y-4">
         <div class="flex justify-between items-center">
-          <h2 class="font-extrabold text-charcoal text-lg">إدارة الأخصائيات</h2>
+          <h2 class="font-extrabold text-charcoal text-lg" data-i18n="sec_stylists">إدارة الأخصائيات</h2>
           <button onclick="openStylistModal()" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-roseGold hover:bg-roseDark text-white text-sm font-bold">
-            <i class="fa-solid fa-plus"></i> أخصائية جديدة
+            <i class="fa-solid fa-plus"></i> <span data-i18n="btn_new_stylist">أخصائية جديدة</span>
           </button>
         </div>
         <div id="stylists-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -177,13 +180,13 @@
 
       <div id="panel-stats" class="hidden space-y-4">
         <div class="flex flex-wrap justify-between items-center gap-3">
-          <h2 class="font-extrabold text-charcoal text-lg">أداء الأخصائيات</h2>
+          <h2 class="font-extrabold text-charcoal text-lg" data-i18n="sec_stats">أداء الأخصائيات</h2>
           <div class="flex flex-wrap gap-2">
             <select id="stats-stylist" onchange="renderStylistStats()" class="px-4 py-2 rounded-full bg-white border border-blush text-xs font-bold text-charcoal outline-none">
-              <option value="all"> الأخصائية</option>
+              <option value="all" data-i18n="opt_all_stylists">الأخصائية</option>
             </select>
             <select id="stats-month" onchange="renderStylistStats()" class="px-4 py-2 rounded-full bg-white border border-blush text-xs font-bold text-charcoal outline-none">
-              <option value="all"> الشهر</option>
+              <option value="all" data-i18n="opt_all_months">الشهر</option>
               <option value="01">جانفي</option>
               <option value="02">فيفري</option>
               <option value="03">مارس</option>
@@ -198,10 +201,10 @@
               <option value="12">ديسمبر</option>
             </select>
             <select id="stats-year" onchange="renderStylistStats()" class="px-4 py-2 rounded-full bg-white border border-blush text-xs font-bold text-charcoal outline-none">
-              <option value="all">السنة </option>
+              <option value="all" data-i18n="opt_all_years">السنة</option>
             </select>
             <button type="button" onclick="exportStylistStatsCSV()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-charcoal hover:bg-roseDark text-white text-xs font-bold transition-colors">
-              <i class="fa-solid fa-file-csv"></i> تصدير CSV
+              <i class="fa-solid fa-file-csv"></i> <span data-i18n="btn_export">تصدير CSV</span>
             </button>
           </div>
         </div>
@@ -211,11 +214,11 @@
             <table class="w-full text-sm">
               <thead class="bg-cream text-muted text-xs">
                 <tr>
-                  <th class="p-3 text-start">الأخصائية</th>
-                  <th class="p-3 text-start">عدد الحجوزات</th>
-                  <th class="p-3 text-start">اليوم</th>
-                  <th class="p-3 text-start">الإجمالي</th>
-                  <th class="p-3 text-start">المدفوع</th>
+                  <th class="p-3 text-start" data-i18n="th_stylist">الأخصائية</th>
+                  <th class="p-3 text-start" data-i18n="th_bookings_count">عدد الحجوزات</th>
+                  <th class="p-3 text-start" data-i18n="th_day">اليوم</th>
+                  <th class="p-3 text-start" data-i18n="th_total">الإجمالي</th>
+                  <th class="p-3 text-start" data-i18n="th_paid">المدفوع</th>
                 </tr>
               </thead>
               <tbody id="stats-tbody" class="divide-y divide-blush"></tbody>
@@ -230,22 +233,22 @@
   <div id="edit-price-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-blush space-y-4">
       <div class="flex justify-between items-center">
-        <h3 class="font-extrabold text-charcoal text-lg">تعديل السعر قبل الدفع</h3>
+        <h3 class="font-extrabold text-charcoal text-lg" data-i18n="modal_edit_price">تعديل السعر قبل الدفع</h3>
         <button onclick="closeEditPriceModal()" class="w-9 h-9 rounded-full bg-cream text-muted hover:text-charcoal flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <p id="edit-price-ref" class="text-xs font-bold text-roseDark"></p>
       <form onsubmit="saveBookingPrice(event)" class="space-y-4">
         <div>
-          <label class="block text-xs font-bold text-muted mb-1.5">السعر النهائي (دج) *</label>
+          <label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_final_price">السعر النهائي (دج) *</label>
           <input id="edit-price-input" type="number" min="0" step="50" required class="w-full px-4 py-3 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm font-bold" />
         </div>
         <label class="flex items-center gap-2 text-sm font-bold text-charcoal cursor-pointer">
           <input id="edit-price-paid" type="checkbox" class="w-4 h-4 accent-roseGold" />
-          <span>تعليم الحجز كـ "مدفوع"</span>
+          <span data-i18n="label_mark_paid">تعليم الحجز كـ "مدفوع"</span>
         </label>
         <div class="flex gap-2 pt-2">
-          <button type="submit" class="flex-1 py-2.5 rounded-full bg-roseGold hover:bg-roseDark text-white font-bold text-sm">حفظ</button>
-          <button type="button" onclick="closeEditPriceModal()" class="px-4 py-2.5 rounded-full bg-cream text-muted font-bold text-sm">إلغاء</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-full bg-roseGold hover:bg-roseDark text-white font-bold text-sm" data-i18n="btn_save">حفظ</button>
+          <button type="button" onclick="closeEditPriceModal()" class="px-4 py-2.5 rounded-full bg-cream text-muted font-bold text-sm" data-i18n="btn_cancel">إلغاء</button>
         </div>
       </form>
     </div>
@@ -255,26 +258,26 @@
   <div id="service-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-blush max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center mb-5">
-        <h3 id="service-modal-title" class="font-extrabold text-charcoal text-lg">خدمة جديدة</h3>
+        <h3 id="service-modal-title" class="font-extrabold text-charcoal text-lg" data-i18n="modal_new_service">خدمة جديدة</h3>
         <button onclick="closeServiceModal()" class="w-9 h-9 rounded-full bg-cream text-muted hover:text-charcoal flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form id="service-form" onsubmit="handleServiceSave(event)" class="space-y-4">
         <input type="hidden" id="service-id" />
         <div class="grid grid-cols-2 gap-4">
-          <div><label class="block text-xs font-bold text-muted mb-1.5">الاسم (عربي) *</label><input type="text" id="service-name-ar" required class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
-          <div><label class="block text-xs font-bold text-muted mb-1.5">Nom (FR) *</label><input type="text" id="service-name-fr" required dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
+          <div><label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_name_ar">الاسم (عربي) *</label><input type="text" id="service-name-ar" required class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
+          <div><label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_name_fr">Nom (FR) *</label><input type="text" id="service-name-fr" required dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
         </div>
         <div class="grid grid-cols-2 gap-4">
-          <div><label class="block text-xs font-bold text-muted mb-1.5">الوصف (عربي)</label><textarea id="service-desc-ar" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm resize-none"></textarea></div>
-          <div><label class="block text-xs font-bold text-muted mb-1.5">Description (FR)</label><textarea id="service-desc-fr" rows="2" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm resize-none"></textarea></div>
+          <div><label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_desc_ar">الوصف (عربي)</label><textarea id="service-desc-ar" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm resize-none"></textarea></div>
+          <div><label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_desc_fr">Description (FR)</label><textarea id="service-desc-fr" rows="2" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm resize-none"></textarea></div>
         </div>
         <div class="grid grid-cols-3 gap-4">
-          <div><label class="block text-xs font-bold text-muted mb-1.5">السعر (دج) *</label><input type="number" id="service-price" required min="0" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
-          <div><label class="block text-xs font-bold text-muted mb-1.5">المدة (دقيقة) *</label><input type="number" id="service-duration" required min="1" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
-          <div><label class="block text-xs font-bold text-muted mb-1.5">الفئة *</label><select id="service-category" required class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm"><option value="hair">شعر وقص</option><option value="color">صباغة وعلاج</option><option value="makeup">مكياج</option><option value="nails">أظافر</option><option value="bridal">عرائس ومناسبات</option></select></div>
+          <div><label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_price">السعر (دج) *</label><input type="number" id="service-price" required min="0" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
+          <div><label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_duration">المدة (دقيقة) *</label><input type="number" id="service-duration" required min="1" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
+          <div><label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_category">الفئة *</label><select id="service-category" required class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm"><option value="hair">شعر وقص</option><option value="color">صباغة وعلاج</option><option value="makeup">مكياج</option><option value="nails">أظافر</option><option value="bridal">عرائس ومناسبات</option></select></div>
         </div>
-        <div><label class="block text-xs font-bold text-muted mb-1.5">الأيقونة (Font Awesome)</label><input type="text" id="service-icon" dir="ltr" placeholder="fa-scissors" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
-        <button type="submit" class="w-full py-3 rounded-full bg-roseGold hover:bg-roseDark text-white font-bold"><i class="fa-solid fa-save me-1"></i> حفظ</button>
+        <div><label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_icon">الأيقونة (Font Awesome)</label><input type="text" id="service-icon" dir="ltr" placeholder="fa-scissors" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
+        <button type="submit" class="w-full py-3 rounded-full bg-roseGold hover:bg-roseDark text-white font-bold"><i class="fa-solid fa-save me-1"></i> <span data-i18n="btn_save">حفظ</span></button>
       </form>
     </div>
   </div>
@@ -283,35 +286,35 @@
   <div id="stylist-modal" class="hidden fixed inset-0 z-50 bg-charcoal/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-blush max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center mb-5">
-        <h3 id="stylist-modal-title" class="font-extrabold text-charcoal text-lg">أخصائية جديدة</h3>
+        <h3 id="stylist-modal-title" class="font-extrabold text-charcoal text-lg" data-i18n="modal_new_stylist">أخصائية جديدة</h3>
         <button onclick="closeStylistModal()" class="w-9 h-9 rounded-full bg-cream text-muted hover:text-charcoal flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form id="stylist-form" onsubmit="handleStylistSave(event)" class="space-y-4">
         <input type="hidden" id="stylist-id" />
-        <div><label class="block text-xs font-bold text-muted mb-1.5">الاسم (عربي) *</label><input type="text" id="stylist-name-ar" required placeholder="سارة" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
-        <div><label class="block text-xs font-bold text-muted mb-1.5">Nom (FR) *</label><input type="text" id="stylist-name-fr" required dir="ltr" placeholder="Sara" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
-        <div><label class="block text-xs font-bold text-muted mb-1.5">الأيقونة (Font Awesome)</label><input type="text" id="stylist-icon" dir="ltr" placeholder="fa-user-check" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
+        <div><label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_name_ar">الاسم (عربي) *</label><input type="text" id="stylist-name-ar" required placeholder="سارة" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
+        <div><label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_name_fr">Nom (FR) *</label><input type="text" id="stylist-name-fr" required dir="ltr" placeholder="Sara" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
+        <div><label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_icon">الأيقونة (Font Awesome)</label><input type="text" id="stylist-icon" dir="ltr" placeholder="fa-user-check" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" /></div>
 
         <div>
-          <label class="block text-xs font-bold text-muted mb-2">أيام العمل *</label>
+          <label class="block text-xs font-bold text-muted mb-2" data-i18n="label_work_days">أيام العمل *</label>
           <div class="grid grid-cols-7 gap-1.5">
-            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="0" /><span class="text-[10px] mt-1">أحد</span></label>
-            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="1" /><span class="text-[10px] mt-1">إثنين</span></label>
-            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="2" /><span class="text-[10px] mt-1">ثلاثاء</span></label>
-            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="3" /><span class="text-[10px] mt-1">أربعاء</span></label>
-            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="4" /><span class="text-[10px] mt-1">خميس</span></label>
-            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="5" /><span class="text-[10px] mt-1">جمعة</span></label>
-            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="6" /><span class="text-[10px] mt-1">سبت</span></label>
+            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="0" /><span class="text-[10px] mt-1" data-i18n="day_0">أحد</span></label>
+            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="1" /><span class="text-[10px] mt-1" data-i18n="day_1">إثنين</span></label>
+            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="2" /><span class="text-[10px] mt-1" data-i18n="day_2">ثلاثاء</span></label>
+            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="3" /><span class="text-[10px] mt-1" data-i18n="day_3">أربعاء</span></label>
+            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="4" /><span class="text-[10px] mt-1" data-i18n="day_4">خميس</span></label>
+            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="5" /><span class="text-[10px] mt-1" data-i18n="day_5">جمعة</span></label>
+            <label class="flex flex-col items-center p-2 rounded-xl border border-blush cursor-pointer hover:bg-blush"><input type="checkbox" class="stylist-day" value="6" /><span class="text-[10px] mt-1" data-i18n="day_6">سبت</span></label>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-muted mb-1.5">السعة في اليوم *</label>
+          <label class="block text-xs font-bold text-muted mb-1.5" data-i18n="label_capacity">السعة في اليوم *</label>
           <input type="number" id="stylist-capacity" required min="1" max="20" value="3" class="w-full px-4 py-2.5 rounded-xl bg-cream border border-blush focus:border-roseGold outline-none text-sm" />
-          <p class="text-[11px] text-muted mt-1">شحال زبونة تقدر تاخد في اليوم</p>
+          <p class="text-[11px] text-muted mt-1" data-i18n="hint_capacity">شحال زبونة تقدر تاخد في اليوم</p>
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-full bg-roseGold hover:bg-roseDark text-white font-bold"><i class="fa-solid fa-save me-1"></i> حفظ</button>
+        <button type="submit" class="w-full py-3 rounded-full bg-roseGold hover:bg-roseDark text-white font-bold"><i class="fa-solid fa-save me-1"></i> <span data-i18n="btn_save">حفظ</span></button>
       </form>
     </div>
   </div>
@@ -320,7 +323,76 @@
 
   <script>
     const supabaseClient = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey);
+    const i18n = {
+      ar: {
+        admin_title: 'لوحة الإدارة', label_email: 'الإيميل', label_password: 'كلمة السر', btn_login: 'دخول',
+        forgot_password: 'نسيت كلمة السر؟', back_to_site: '← رجوع للموقع', nav_site: 'الموقع', btn_logout: 'خروج',
+        stat_total: 'إجمالي الحجوزات', stat_confirmed: 'حجوزات مؤكدة', stat_revenue: 'الإيراد الفعلي (مدفوع)',
+        tab_bookings: 'الحجوزات', tab_services: 'الخدمات', tab_gallery: 'المعرض', tab_stylists: 'الأخصائيات', tab_stats: 'الإحصائيات',
+        th_ref: 'المرجع', th_client: 'الزبونة', th_services: 'الخدمات', th_stylist: 'الأخصائية', th_date: 'اليوم',
+        th_price: 'السعر', th_status: 'الحالة', th_paid: 'مدفوع', th_action: 'إجراء',
+        sec_services: 'إدارة الخدمات', btn_new_service: 'خدمة جديدة', sec_gallery: 'إدارة المعرض', btn_upload: 'رفع صورة',
+        sec_stylists: 'إدارة الأخصائيات', btn_new_stylist: 'أخصائية جديدة', sec_stats: 'أداء الأخصائيات',
+        opt_all_stylists: 'الأخصائية', opt_all_months: 'الشهر', opt_all_years: 'السنة', btn_export: 'تصدير CSV',
+        th_bookings_count: 'عدد الحجوزات', th_day: 'اليوم', th_total: 'الإجمالي',
+        modal_edit_price: 'تعديل السعر قبل الدفع', label_final_price: 'السعر النهائي (دج) *', label_mark_paid: 'تعليم الحجز كـ "مدفوع"',
+        btn_save: 'حفظ', btn_cancel: 'إلغاء', modal_new_service: 'خدمة جديدة', modal_edit_service: 'تعديل الخدمة',
+        label_name_ar: 'الاسم (عربي) *', label_name_fr: 'Nom (FR) *', label_desc_ar: 'الوصف (عربي)', label_desc_fr: 'Description (FR)',
+        label_price: 'السعر (دج) *', label_duration: 'المدة (دقيقة) *', label_category: 'الفئة *', label_icon: 'الأيقونة (Font Awesome)',
+        modal_new_stylist: 'أخصائية جديدة', modal_edit_stylist: 'تعديل الأخصائية', label_work_days: 'أيام العمل *',
+        label_capacity: 'السعة في اليوم *', hint_capacity: 'شحال زبونة تقدر تاخد في اليوم',
+        day_0: 'أحد', day_1: 'إثنين', day_2: 'ثلاثاء', day_3: 'أربعاء', day_4: 'خميس', day_5: 'جمعة', day_6: 'سبت',
+        toast_no_data: 'لا توجد بيانات في هذه الفترة', toast_no_export: 'لا توجد بيانات للتصدير', toast_export_ok: 'تم تصدير CSV ✓',
+        toast_updated: 'تم التحديث', toast_error: 'خطأ', toast_no_bookings: 'لا توجد حجوزات', toast_no_services: 'لا توجد خدمات',
+        toast_no_gallery: 'لا توجد صور', toast_no_stylists: 'لا توجد أخصائيات', toast_no_days: 'لا توجد أيام',
+        toast_saved: 'تم التعديل', toast_added: 'تمت الإضافة', toast_deleted: 'تم الحذف', toast_upload_ok: 'تم الرفع',
+        toast_confirm_delete_service: 'متأكدة تحيد الخدمة؟', toast_confirm_delete_gallery: 'متأكدة تحيد الصورة؟', toast_confirm_delete_stylist: 'متأكدة تحيد الأخصائية؟',
+        toast_enter_valid_price: 'أدخل سعراً صحيحاً', toast_price_updated: 'تم تحديث السعر ✓', toast_price_paid: 'تم تحديث السعر وتأكيد الدفع ✓',
+        toast_error_save: 'خطأ في الحفظ', toast_error_upload: 'خطأ في الرفع', toast_error_price: 'تعذر تحديث السعر',
+        status_confirmed: 'مؤكد', status_pending: 'قيد الانتظار', status_cancelled: 'ملغى',
+        paid_yes: 'مدفوع ✓', paid_no: 'غير مدفوع', btn_cancel_booking: 'إلغاء', btn_confirm_booking: 'تأكيد',
+        btn_edit: 'تعديل', btn_delete: 'حذف', currency: 'دج', minute_unit: 'دقيقة',
+        toast_enter_email: 'اكتب الإيميل أولاً', toast_reset_sent: 'بعثنالك رابط على الإيميل.',
+        toast_login_error: 'خطأ في الدخول: ', toast_show_password: 'إظهار كلمة السر',
+        capacity_label: 'السعة:', capacity_per_day: 'زبونة/يوم',
+        title_admin: 'لوحة الإدارة'
+      },
+      fr: {
+        admin_title: 'Administration', label_email: 'Email', label_password: 'Mot de passe', btn_login: 'Connexion',
+        forgot_password: 'Mot de passe oublié ?', back_to_site: '← Retour au site', nav_site: 'Site', btn_logout: 'Déconnexion',
+        stat_total: 'Total réservations', stat_confirmed: 'Réservations confirmées', stat_revenue: 'Revenu réel (payé)',
+        tab_bookings: 'Réservations', tab_services: 'Services', tab_gallery: 'Galerie', tab_stylists: 'Spécialistes', tab_stats: 'Statistiques',
+        th_ref: 'Réf', th_client: 'Cliente', th_services: 'Services', th_stylist: 'Spécialiste', th_date: 'Date',
+        th_price: 'Prix', th_status: 'Statut', th_paid: 'Payé', th_action: 'Action',
+        sec_services: 'Gestion des services', btn_new_service: 'Nouveau service', sec_gallery: 'Gestion de la galerie', btn_upload: 'Téléverser une image',
+        sec_stylists: 'Gestion des spécialistes', btn_new_stylist: 'Nouvelle spécialiste', sec_stats: 'Performance des spécialistes',
+        opt_all_stylists: 'Spécialiste', opt_all_months: 'Mois', opt_all_years: 'Année', btn_export: 'Exporter CSV',
+        th_bookings_count: 'Nb réservations', th_day: 'Date', th_total: 'Total',
+        modal_edit_price: 'Modifier le prix avant paiement', label_final_price: 'Prix final (DA) *', label_mark_paid: 'Marquer comme "payé"',
+        btn_save: 'Enregistrer', btn_cancel: 'Annuler', modal_new_service: 'Nouveau service', modal_edit_service: 'Modifier le service',
+        label_name_ar: 'Nom (AR) *', label_name_fr: 'Nom (FR) *', label_desc_ar: 'Description (AR)', label_desc_fr: 'Description (FR)',
+        label_price: 'Prix (DA) *', label_duration: 'Durée (min) *', label_category: 'Catégorie *', label_icon: 'Icône (Font Awesome)',
+        modal_new_stylist: 'Nouvelle spécialiste', modal_edit_stylist: 'Modifier la spécialiste', label_work_days: 'Jours de travail *',
+        label_capacity: 'Capacité par jour *', hint_capacity: 'Combien de clientes par jour',
+        day_0: 'Dim', day_1: 'Lun', day_2: 'Mar', day_3: 'Mer', day_4: 'Jeu', day_5: 'Ven', day_6: 'Sam',
+        toast_no_data: 'Aucune donnée pour cette période', toast_no_export: 'Aucune donnée à exporter', toast_export_ok: 'CSV exporté ✓',
+        toast_updated: 'Mis à jour', toast_error: 'Erreur', toast_no_bookings: 'Aucune réservation', toast_no_services: 'Aucun service',
+        toast_no_gallery: 'Aucune image', toast_no_stylists: 'Aucune spécialiste', toast_no_days: 'Aucun jour',
+        toast_saved: 'Modifié', toast_added: 'Ajouté', toast_deleted: 'Supprimé', toast_upload_ok: 'Téléversé',
+        toast_confirm_delete_service: 'Supprimer ce service ?', toast_confirm_delete_gallery: 'Supprimer cette image ?', toast_confirm_delete_stylist: 'Supprimer cette spécialiste ?',
+        toast_enter_valid_price: 'Entrez un prix valide', toast_price_updated: 'Prix mis à jour ✓', toast_price_paid: 'Prix mis à jour et payé ✓',
+        toast_error_save: 'Erreur lors de l\'enregistrement', toast_error_upload: 'Erreur lors du téléversement', toast_error_price: 'Impossible de mettre à jour le prix',
+        status_confirmed: 'Confirmé', status_pending: 'En attente', status_cancelled: 'Annulé',
+        paid_yes: 'Payé ✓', paid_no: 'Non payé', btn_cancel_booking: 'Annuler', btn_confirm_booking: 'Confirmer',
+        btn_edit: 'Modifier', btn_delete: 'Supprimer', currency: 'DA', minute_unit: 'min',
+        toast_enter_email: 'Entrez d\'abord l\'email', toast_reset_sent: 'Lien envoyé par email.',
+        toast_login_error: 'Erreur de connexion : ', toast_show_password: 'Afficher le mot de passe',
+        capacity_label: 'Capacité :', capacity_per_day: 'clientes/jour',
+        title_admin: 'Administration'
+      }
+    };
 
+    let currentLang = 'ar';
     let salonId = null;
     let currentUser = null;
     let bookingsList = [];
@@ -331,12 +403,10 @@
     let pendingPriceBooking = null;
     let lastStatsRows = [];
 
+    function t(key) { return i18n[currentLang][key] || key; }
+
     async function loadSalon() {
-      const { data, error } = await supabaseClient
-        .from('salons')
-        .select('*')
-        .eq('code', CFG.salonCode)
-        .single();
+      const { data, error } = await supabaseClient.from('salons').select('*').eq('code', CFG.salonCode).single();
       if (error || !data) { console.error('Salon not found:', CFG.salonCode); return; }
       salonId = data.id;
       if (data.name) {
@@ -347,10 +417,8 @@
 
     window.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('admin-brand').textContent = CFG.name || 'Salon';
-      document.title = `لوحة الإدارة | ${CFG.name || 'Salon'}`;
-
+      document.title = `${t('title_admin')} | ${CFG.name || 'Salon'}`;
       await loadSalon();
-
       const { data: { session } } = await supabaseClient.auth.getSession();
       if (session) {
         currentUser = session.user;
@@ -364,9 +432,8 @@
       const password = document.getElementById('login-password').value;
       const errorEl = document.getElementById('login-error');
       errorEl.classList.add('hidden');
-
       const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-      if (error) { errorEl.textContent = 'خطأ في الدخول: ' + (error.message || ''); errorEl.classList.remove('hidden'); return; }
+      if (error) { errorEl.textContent = t('toast_login_error') + (error.message || ''); errorEl.classList.remove('hidden'); return; }
       currentUser = data.user;
       showDashboard();
     }
@@ -382,10 +449,10 @@
       const email = document.getElementById('login-email').value.trim();
       const errorEl = document.getElementById('login-error');
       errorEl.classList.add('hidden');
-      if (!email) { errorEl.textContent = 'اكتب الإيميل أولاً'; errorEl.classList.remove('hidden'); return; }
+      if (!email) { errorEl.textContent = t('toast_enter_email'); errorEl.classList.remove('hidden'); return; }
       const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/admin.html' });
       if (error) { errorEl.textContent = 'خطأ: ' + (error.message || ''); errorEl.classList.remove('hidden'); return; }
-      alert('بعثنالك رابط على الإيميل.');
+      alert(t('toast_reset_sent'));
     }
 
     async function handleLogout() { await supabaseClient.auth.signOut(); location.reload(); }
@@ -450,10 +517,7 @@
           ? 'tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-roseGold text-white'
           : 'tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-cream text-muted hover:bg-blush';
       });
-      if (tab === 'stats') {
-        populateStatsFilters();
-        renderStylistStats();
-      }
+      if (tab === 'stats') { populateStatsFilters(); renderStylistStats(); }
     }
 
     function formatLocalISO(dateObj) {
@@ -467,7 +531,7 @@
       const stylistSelect = document.getElementById('stats-stylist');
       if (stylistSelect) {
         const current = stylistSelect.value;
-        stylistSelect.innerHTML = '<option value="all"> الأخصائية</option>' +
+        stylistSelect.innerHTML = `<option value="all">${t('opt_all_stylists')}</option>` +
           stylistsList.map(s => `<option value="${s.code || s.id}">${s.name_ar || s.name_fr}</option>`).join('');
         stylistSelect.value = current || 'all';
       }
@@ -475,11 +539,9 @@
       if (yearSelect) {
         const current = yearSelect.value;
         const years = new Set();
-        bookingsList.forEach(b => {
-          if (b.booking_date) years.add(b.booking_date.slice(0, 4));
-        });
+        bookingsList.forEach(b => { if (b.booking_date) years.add(b.booking_date.slice(0, 4)); });
         const sorted = Array.from(years).sort((a, b) => b - a);
-        yearSelect.innerHTML = '<option value="all">السنة</option>' +
+        yearSelect.innerHTML = `<option value="all">${t('opt_all_years')}</option>` +
           sorted.map(y => `<option value="${y}">${y}</option>`).join('');
         yearSelect.value = current || 'all';
       }
@@ -489,10 +551,8 @@
       const stylistCode = document.getElementById('stats-stylist')?.value || 'all';
       const month = document.getElementById('stats-month')?.value || 'all';
       const year = document.getElementById('stats-year')?.value || 'all';
-
       const aliasToKey = new Map();
       const keyMeta = new Map();
-
       stylistsList.forEach(s => {
         const key = s.code || String(s.id);
         keyMeta.set(key, { name: s.name_ar || s.name_fr || key, code: s.code || '' });
@@ -500,7 +560,6 @@
           aliasToKey.set(String(a).trim().toLowerCase(), key);
         });
       });
-
       const filtered = bookingsList.filter(b => {
         const d = b.booking_date || '';
         if (year !== 'all' && d.slice(0, 4) !== year) return false;
@@ -512,26 +571,21 @@
         }
         return true;
       });
-
       const stats = new Map();
       filtered.forEach(b => {
         const raw = String(b.stylist || 'غير محدد').trim();
         const key = aliasToKey.get(raw.toLowerCase()) || raw;
         if (!keyMeta.has(key)) keyMeta.set(key, { name: raw, code: '' });
-
         const d = b.booking_date || '—';
         const dayKey = key + '|' + d;
         const cur = stats.get(dayKey) || { key, name: keyMeta.get(key).name, code: keyMeta.get(key).code, date: d, bookings: 0, total: 0, paid: 0 };
         const amount = Number(b.total || 0);
-
         cur.bookings += 1;
         cur.total += amount;
         if (b.paid) cur.paid += amount;
         stats.set(dayKey, cur);
       });
-
-      return Array.from(stats.values())
-        .sort((a, b) => b.date.localeCompare(a.date) || b.total - a.total);
+      return Array.from(stats.values()).sort((a, b) => b.date.localeCompare(a.date) || b.total - a.total);
     }
 
     function renderStylistStats() {
@@ -539,65 +593,42 @@
       if (!tbody) return;
       const rows = computeStylistStats();
       lastStatsRows = rows;
-
       if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-xs text-muted">لا توجد بيانات في هذه الفترة</td></tr>';
+        tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-xs text-muted">${t('toast_no_data')}</td></tr>`;
         return;
       }
-
       tbody.innerHTML = rows.map(r => `
         <tr class="hover:bg-cream/50">
           <td class="p-3 font-bold text-charcoal">${r.name} ${r.code ? `<span class="text-[11px] text-muted ms-1">(${r.code})</span>` : ''}</td>
           <td class="p-3 font-extrabold text-roseDark">${r.bookings}</td>
           <td class="p-3 text-xs whitespace-nowrap">${r.date}</td>
-          <td class="p-3 font-bold whitespace-nowrap">${r.total.toLocaleString()} دج</td>
-          <td class="p-3 font-extrabold text-emerald-700 whitespace-nowrap">${r.paid.toLocaleString()} دج</td>
+          <td class="p-3 font-bold whitespace-nowrap">${r.total.toLocaleString()} ${t('currency')}</td>
+          <td class="p-3 font-extrabold text-emerald-700 whitespace-nowrap">${r.paid.toLocaleString()} ${t('currency')}</td>
         </tr>
       `).join('');
     }
 
-    function csvEscape(val) {
-      const str = String(val ?? '');
-      return `"${str.replace(/"/g, '""')}"`;
-    }
+    function csvEscape(val) { const str = String(val ?? ''); return `"${str.replace(/"/g, '""')}"`; }
 
     function exportStylistStatsCSV() {
       const rows = lastStatsRows.length ? lastStatsRows : computeStylistStats();
-      if (!rows.length) {
-        showToast('لا توجد بيانات للتصدير');
-        return;
-      }
-
+      if (!rows.length) { showToast(t('toast_no_export')); return; }
       const stylist = document.getElementById('stats-stylist')?.value || 'all';
       const month = document.getElementById('stats-month')?.value || 'all';
       const year = document.getElementById('stats-year')?.value || 'all';
-
       const headers = ['الأخصائية', 'الرمز', 'الأخصائية (فلتر)', 'الشهر', 'السنة', 'اليوم', 'عدد الحجوزات', 'الإجمالي (دج)', 'المدفوع (دج)'];
       const lines = [
         headers.map(csvEscape).join(','),
-        ...rows.map(r => [
-          r.name,
-          r.code,
-          stylist,
-          month,
-          year,
-          r.date,
-          r.bookings,
-          r.total,
-          r.paid
-        ].map(csvEscape).join(','))
+        ...rows.map(r => [r.name, r.code, stylist, month, year, r.date, r.bookings, r.total, r.paid].map(csvEscape).join(','))
       ];
-
       const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = `stylist-stats-${year}-${month}-${formatLocalISO(new Date())}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('تم تصدير CSV ✓');
+      showToast(t('toast_export_ok'));
     }
 
     function renderBookings() {
@@ -605,20 +636,17 @@
       const confirmed = bookingsList.filter(b => b.status === 'confirmed');
       const paidList = bookingsList.filter(b => b.paid === true);
       const revenue = paidList.reduce((sum, b) => sum + Number(b.total || 0), 0);
-
       document.getElementById('stat-total').textContent = bookingsList.length;
       document.getElementById('stat-confirmed').textContent = confirmed.length;
-      document.getElementById('stat-revenue').textContent = revenue.toLocaleString() + ' دج';
-
-      if (bookingsList.length === 0) { tbody.innerHTML = '<tr><td colspan="9" class="p-6 text-center text-xs text-muted">لا توجد حجوزات</td></tr>'; return; }
-
+      document.getElementById('stat-revenue').textContent = revenue.toLocaleString() + ' ' + t('currency');
+      if (bookingsList.length === 0) { tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-xs text-muted">${t('toast_no_bookings')}</td></tr>`; return; }
       tbody.innerHTML = bookingsList.map(b => {
         const badge = b.status === 'confirmed' ? 'bg-emerald-100 text-emerald-700' : b.status === 'pending' ? 'bg-amber-100 text-amber-700' : 'bg-red-100 text-red-600';
-        const statusText = b.status === 'confirmed' ? 'مؤكد' : b.status === 'pending' ? 'قيد الانتظار' : 'ملغى';
+        const statusText = b.status === 'confirmed' ? t('status_confirmed') : b.status === 'pending' ? t('status_pending') : t('status_cancelled');
         const services = Array.isArray(b.services) ? b.services.join('، ') : (b.services || '');
         const paidBtn = b.paid
-          ? `<button type="button" onclick="togglePayment('${b.ref}')" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 hover:opacity-80">مدفوع ✓</button>`
-          : `<button type="button" onclick="editBookingPrice('${b.ref}', true)" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-700 hover:opacity-80">غير مدفوع</button>`;
+          ? `<button type="button" onclick="togglePayment('${b.ref}')" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 hover:opacity-80">${t('paid_yes')}</button>`
+          : `<button type="button" onclick="editBookingPrice('${b.ref}', true)" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-700 hover:opacity-80">${t('paid_no')}</button>`;
         return `
           <tr class="hover:bg-cream/50">
             <td class="p-3 font-bold text-roseDark whitespace-nowrap">#${b.ref}</td>
@@ -627,13 +655,13 @@
             <td class="p-3 text-xs font-bold text-charcoal whitespace-nowrap">${b.stylist || '-'}</td>
             <td class="p-3 text-xs whitespace-nowrap">${b.booking_date}</td>
             <td class="p-3 whitespace-nowrap">
-              <button type="button" onclick="editBookingPrice('${b.ref}')" class="font-extrabold text-roseDark hover:underline cursor-pointer" title="تعديل السعر قبل الدفع">
-                ${Number(b.total || 0).toLocaleString()} دج
+              <button type="button" onclick="editBookingPrice('${b.ref}')" class="font-extrabold text-roseDark hover:underline cursor-pointer">
+                ${Number(b.total || 0).toLocaleString()} ${t('currency')}
               </button>
             </td>
             <td class="p-3 whitespace-nowrap"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badge}">${statusText}</span></td>
             <td class="p-3 whitespace-nowrap">${paidBtn}</td>
-            <td class="p-3 whitespace-nowrap"><button type="button" onclick="toggleBookingStatus('${b.ref}')" class="text-xs font-bold px-3 py-1 rounded-full border border-blush hover:bg-blush">${b.status === 'confirmed' ? 'إلغاء' : 'تأكيد'}</button></td>
+            <td class="p-3 whitespace-nowrap"><button type="button" onclick="toggleBookingStatus('${b.ref}')" class="text-xs font-bold px-3 py-1 rounded-full border border-blush hover:bg-blush">${b.status === 'confirmed' ? t('btn_cancel_booking') : t('btn_confirm_booking')}</button></td>
           </tr>`;
       }).join('');
     }
@@ -642,7 +670,7 @@
       const target = bookingsList.find(b => b.ref === ref);
       if (!target) return;
       pendingPriceBooking = { ref };
-      document.getElementById('edit-price-ref').textContent = `الحجز #${ref} — ${target.client_name}`;
+      document.getElementById('edit-price-ref').textContent = `#${ref} — ${target.client_name}`;
       const input = document.getElementById('edit-price-input');
       const paidCheckbox = document.getElementById('edit-price-paid');
       input.value = Number(target.total || 0);
@@ -651,32 +679,18 @@
       input.focus();
     }
 
-    function closeEditPriceModal() {
-      pendingPriceBooking = null;
-      document.getElementById('edit-price-modal').classList.add('hidden');
-    }
+    function closeEditPriceModal() { pendingPriceBooking = null; document.getElementById('edit-price-modal').classList.add('hidden'); }
 
     async function saveBookingPrice(e) {
       e.preventDefault();
       if (!pendingPriceBooking) return;
-
       const newTotal = Number(document.getElementById('edit-price-input').value);
       const markPaid = document.getElementById('edit-price-paid').checked;
-
-      if (!Number.isFinite(newTotal) || newTotal < 0) {
-        showToast('أدخل سعراً صحيحاً');
-        return;
-      }
-
-      const { error } = await supabaseClient
-        .from('bookings')
-        .update({ total: newTotal, paid: markPaid })
-        .eq('ref', pendingPriceBooking.ref);
-
-      if (error) { console.error(error); showToast('تعذر تحديث السعر'); return; }
-
+      if (!Number.isFinite(newTotal) || newTotal < 0) { showToast(t('toast_enter_valid_price')); return; }
+      const { error } = await supabaseClient.from('bookings').update({ total: newTotal, paid: markPaid }).eq('ref', pendingPriceBooking.ref);
+      if (error) { console.error(error); showToast(t('toast_error_price')); return; }
       closeEditPriceModal();
-      showToast(markPaid ? 'تم تحديث السعر وتأكيد الدفع ✓' : 'تم تحديث السعر ✓');
+      showToast(markPaid ? t('toast_price_paid') : t('toast_price_updated'));
       await loadBookings();
     }
 
@@ -685,8 +699,8 @@
       if (!target) return;
       const newStatus = target.status === 'confirmed' ? 'cancelled' : 'confirmed';
       const { error } = await supabaseClient.from('bookings').update({ status: newStatus }).eq('ref', ref);
-      if (error) { showToast('خطأ'); return; }
-      showToast('تم التحديث');
+      if (error) { showToast(t('toast_error')); return; }
+      showToast(t('toast_updated'));
       await loadBookings();
     }
 
@@ -695,25 +709,25 @@
       if (!target) return;
       const newPaid = !target.paid;
       const { error } = await supabaseClient.from('bookings').update({ paid: newPaid }).eq('ref', ref);
-      if (error) { showToast('خطأ'); return; }
-      showToast(newPaid ? 'تم تأكيد الدفع ✓' : 'تم إلغاء الدفع');
+      if (error) { showToast(t('toast_error')); return; }
+      showToast(newPaid ? t('toast_price_paid') : t('toast_updated'));
       await loadBookings();
     }
 
     function renderServices() {
       const container = document.getElementById('services-list');
-      if (servicesList.length === 0) { container.innerHTML = '<p class="col-span-full text-center text-xs text-muted py-10">لا توجد خدمات</p>'; return; }
+      if (servicesList.length === 0) { container.innerHTML = `<p class="col-span-full text-center text-xs text-muted py-10">${t('toast_no_services')}</p>`; return; }
       container.innerHTML = servicesList.map(s => `
         <div class="bg-white rounded-2xl p-5 border border-blush shadow-card ${!s.active ? 'opacity-50' : ''}">
           <div class="flex items-start justify-between gap-3 mb-3">
             <div class="w-11 h-11 rounded-xl bg-blush text-roseDark flex items-center justify-center"><i class="fa-solid ${s.icon || 'fa-spa'}"></i></div>
-            <span class="text-xs font-bold text-roseDark">${Number(s.price).toLocaleString()} دج</span>
+            <span class="text-xs font-bold text-roseDark">${Number(s.price).toLocaleString()} ${t('currency')}</span>
           </div>
           <h3 class="font-bold text-charcoal text-sm">${s.name_ar}</h3>
           <p class="text-[11px] text-muted mt-1" dir="ltr">${s.name_fr}</p>
-          <p class="text-xs text-muted mt-2">${s.duration} دقيقة • ${s.category}</p>
+          <p class="text-xs text-muted mt-2">${s.duration} ${t('minute_unit')} • ${s.category}</p>
           <div class="flex gap-2 mt-4">
-            <button onclick="openServiceModal(${s.id})" class="flex-1 py-2 rounded-full bg-cream hover:bg-blush text-xs font-bold text-charcoal"><i class="fa-solid fa-pen"></i> تعديل</button>
+            <button onclick="openServiceModal(${s.id})" class="flex-1 py-2 rounded-full bg-cream hover:bg-blush text-xs font-bold text-charcoal"><i class="fa-solid fa-pen"></i> ${t('btn_edit')}</button>
             <button onclick="deleteService(${s.id})" class="py-2 px-3 rounded-full bg-red-50 hover:bg-red-100 text-xs font-bold text-red-600"><i class="fa-solid fa-trash"></i></button>
           </div>
         </div>`).join('');
@@ -722,11 +736,11 @@
     function openServiceModal(id = null) {
       document.getElementById('service-form').reset();
       document.getElementById('service-id').value = '';
-      document.getElementById('service-modal-title').textContent = 'خدمة جديدة';
+      document.getElementById('service-modal-title').textContent = t('modal_new_service');
       if (id) {
         const s = servicesList.find(x => x.id === id);
         if (s) {
-          document.getElementById('service-modal-title').textContent = 'تعديل الخدمة';
+          document.getElementById('service-modal-title').textContent = t('modal_edit_service');
           document.getElementById('service-id').value = s.id;
           document.getElementById('service-name-ar').value = s.name_ar;
           document.getElementById('service-name-fr').value = s.name_fr;
@@ -760,29 +774,29 @@
       let error;
       if (id) ({ error } = await supabaseClient.from('services').update(payload).eq('id', id));
       else ({ error } = await supabaseClient.from('services').insert([{ ...payload, salon_id: salonId }]));
-      if (error) { console.error(error); showToast('خطأ في الحفظ'); return; }
+      if (error) { console.error(error); showToast(t('toast_error_save')); return; }
       closeServiceModal();
-      showToast(id ? 'تم التعديل' : 'تمت الإضافة');
+      showToast(id ? t('toast_saved') : t('toast_added'));
       await loadServices();
     }
 
     async function deleteService(id) {
-      if (!confirm('متأكدة تحيد الخدمة؟')) return;
+      if (!confirm(t('toast_confirm_delete_service'))) return;
       const { error } = await supabaseClient.from('services').delete().eq('id', id);
-      if (error) { showToast('خطأ'); return; }
-      showToast('تم الحذف');
+      if (error) { showToast(t('toast_error')); return; }
+      showToast(t('toast_deleted'));
       await loadServices();
     }
 
     function renderGallery() {
       const container = document.getElementById('gallery-list');
-      if (galleryList.length === 0) { container.innerHTML = '<p class="col-span-full text-center text-xs text-muted py-10">لا توجد صور</p>'; return; }
+      if (galleryList.length === 0) { container.innerHTML = `<p class="col-span-full text-center text-xs text-muted py-10">${t('toast_no_gallery')}</p>`; return; }
       container.innerHTML = galleryList.map(g => `
         <div class="bg-white rounded-2xl overflow-hidden border border-blush shadow-card">
           <img src="${g.image_url}" alt="" class="w-full h-40 object-cover" />
           <div class="p-3">
             <p class="text-xs font-bold text-charcoal truncate">${g.title_ar || g.title_fr || ''}</p>
-            <button onclick="deleteGalleryImage(${g.id}, '${g.image_url}')" class="mt-2 w-full py-1.5 rounded-full bg-red-50 hover:bg-red-100 text-[11px] font-bold text-red-600"><i class="fa-solid fa-trash"></i> حذف</button>
+            <button onclick="deleteGalleryImage(${g.id}, '${g.image_url}')" class="mt-2 w-full py-1.5 rounded-full bg-red-50 hover:bg-red-100 text-[11px] font-bold text-red-600"><i class="fa-solid fa-trash"></i> ${t('btn_delete')}</button>
           </div>
         </div>`).join('');
     }
@@ -792,35 +806,32 @@
       if (!file) return;
       const fileName = `gallery-${Date.now()}.${file.name.split('.').pop()}`;
       const { error: uploadError } = await supabaseClient.storage.from('gallery').upload(fileName, file);
-      if (uploadError) { console.error(uploadError); showToast('خطأ في الرفع'); return; }
+      if (uploadError) { console.error(uploadError); showToast(t('toast_error_upload')); return; }
       const { data: urlData } = supabaseClient.storage.from('gallery').getPublicUrl(fileName);
-      const { error: dbError } = await supabaseClient.from('gallery').insert([{
-        title_ar: file.name, title_fr: file.name, image_url: urlData.publicUrl, category: 'hair', salon_id: salonId
-      }]);
-      if (dbError) { console.error(dbError); showToast('خطأ في الحفظ'); return; }
-      showToast('تم الرفع');
+      const { error: dbError } = await supabaseClient.from('gallery').insert([{ title_ar: file.name, title_fr: file.name, image_url: urlData.publicUrl, category: 'hair', salon_id: salonId }]);
+      if (dbError) { console.error(dbError); showToast(t('toast_error_save')); return; }
+      showToast(t('toast_upload_ok'));
       await loadGallery();
       e.target.value = '';
     }
 
     async function deleteGalleryImage(id, imageUrl) {
-      if (!confirm('متأكدة تحيد الصورة؟')) return;
+      if (!confirm(t('toast_confirm_delete_gallery'))) return;
       const parts = imageUrl.split('/gallery/');
       if (parts.length > 1) await supabaseClient.storage.from('gallery').remove([parts[1]]);
       const { error } = await supabaseClient.from('gallery').delete().eq('id', id);
-      if (error) { showToast('خطأ'); return; }
-      showToast('تم الحذف');
+      if (error) { showToast(t('toast_error')); return; }
+      showToast(t('toast_deleted'));
       await loadGallery();
     }
 
-    // ===== STYLISTS =====
     function renderStylists() {
       const container = document.getElementById('stylists-list');
-      if (stylistsList.length === 0) { container.innerHTML = '<p class="col-span-full text-center text-xs text-muted py-10">لا توجد أخصائيات</p>'; return; }
+      if (stylistsList.length === 0) { container.innerHTML = `<p class="col-span-full text-center text-xs text-muted py-10">${t('toast_no_stylists')}</p>`; return; }
       container.innerHTML = stylistsList.map(s => {
         const days = scheduleList.filter(sc => sc.stylist_code === s.code).map(sc => sc.work_day);
         const max = scheduleList.find(sc => sc.stylist_code === s.code)?.max_bookings || 0;
-        const dayNames = ['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+        const dayNames = [t('day_0'), t('day_1'), t('day_2'), t('day_3'), t('day_4'), t('day_5'), t('day_6')];
         return `
         <div class="bg-white rounded-2xl p-5 border border-blush shadow-card">
           <div class="flex items-start justify-between gap-3 mb-3">
@@ -829,10 +840,10 @@
           </div>
           <h3 class="font-bold text-charcoal text-sm">${s.name_ar}</h3>
           <p class="text-[11px] text-muted mt-1" dir="ltr">${s.name_fr}</p>
-          <p class="text-[11px] text-muted mt-2">${days.length ? days.map(d => dayNames[d]).join(' • ') : 'لا توجد أيام'}</p>
-          <p class="text-[11px] text-roseDark font-bold mt-1">السعة: ${max} زبونة/يوم</p>
+          <p class="text-[11px] text-muted mt-2">${days.length ? days.map(d => dayNames[d]).join(' • ') : t('toast_no_days')}</p>
+          <p class="text-[11px] text-roseDark font-bold mt-1">${t('capacity_label')} ${max} ${t('capacity_per_day')}</p>
           <div class="flex gap-2 mt-4">
-            <button onclick="openStylistModal(${s.id})" class="flex-1 py-2 rounded-full bg-cream hover:bg-blush text-xs font-bold text-charcoal"><i class="fa-solid fa-pen"></i> تعديل</button>
+            <button onclick="openStylistModal(${s.id})" class="flex-1 py-2 rounded-full bg-cream hover:bg-blush text-xs font-bold text-charcoal"><i class="fa-solid fa-pen"></i> ${t('btn_edit')}</button>
             <button onclick="deleteStylist(${s.id})" class="py-2 px-3 rounded-full bg-red-50 hover:bg-red-100 text-xs font-bold text-red-600"><i class="fa-solid fa-trash"></i></button>
           </div>
         </div>`;
@@ -842,24 +853,19 @@
     async function openStylistModal(id = null) {
       document.getElementById('stylist-form').reset();
       document.getElementById('stylist-id').value = '';
-      document.getElementById('stylist-modal-title').textContent = 'أخصائية جديدة';
+      document.getElementById('stylist-modal-title').textContent = t('modal_new_stylist');
       document.querySelectorAll('.stylist-day').forEach(cb => cb.checked = false);
       document.getElementById('stylist-capacity').value = 3;
-
       if (id) {
         const s = stylistsList.find(x => x.id === id);
         if (s) {
-          document.getElementById('stylist-modal-title').textContent = 'تعديل الأخصائية';
+          document.getElementById('stylist-modal-title').textContent = t('modal_edit_stylist');
           document.getElementById('stylist-id').value = s.id;
           document.getElementById('stylist-name-ar').value = s.name_ar;
           document.getElementById('stylist-name-fr').value = s.name_fr;
           document.getElementById('stylist-icon').value = s.icon || '';
-
           const days = scheduleList.filter(sc => sc.stylist_code === s.code).map(sc => sc.work_day);
-          days.forEach(d => {
-            const cb = document.querySelector(`.stylist-day[value="${d}"]`);
-            if (cb) cb.checked = true;
-          });
+          days.forEach(d => { const cb = document.querySelector(`.stylist-day[value="${d}"]`); if (cb) cb.checked = true; });
           const max = scheduleList.find(sc => sc.stylist_code === s.code)?.max_bookings || 3;
           document.getElementById('stylist-capacity').value = max;
         }
@@ -873,12 +879,8 @@
       e.preventDefault();
       const id = document.getElementById('stylist-id').value;
       let code;
-      if (id) {
-        const s = stylistsList.find(x => x.id == id);
-        code = s.code;
-      } else {
-        code = 's' + Date.now();
-      }
+      if (id) { const s = stylistsList.find(x => x.id == id); code = s.code; }
+      else { code = 's' + Date.now(); }
       const payload = {
         code,
         name_ar: document.getElementById('stylist-name-ar').value.trim(),
@@ -889,38 +891,54 @@
       let error;
       if (id) ({ error } = await supabaseClient.from('stylists').update(payload).eq('id', id));
       else ({ error } = await supabaseClient.from('stylists').insert([{ ...payload, salon_id: salonId }]));
-      if (error) { console.error(error); showToast('خطأ في الحفظ'); return; }
-
+      if (error) { console.error(error); showToast(t('toast_error_save')); return; }
       const days = Array.from(document.querySelectorAll('.stylist-day:checked')).map(cb => Number(cb.value));
       const capacity = Number(document.getElementById('stylist-capacity').value);
-
       await supabaseClient.from('stylist_schedule').delete().eq('stylist_code', code);
       const rows = days.map(day => ({ stylist_code: code, work_day: day, max_bookings: capacity, active: true, salon_id: salonId }));
       if (rows.length > 0) await supabaseClient.from('stylist_schedule').insert(rows);
-
       closeStylistModal();
-      showToast(id ? 'تم التعديل' : 'تمت الإضافة');
+      showToast(id ? t('toast_saved') : t('toast_added'));
       await loadSchedule();
       await loadStylists();
     }
 
     async function deleteStylist(id) {
-      if (!confirm('متأكدة تحيد الأخصائية؟')) return;
+      if (!confirm(t('toast_confirm_delete_stylist'))) return;
       const s = stylistsList.find(x => x.id === id);
       if (s) await supabaseClient.from('stylist_schedule').delete().eq('stylist_code', s.code);
       const { error } = await supabaseClient.from('stylists').delete().eq('id', id);
-      if (error) { showToast('خطأ'); return; }
-      showToast('تم الحذف');
+      if (error) { showToast(t('toast_error')); return; }
+      showToast(t('toast_deleted'));
       await loadSchedule();
       await loadStylists();
     }
 
     function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('hidden');
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2500);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2500);
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'fr' : 'ar';
+      const htmlEl = document.documentElement;
+      htmlEl.lang = currentLang;
+      htmlEl.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('lang-label').textContent = currentLang === 'ar' ? 'FR' : 'AR';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+      });
+      document.title = `${t('title_admin')} | ${CFG.name || 'Salon'}`;
+      renderBookings();
+      renderServices();
+      renderGallery();
+      renderStylists();
+      populateStatsFilters();
+      renderStylistStats();
     }
   </script>
 </body>
