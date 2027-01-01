@@ -180,10 +180,10 @@
           <h2 class="font-extrabold text-charcoal text-lg">أداء الأخصائيات</h2>
           <div class="flex flex-wrap gap-2">
             <select id="stats-stylist" onchange="renderStylistStats()" class="px-4 py-2 rounded-full bg-white border border-blush text-xs font-bold text-charcoal outline-none">
-              <option value="all">كل الأخصائيات</option>
+              <option value="all"> الأخصائية</option>
             </select>
             <select id="stats-month" onchange="renderStylistStats()" class="px-4 py-2 rounded-full bg-white border border-blush text-xs font-bold text-charcoal outline-none">
-              <option value="all">كل الأشهر</option>
+              <option value="all"> الشهر</option>
               <option value="01">جانفي</option>
               <option value="02">فيفري</option>
               <option value="03">مارس</option>
@@ -198,7 +198,7 @@
               <option value="12">ديسمبر</option>
             </select>
             <select id="stats-year" onchange="renderStylistStats()" class="px-4 py-2 rounded-full bg-white border border-blush text-xs font-bold text-charcoal outline-none">
-              <option value="all">كل السنوات</option>
+              <option value="all">السنة </option>
             </select>
             <button type="button" onclick="exportStylistStatsCSV()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-charcoal hover:bg-roseDark text-white text-xs font-bold transition-colors">
               <i class="fa-solid fa-file-csv"></i> تصدير CSV
@@ -213,7 +213,7 @@
                 <tr>
                   <th class="p-3 text-start">الأخصائية</th>
                   <th class="p-3 text-start">عدد الحجوزات</th>
-                  <th class="p-3 text-start">عدد الخدمات</th>
+                  <th class="p-3 text-start">اليوم</th>
                   <th class="p-3 text-start">الإجمالي</th>
                   <th class="p-3 text-start">المدفوع</th>
                 </tr>
@@ -519,23 +519,19 @@
         const key = aliasToKey.get(raw.toLowerCase()) || raw;
         if (!keyMeta.has(key)) keyMeta.set(key, { name: raw, code: '' });
 
-        const cur = stats.get(key) || { bookings: 0, services: 0, total: 0, paid: 0 };
-        const svcCount = Array.isArray(b.services) ? b.services.length : (b.services ? 1 : 0);
+        const d = b.booking_date || '—';
+        const dayKey = key + '|' + d;
+        const cur = stats.get(dayKey) || { key, name: keyMeta.get(key).name, code: keyMeta.get(key).code, date: d, bookings: 0, total: 0, paid: 0 };
         const amount = Number(b.total || 0);
 
         cur.bookings += 1;
-        cur.services += svcCount;
         cur.total += amount;
         if (b.paid) cur.paid += amount;
-        stats.set(key, cur);
+        stats.set(dayKey, cur);
       });
 
-      return Array.from(stats.entries())
-        .map(([key, s]) => {
-          const meta = keyMeta.get(key) || { name: key, code: '' };
-          return { key, name: meta.name, code: meta.code, ...s };
-        })
-        .sort((a, b) => b.bookings - a.bookings || b.total - a.total);
+      return Array.from(stats.values())
+        .sort((a, b) => b.date.localeCompare(a.date) || b.total - a.total);
     }
 
     function renderStylistStats() {
@@ -553,9 +549,9 @@
         <tr class="hover:bg-cream/50">
           <td class="p-3 font-bold text-charcoal">${r.name} ${r.code ? `<span class="text-[11px] text-muted ms-1">(${r.code})</span>` : ''}</td>
           <td class="p-3 font-extrabold text-roseDark">${r.bookings}</td>
-          <td class="p-3 font-bold">${r.services}</td>
-          <td class="p-3 font-bold">${r.total.toLocaleString()} دج</td>
-          <td class="p-3 font-extrabold text-emerald-700">${r.paid.toLocaleString()} دج</td>
+          <td class="p-3 text-xs whitespace-nowrap">${r.date}</td>
+          <td class="p-3 font-bold whitespace-nowrap">${r.total.toLocaleString()} دج</td>
+          <td class="p-3 font-extrabold text-emerald-700 whitespace-nowrap">${r.paid.toLocaleString()} دج</td>
         </tr>
       `).join('');
     }
@@ -576,7 +572,7 @@
       const month = document.getElementById('stats-month')?.value || 'all';
       const year = document.getElementById('stats-year')?.value || 'all';
 
-      const headers = ['الأخصائية', 'الرمز', 'الأخصائية (فلتر)', 'الشهر', 'السنة', 'عدد الحجوزات', 'عدد الخدمات', 'الإجمالي (دج)', 'المدفوع (دج)'];
+      const headers = ['الأخصائية', 'الرمز', 'الأخصائية (فلتر)', 'الشهر', 'السنة', 'اليوم', 'عدد الحجوزات', 'الإجمالي (دج)', 'المدفوع (دج)'];
       const lines = [
         headers.map(csvEscape).join(','),
         ...rows.map(r => [
@@ -585,8 +581,8 @@
           stylist,
           month,
           year,
+          r.date,
           r.bookings,
-          r.services,
           r.total,
           r.paid
         ].map(csvEscape).join(','))
