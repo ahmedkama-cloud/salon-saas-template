@@ -179,15 +179,26 @@
         <div class="flex flex-wrap justify-between items-center gap-3">
           <h2 class="font-extrabold text-charcoal text-lg">أداء الأخصائيات</h2>
           <div class="flex flex-wrap gap-2">
-            <select id="stats-period" onchange="renderStylistStats()" class="px-4 py-2 rounded-full bg-white border border-blush text-xs font-bold text-charcoal outline-none">
-              <option value="week">هذا الأسبوع (7 أيام)</option>
-              <option value="month" selected>هذا الشهر</option>
-              <option value="all">الكل</option>
+            <select id="stats-stylist" onchange="renderStylistStats()" class="px-4 py-2 rounded-full bg-white border border-blush text-xs font-bold text-charcoal outline-none">
+              <option value="all">كل الأخصائيات</option>
             </select>
-            <select id="stats-filter" onchange="renderStylistStats()" class="px-4 py-2 rounded-full bg-white border border-blush text-xs font-bold text-charcoal outline-none">
-              <option value="active">غير الملغاة</option>
-              <option value="confirmed">المؤكدة فقط</option>
-              <option value="paid">المدفوعة فقط</option>
+            <select id="stats-month" onchange="renderStylistStats()" class="px-4 py-2 rounded-full bg-white border border-blush text-xs font-bold text-charcoal outline-none">
+              <option value="all">كل الأشهر</option>
+              <option value="01">جانفي</option>
+              <option value="02">فيفري</option>
+              <option value="03">مارس</option>
+              <option value="04">أفريل</option>
+              <option value="05">ماي</option>
+              <option value="06">جوان</option>
+              <option value="07">جويلية</option>
+              <option value="08">أوت</option>
+              <option value="09">سبتمبر</option>
+              <option value="10">أكتوبر</option>
+              <option value="11">نوفمبر</option>
+              <option value="12">ديسمبر</option>
+            </select>
+            <select id="stats-year" onchange="renderStylistStats()" class="px-4 py-2 rounded-full bg-white border border-blush text-xs font-bold text-charcoal outline-none">
+              <option value="all">كل السنوات</option>
             </select>
             <button type="button" onclick="exportStylistStatsCSV()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-charcoal hover:bg-roseDark text-white text-xs font-bold transition-colors">
               <i class="fa-solid fa-file-csv"></i> تصدير CSV
@@ -390,6 +401,7 @@
       await loadSchedule();
       await loadStylists();
       await Promise.all([loadBookings(), loadServices(), loadGallery()]);
+      populateStatsFilters();
       renderStylistStats();
     }
 
@@ -421,6 +433,7 @@
       stylistsList = data || [];
       await loadSchedule();
       renderStylists();
+      populateStatsFilters();
       renderStylistStats();
     }
 
@@ -437,7 +450,10 @@
           ? 'tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-roseGold text-white'
           : 'tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-cream text-muted hover:bg-blush';
       });
-      if (tab === 'stats') renderStylistStats();
+      if (tab === 'stats') {
+        populateStatsFilters();
+        renderStylistStats();
+      }
     }
 
     function formatLocalISO(dateObj) {
@@ -447,23 +463,32 @@
       return `${y}-${m}-${d}`;
     }
 
-    function getPeriodStartISO(period) {
-      const now = new Date();
-      if (period === 'week') {
-        const d = new Date(now);
-        d.setDate(now.getDate() - 7);
-        return formatLocalISO(d);
+    function populateStatsFilters() {
+      const stylistSelect = document.getElementById('stats-stylist');
+      if (stylistSelect) {
+        const current = stylistSelect.value;
+        stylistSelect.innerHTML = '<option value="all">كل الأخصائيات</option>' +
+          stylistsList.map(s => `<option value="${s.code || s.id}">${s.name_ar || s.name_fr}</option>`).join('');
+        stylistSelect.value = current || 'all';
       }
-      if (period === 'month') {
-        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`;
+      const yearSelect = document.getElementById('stats-year');
+      if (yearSelect) {
+        const current = yearSelect.value;
+        const years = new Set();
+        bookingsList.forEach(b => {
+          if (b.booking_date) years.add(b.booking_date.slice(0, 4));
+        });
+        const sorted = Array.from(years).sort((a, b) => b - a);
+        yearSelect.innerHTML = '<option value="all">كل السنوات</option>' +
+          sorted.map(y => `<option value="${y}">${y}</option>`).join('');
+        yearSelect.value = current || 'all';
       }
-      return null;
     }
 
     function computeStylistStats() {
-      const period = document.getElementById('stats-period')?.value || 'month';
-      const filter = document.getElementById('stats-filter')?.value || 'active';
-      const startISO = getPeriodStartISO(period);
+      const stylistCode = document.getElementById('stats-stylist')?.value || 'all';
+      const month = document.getElementById('stats-month')?.value || 'all';
+      const year = document.getElementById('stats-year')?.value || 'all';
 
       const aliasToKey = new Map();
       const keyMeta = new Map();
@@ -477,10 +502,14 @@
       });
 
       const filtered = bookingsList.filter(b => {
-        if (startISO && (b.booking_date || '') < startISO) return false;
-        if (filter === 'active' && b.status === 'cancelled') return false;
-        if (filter === 'confirmed' && b.status !== 'confirmed') return false;
-        if (filter === 'paid' && !b.paid) return false;
+        const d = b.booking_date || '';
+        if (year !== 'all' && d.slice(0, 4) !== year) return false;
+        if (month !== 'all' && d.slice(5, 7) !== month) return false;
+        if (stylistCode !== 'all') {
+          const raw = String(b.stylist || '').trim().toLowerCase();
+          const key = aliasToKey.get(raw) || raw;
+          if (key !== stylistCode) return false;
+        }
         return true;
       });
 
@@ -543,17 +572,19 @@
         return;
       }
 
-      const period = document.getElementById('stats-period')?.value || 'month';
-      const filter = document.getElementById('stats-filter')?.value || 'active';
+      const stylist = document.getElementById('stats-stylist')?.value || 'all';
+      const month = document.getElementById('stats-month')?.value || 'all';
+      const year = document.getElementById('stats-year')?.value || 'all';
 
-      const headers = ['الأخصائية', 'الرمز', 'الفترة', 'الحالة', 'عدد الحجوزات', 'عدد الخدمات', 'الإجمالي (دج)', 'المدفوع (دج)'];
+      const headers = ['الأخصائية', 'الرمز', 'الأخصائية (فلتر)', 'الشهر', 'السنة', 'عدد الحجوزات', 'عدد الخدمات', 'الإجمالي (دج)', 'المدفوع (دج)'];
       const lines = [
         headers.map(csvEscape).join(','),
         ...rows.map(r => [
           r.name,
           r.code,
-          period,
-          filter,
+          stylist,
+          month,
+          year,
           r.bookings,
           r.services,
           r.total,
@@ -565,7 +596,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `stylist-stats-${period}-${formatLocalISO(new Date())}.csv`;
+      a.download = `stylist-stats-${year}-${month}-${formatLocalISO(new Date())}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
